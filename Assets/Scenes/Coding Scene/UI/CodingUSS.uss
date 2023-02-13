@@ -1,0 +1,45 @@
+.DefaultButton {
+    background-color: rgb(75, 75, 75);
+    width: 100px;
+    height: 100px;
+    margin-left: 10px;
+    margin-right: 10px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    border-left-width: 4px;
+    border-right-width: 4px;
+    border-top-width: 4px;
+    border-bottom-width: 4px;
+    border-left-color: rgb(48, 48, 48);
+    border-right-color: rgb(48, 48, 48);
+    border-top-color: rgb(48, 48, 48);
+    border-bottom-color: rgb(48, 48, 48);
+    border-top-left-radius: 2px;
+    border-bottom-left-radius: 2px;
+    border-top-right-radius: 2px;
+    border-bottom-right-radius: 2px;
+}
+
+.DefaultButton:hover {
+    background-color: rgb(75, 75, 75);
+    border-left-color: rgb(128, 128, 128);
+    border-right-color: rgb(128, 128, 128);
+    border-top-color: rgb(128, 128, 128);
+    border-bottom-color: rgb(128, 128, 128);
+}
+
+.DefaultButton:active {
+    background-color: rgb(176, 176, 176);
+    border-left-color: rgb(128, 128, 128);
+    border-right-color: rgb(128, 128, 128);
+    border-top-color: rgb(128, 128, 128);
+    border-bottom-color: rgb(128, 128, 128);
+}
+
+.TextField > TextInput {
+    background-color: rgb(75, 75, 75);
+    color: rgba(255, 255, 255, 255);
+    font-size: 22px;
+    -unity-font-style: normal;
+    text-shadow: 0 0 0 rgba(0, 0, 0, 255);
+}

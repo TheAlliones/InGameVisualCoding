@@ -1,0 +1,19 @@
+﻿namespace VisualScripting
+{
+    public class vsb_Number : Expression
+    {
+        Number m_number;
+
+        protected override void setupAddData(Data[] addData)
+        {
+            m_number = Number.fromData(addData[0]);
+        }
+
+
+        protected override void evaluate()
+        {
+            m_evaluatedData = new Data[1];
+            m_evaluatedData[0] = m_number;
+        }
+    }
+}
