@@ -8,8 +8,6 @@ public class ProgrammExecuter
 {
     static float s_secondsPerTick = 1;
     private Programm m_programm;
-    private MonoBehaviour m_cM;
-    public int m_leftToExecute;
     private bool m_stopped;
     private bool m_running;
 
@@ -34,12 +32,9 @@ public class ProgrammExecuter
             Utils.console.Log("ERROR", "Robot had no Programm to Execute");
             return;
         }
-        m_leftToExecute = 0;
-        m_cM = GameObject.Find("Robots").GetComponent<RobotManager>();
         m_programm.ExecuteFunction("OnStart");
-        m_cM.StartCoroutine(loopUpdate());
-
     }
+
 
     public void Stop()
     {
@@ -48,47 +43,10 @@ public class ProgrammExecuter
             return;
         }
         m_stopped = true;
+        m_running = false;
     }
 
-    IEnumerator loopUpdate()
-    {
-        if(m_leftToExecute == 0)
-        {
-            yield return new WaitForSeconds(MsFromTicks(1));
-        }
-        else
-        {
-            yield return new WaitUntil(() => m_leftToExecute == 0);
-        }
-        m_programm.ExecuteFunction("OnUpdate");
-        
-        if (!m_stopped)
-        {
-            m_cM.StartCoroutine(loopUpdate());
-        }
-        else
-        {
-            if (m_leftToExecute == 0)
-            {
-                yield return new WaitForSeconds(MsFromTicks(1));
-            }
-            else
-            {
-                yield return new WaitUntil(() => m_leftToExecute == 0);
-            }
-            m_programm.ExecuteFunction("OnStop");
-            yield return new WaitUntil(() => m_leftToExecute == 0);
-            m_running = false;
-            m_stopped = false;
-        }
-    }
-
-    public void modifyLeftToExecute(int value)
-    {
-        m_leftToExecute += value;
-    }
-
-
+  
     public static float MsFromTicks(int ticks)
     {
         return ticks * s_secondsPerTick;

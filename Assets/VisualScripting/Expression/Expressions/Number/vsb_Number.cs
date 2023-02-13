@@ -1,4 +1,6 @@
-﻿namespace VisualScripting
+﻿using System.Collections;
+
+namespace VisualScripting
 {
     public class vsb_Number : Expression
     {
@@ -10,10 +12,11 @@
         }
 
 
-        protected override void evaluate()
+        protected override IEnumerator evaluate()
         {
             m_evaluatedData = new Data[1];
             m_evaluatedData[0] = m_number;
+            yield return null;
         }
     }
 }

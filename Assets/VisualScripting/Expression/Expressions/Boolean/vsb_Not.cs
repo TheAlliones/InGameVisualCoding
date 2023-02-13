@@ -1,11 +1,14 @@
-﻿namespace VisualScripting
+﻿using System.Collections;
+
+namespace VisualScripting
 {
     public class vsb_Not : Expression
     {
-        protected override void evaluate()
+        protected override IEnumerator evaluate()
         {
             m_evaluatedData = new Data[1];
-            bool b = Boolean.fromData(getData(0)).getValue();
+            yield return Utils.monoBehaviour.StartCoroutine(getData(0));
+            bool b = Boolean.fromData(mc_getData_data).getValue();
             m_evaluatedData[0] = new Boolean(!b);
         }
     }

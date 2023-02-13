@@ -1,3 +1,5 @@
+using System.Collections;
+
 namespace VisualScripting
 {
     public class vsb_Boolean : Expression
@@ -10,10 +12,11 @@ namespace VisualScripting
         }
 
 
-        protected override void evaluate()
+        protected override IEnumerator evaluate()
         {
             m_evaluatedData = new Data[1];
             m_evaluatedData[0] = m_bool;
+            yield return null;
         }
     }
 }

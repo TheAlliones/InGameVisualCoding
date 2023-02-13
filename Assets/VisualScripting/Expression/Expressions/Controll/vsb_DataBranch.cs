@@ -1,20 +1,17 @@
 ﻿using UnityEngine;
+using System.Collections;
+
 namespace VisualScripting
 {
     public class vsb_DataBranch : Expression
     {
-        private Data m_data;
-
-        protected override void evaluate()
+        protected override IEnumerator evaluate()
         {
             m_evaluatedData = new Data[3];
-            if(m_data == null)
-            {
-                m_data = getData(0);
-            }
-            m_evaluatedData[0] = m_data;
-            m_evaluatedData[1] = m_data;
-            m_evaluatedData[2] = m_data;
+            yield return Utils.monoBehaviour.StartCoroutine(getData(0));
+            m_evaluatedData[0] = mc_getData_data;
+            m_evaluatedData[1] = mc_getData_data;
+            m_evaluatedData[2] = mc_getData_data;
         }
     }
 }

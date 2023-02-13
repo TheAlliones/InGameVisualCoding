@@ -18,12 +18,6 @@ namespace VisualScripting
         {
             m_programmExecuter = executor;
         }
-        public void modifyLeftToExecute(int value)
-        {
-            m_programmExecuter.modifyLeftToExecute(value);
-        }
-
-
         public bool addExpression(string name) {
             bool added = true;
             switch (name)
@@ -94,7 +88,6 @@ namespace VisualScripting
             }
             return added;
         }
-
         public int getAmount()
         {
             return expression.Count;
@@ -134,8 +127,16 @@ namespace VisualScripting
         {
             if (functions.ContainsKey(name))
             {
-                expression[functions[name]].Evaluate();
+                Utils.monoBehaviour.StartCoroutine(expression[functions[name]].Evaluate());
             }
+        }
+        public bool isFunctionFinished(string name)
+        {
+            if (functions.ContainsKey(name))
+            {
+                return expression[functions[name]].m_finsihed;
+            }
+            return true;
         }
 
     }

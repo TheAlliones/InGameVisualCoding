@@ -1,21 +1,23 @@
 using UnityEngine;
+using System.Collections;
+
 namespace VisualScripting
 {
     public class vsb_Branch : Expression
     {
 
-        protected override void evaluate()
+        protected override IEnumerator evaluate()
         {
             m_evaluatedData = new Data[0];
-            bool b = Boolean.fromData(getData(0)).getValue();
-            
+            yield return Utils.monoBehaviour.StartCoroutine(getData(0));
+            bool b = Boolean.fromData(mc_getData_data).getValue();
             if (b)
             {
-                EvaluateFollowing(1);
+                yield return Utils.monoBehaviour.StartCoroutine(EvaluateFollowing(1));
             }
             else
             {
-                EvaluateFollowing(2);
+                yield return Utils.monoBehaviour.StartCoroutine(EvaluateFollowing(2));
             }
         }
     }

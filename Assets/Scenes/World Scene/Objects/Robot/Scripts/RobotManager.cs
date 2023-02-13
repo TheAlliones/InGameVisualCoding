@@ -4,4 +4,8 @@ using UnityEngine;
 
 public class RobotManager : MonoBehaviour
 {
+    private void Start()
+    {
+        Utils.monoBehaviour = this;
+    }
 }

@@ -7,13 +7,19 @@ namespace VisualScripting
 {
     public abstract class Expression
     {
+        public bool m_finsihed;
+        private Data[] mc_getEvaluatedData_data;
+
         protected Programm m_programm;
         private int[] m_following;
-        protected Data[] m_evaluatedData;
         private int[] m_inputs_exp;
         private int[] m_inputs_ind;
+
+        protected Data[] m_evaluatedData;
         protected bool m_newevaluate = true;
         protected int m_executionticks = 0;
+        protected Data mc_getData_data;
+
 
         public void setup(Programm programm,string[] inputs, int[] following, Data[] addData)
         {
@@ -40,78 +46,65 @@ namespace VisualScripting
             setupAddData(addData);
         }
 
-        public Data[] getEvaluatedData()
+        public IEnumerator getEvaluatedData()
         {
             if (m_evaluatedData == null)
             {
-                evaluate();
+                yield return Utils.monoBehaviour.StartCoroutine(evaluate());
             }
             else
             {
                 if (m_newevaluate)
                 {
-                    evaluate();
+                    yield return Utils.monoBehaviour.StartCoroutine(evaluate());
                 }
             }
             if (m_evaluatedData == null)
             {
                 Debug.Log("PROGRAMM FAILD TO EVALUATE");
             }
-            return m_evaluatedData;
+            mc_getEvaluatedData_data = m_evaluatedData;
         }
 
-        public void Evaluate()
+        public IEnumerator Evaluate()
         {
-            m_programm.modifyLeftToExecute(1);
-            evaluate();
-            EvaluateFollowing(0);
+            m_finsihed = false;
+            yield return Utils.monoBehaviour.StartCoroutine(evaluate());
+            yield return Utils.monoBehaviour.StartCoroutine(EvaluateFollowing(0));
+            m_finsihed = true;
         }
 
-        public void EvaluateFollowing(int index)
+        public IEnumerator EvaluateFollowing(int index)
         {
             if (m_following.Length > index)
             {
                 if(m_following[index] == -1)
                 {
-                    m_programm.modifyLeftToExecute(-1);
-                    return;
-                }
-                if(m_executionticks > 0)
-                {
-                    MonoBehaviour monoBehaviour = GameObject.Find("Robots").GetComponent<RobotManager>();
-                    monoBehaviour.StartCoroutine(EvaluateFollowingDelayed(index,m_executionticks));
+                    yield return null;
                 }
                 else
                 {
-                    m_programm.getExpression(m_following[index]).Evaluate();
-                    m_programm.modifyLeftToExecute(-1);
+                    yield return new WaitForSeconds(ProgrammExecuter.MsFromTicks(m_executionticks));
+                    yield return Utils.monoBehaviour.StartCoroutine(m_programm.getExpression(m_following[index]).Evaluate());
                 }
-            }
-            else
-            {
-                m_programm.modifyLeftToExecute(-1);
             }
         }
 
-        IEnumerator EvaluateFollowingDelayed(int index,int ticks)
+        protected IEnumerator getData(int index)
         {
-            yield return new WaitForSeconds(ProgrammExecuter.MsFromTicks(ticks));
-            m_programm.modifyLeftToExecute(-1);
-            m_programm.getExpression(m_following[index]).Evaluate();
-        }
-        protected Data getData(int index)
-        {
-            if(m_inputs_exp[index] == -1)
+            mc_getData_data = null;
+            if (m_inputs_exp[index] == -1)
             {
-                return null;
+                yield return null;
             }
             else
             {
-                return m_programm.getExpression(m_inputs_exp[index]).getEvaluatedData()[m_inputs_ind[index]];
+                Expression e = m_programm.getExpression(m_inputs_exp[index]);
+                yield return Utils.monoBehaviour.StartCoroutine(e.getEvaluatedData());
+                mc_getData_data = e.mc_getEvaluatedData_data[m_inputs_ind[index]];
             }
         }
-        
-        protected abstract void evaluate();
+        protected abstract IEnumerator evaluate();
         protected virtual void setupAddData(Data[] addData)
         {
 
