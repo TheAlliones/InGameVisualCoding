@@ -6,6 +6,7 @@ static class BlockType{
   static color Controll = #7C7C7C;
   static color Debug = #81690A;
   static color Event = #05FFF0;
+  static color Component = #A60DFF;
 }
 
 static class ConnectorType{

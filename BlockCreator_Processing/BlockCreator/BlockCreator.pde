@@ -1,5 +1,6 @@
 color type;
 String Name;
+String ComponentName;
 ArrayList<Connector> inputs;
 ArrayList<Connector> outputs;
 int midDistance;
@@ -8,6 +9,7 @@ int Connectionpadding;
 int ConnectionOffset;
 int spacing;
 int nameSize;
+int componentNameSize;
 int connectionSize;
 int conectorDistance;
 boolean leftCarry;
@@ -33,13 +35,13 @@ PImage Carry_Right_None;
 PGraphics block;
 
 void init() {
-  Name = "Delay";
-  type = BlockType.Controll;
+  Name = "Move";
+  ComponentName = "OmiDirectionalWheels";
+  type = BlockType.Component;
 
   leftCarry = true;
   rightCarry = true;
 
-  inputs.add(new Connector("Ticks",ConnectorType.Number));
   //inputs.add(new Connector("",ConnectorType.));
   //outputs.add(new Connector("",ConnectorType.));
   connectionSize = 20;
@@ -49,6 +51,7 @@ void init() {
   conectorDistance = 13;
   spacing = 70;
   nameSize = 50;
+  componentNameSize = 20;
   Namepadding = 30;
 }
 
@@ -88,6 +91,11 @@ void draw() {
   block.textSize(nameSize);
   block.textAlign(LEFT, CENTER);
   block.text(Name, ofx+Top_Left.width+Namepadding, ofy+91/2);
+  if (type == BlockType.Component) {
+    block.textSize(componentNameSize);
+    block.textAlign(CENTER, CENTER);
+    block.text(ComponentName, ofx+block.width/2, ofy+91/2+40);
+  }
   if (leftCarry || rightCarry) {
     if (leftCarry) {
       block.image(Carry_Left, ofx, ofy+Top_Left.height);
