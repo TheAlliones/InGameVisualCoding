@@ -10,6 +10,7 @@ public class ProgrammExecuter
     private Programm m_programm;
     private bool m_stopped;
     private bool m_running;
+    private ProgrammState m_state = ProgrammState.Off;
 
     public void setProgramm(Programm programm)
     {
@@ -18,6 +19,7 @@ public class ProgrammExecuter
         {
             m_programm.setExecutor(this);
         }
+        m_state = ProgrammState.Off;
     }
 
     public void Start()
@@ -32,7 +34,40 @@ public class ProgrammExecuter
             Utils.console.Log("ERROR", "Robot had no Programm to Execute");
             return;
         }
-        m_programm.ExecuteFunction("OnStart");
+        Utils.monoBehaviour.StartCoroutine(MainLoop());
+        
+    }
+
+
+    IEnumerator MainLoop()
+    {
+        m_programm.ExecuteEvent("OnStart");
+        m_state = ProgrammState.Start;
+        yield return new WaitUntil(() => m_programm.isFunctionFinished("OnStart"));
+        if (!m_programm.hasWaited())
+        {
+            yield return new WaitForSeconds(MsFromTicks(1));
+        }
+        while (!m_stopped)
+        {
+            m_programm.ExecuteEvent("OnUpdate");
+            m_state = ProgrammState.Update;
+            yield return new WaitUntil(() => m_programm.isFunctionFinished("OnUpdate"));
+            if (!m_programm.hasWaited())
+            {
+                yield return new WaitForSeconds(MsFromTicks(1));
+            }
+        }
+        m_programm.ExecuteEvent("OnStop");
+        m_state = ProgrammState.Stop;
+        yield return new WaitUntil(() => m_programm.isFunctionFinished("OnStop"));
+        if (!m_programm.hasWaited())
+        {
+            yield return new WaitForSeconds(MsFromTicks(1));
+        }
+        m_state = ProgrammState.Off;
+        m_running = false;
+        m_stopped = false;
     }
 
 
@@ -43,12 +78,17 @@ public class ProgrammExecuter
             return;
         }
         m_stopped = true;
-        m_running = false;
+        m_state = ProgrammState.Stopped;
     }
 
   
     public static float MsFromTicks(int ticks)
     {
         return ticks * s_secondsPerTick;
+    }
+
+    public ProgrammState getState()
+    {
+        return m_state;
     }
 }

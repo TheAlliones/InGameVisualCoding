@@ -15,6 +15,12 @@ public class Robot : MonoBehaviour
         m_name = "Robot";
     }
 
+    public ProgrammState getState()
+    {
+        return m_executer.getState();
+    }
+
+
     public void setProgramm(Programm programm)
     {
         m_executer.setProgramm(programm);

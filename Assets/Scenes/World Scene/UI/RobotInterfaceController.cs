@@ -10,12 +10,14 @@ public class RobotInterfaceController : MonoBehaviour
     private UIDocument m_document;
     private VisualElement m_root;
     private VisualElement m_interface;
+    private VisualElement m_statusIndicator;
     private Button m_closeButton;
     private TextField m_nameTextField;
     private Button m_startButton;
     private Button m_stopButton;
     private Button m_codeButton;
-
+    public Color[] m_statesColors;
+    public ProgrammState m_state;
 
     private void Start()
     {
@@ -33,6 +35,16 @@ public class RobotInterfaceController : MonoBehaviour
         m_startButton.clicked += StartRobot;
         m_stopButton.clicked += StopRobot;
         m_codeButton.clicked += CodeRobot;
+        m_statusIndicator = m_interface.Q("StatusIndicator");
+    }
+
+    private void Update()
+    {
+        if (m_robot != null)
+        {
+            m_state = m_robot.getState();
+            m_statusIndicator.style.backgroundColor = m_statesColors[(int)m_state];
+        }
     }
 
 
@@ -43,6 +55,8 @@ public class RobotInterfaceController : MonoBehaviour
         m_interface.style.display = DisplayStyle.Flex;
         m_nameTextField.SetValueWithoutNotify(m_robot.m_name);
     }
+
+
 
     private void StartRobot()
     {

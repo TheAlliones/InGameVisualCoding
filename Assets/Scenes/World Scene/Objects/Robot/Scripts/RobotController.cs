@@ -17,6 +17,10 @@ public class RobotController : MonoBehaviour
         {
             return;
         }
+        if(m_robot.getState() != ProgrammState.Off)
+        {
+            return;
+        }
         GameObject.Find("UserInterface").GetComponent<RobotInterfaceController>().OpenForRobot(this);
     }
 

@@ -373,6 +373,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c24a8cb6594b0964b9493320f8a2ae30, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  m_statesColors:
+  - {r: 0.09109115, g: 0.8396226, b: 0.69783455, a: 1}
+  - {r: 0.05281806, g: 1, b: 0, a: 1}
+  - {r: 1, g: 0.5712824, b: 0, a: 1}
+  - {r: 0.41509432, g: 0, b: 0.2725272, a: 1}
+  - {r: 1, g: 0, b: 0, a: 1}
+  m_state: 0
 --- !u!1 &1756822980
 GameObject:
   m_ObjectHideFlags: 0

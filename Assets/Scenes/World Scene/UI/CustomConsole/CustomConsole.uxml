@@ -1,7 +1,7 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xsi="http://www.w3.org/2001/XMLSchema-instance" engine="UnityEngine.UIElements" editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
     <ui:VisualElement name="Screen" picking-mode="Ignore" style="flex-direction: column; flex-grow: 1; background-color: rgba(65, 65, 65, 0.43); border-left-color: rgba(0, 0, 0, 0.68); border-right-color: rgba(0, 0, 0, 0.68); border-top-color: rgba(0, 0, 0, 0.68); border-bottom-color: rgba(0, 0, 0, 0.68); border-left-width: 6px; border-right-width: 6px; border-top-width: 6px; border-bottom-width: 6px; border-top-left-radius: 15px; border-bottom-left-radius: 0; border-top-right-radius: 15px; border-bottom-right-radius: 15px;">
-        <ui:ScrollView scroll-deceleration-rate="0,135" elasticity="0,1" name="ConsolMessageContainer" style="flex-direction: column-reverse; flex-grow: 1;" />
-        <ui:VisualElement style="background-color: rgb(82, 82, 82); flex-direction: row-reverse;">
+        <ui:ScrollView scroll-deceleration-rate="3" elasticity="0,1" name="ConsolMessageContainer" style="flex-direction: column-reverse; flex-grow: 1; flex-basis: 89%;" />
+        <ui:VisualElement style="background-color: rgb(82, 82, 82); flex-direction: row-reverse; height: auto; flex-basis: 11%; flex-shrink: 0;">
             <ui:Button text="Clear" display-tooltip-when-elided="true" name="Clear_Button" />
         </ui:VisualElement>
     </ui:VisualElement>

@@ -105,6 +105,7 @@ public class SaveLoadSystem : MonoBehaviour
             foreach (string block in blocks_layer2)
             {
                 string[] args = block.Split("ʄl3ʄ");
+                if (args.Length < 3) break;
                 GameObject gblock = m_CodeBlocks.addBlock(args[0], new Vector2(float.Parse(args[1]), float.Parse(args[2])));
                 addData aData = gblock.GetComponent<addData>();
                 if (args.Length > 3)
@@ -130,6 +131,7 @@ public class SaveLoadSystem : MonoBehaviour
             foreach (string connector in connector_layer)
             {
                 string[] args = connector.Split("ʄl3ʄ");
+                if (args.Length < 5) break;
                 Connector_Handle handle = m_Connectors.addConnector();
                 handle.m_type = (ConnectorType) int.Parse(args[0]);
                 ConnectorNode_Handel start = m_CodeBlocks.transform.GetChild(int.Parse(args[1])).GetChild(2).GetChild(int.Parse(args[2])).GetComponent<ConnectorNode_Handel>();

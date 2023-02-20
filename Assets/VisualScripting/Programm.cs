@@ -6,8 +6,10 @@ namespace VisualScripting
     {
         private Dictionary<string, Data> variables = new Dictionary<string, Data>();
         private List<Expression> expression = new List<Expression>();
-        public Dictionary<string, int> functions = new Dictionary<string, int>();
+        private Dictionary<string, int> functions = new Dictionary<string, int>();
+        private Dictionary<string, bool> eventsWaited = new Dictionary<string, bool>();
         public ProgrammExecuter m_programmExecuter;
+        private string m_event;
 
         public Programm()
         {
@@ -130,6 +132,19 @@ namespace VisualScripting
                 Utils.monoBehaviour.StartCoroutine(expression[functions[name]].Evaluate());
             }
         }
+        public void ExecuteEvent(string name)
+        {
+            if (functions.ContainsKey(name))
+            {
+                m_event = name;
+                if (eventsWaited.ContainsKey(name))
+                {
+                    eventsWaited.Remove(name);
+                }
+                eventsWaited.Add(name, false);
+                Utils.monoBehaviour.StartCoroutine(expression[functions[name]].Evaluate());
+            }
+        }
         public bool isFunctionFinished(string name)
         {
             if (functions.ContainsKey(name))
@@ -138,7 +153,15 @@ namespace VisualScripting
             }
             return true;
         }
-
+        public void setWaited()
+        {
+            eventsWaited.Remove(m_event);
+            eventsWaited.Add(m_event, true);
+        }
+        public bool hasWaited()
+        {
+            return eventsWaited[m_event];
+        }
     }
 
 }

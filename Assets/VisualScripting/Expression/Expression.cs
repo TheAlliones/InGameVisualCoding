@@ -80,13 +80,20 @@ namespace VisualScripting
             {
                 if(m_following[index] == -1)
                 {
-                    yield return null;
+                    yield return new WaitForSeconds(ProgrammExecuter.MsFromTicks(m_executionticks));
+                    if(m_executionticks > 0) m_programm.setWaited();
                 }
                 else
                 {
                     yield return new WaitForSeconds(ProgrammExecuter.MsFromTicks(m_executionticks));
+                    if (m_executionticks > 0) m_programm.setWaited();
                     yield return Utils.monoBehaviour.StartCoroutine(m_programm.getExpression(m_following[index]).Evaluate());
                 }
+            }
+            else
+            {
+                yield return new WaitForSeconds(ProgrammExecuter.MsFromTicks(m_executionticks));
+                if (m_executionticks > 0) m_programm.setWaited();
             }
         }
 
