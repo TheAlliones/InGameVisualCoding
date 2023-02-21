@@ -42,6 +42,10 @@ void init() {
   leftCarry = true;
   rightCarry = true;
 
+  inputs.add(new Connector("North",ConnectorType.Bool));
+  inputs.add(new Connector("South",ConnectorType.Bool));
+  inputs.add(new Connector("West",ConnectorType.Bool));
+  inputs.add(new Connector("East",ConnectorType.Bool));
   //inputs.add(new Connector("",ConnectorType.));
   //outputs.add(new Connector("",ConnectorType.));
   connectionSize = 20;

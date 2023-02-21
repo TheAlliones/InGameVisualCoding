@@ -10,9 +10,16 @@ public class OmniDirectionalWheelsComponent : RobotComponent
 
     }
 
-    public override Data[] executeMethod(string method)
+    public override Data[] executeMethod(string method, Data[] data)
     {
-        Debug.Log(method);
+        int xd = 0;
+        int yd = 0;
+        if (Boolean.fromData(data[0]).getValue()) { xd++; };
+        if (Boolean.fromData(data[1]).getValue()) { xd--; };
+        if (Boolean.fromData(data[2]).getValue()) { yd++; };
+        if (Boolean.fromData(data[3]).getValue()) { yd--; };
+        m_robot.Move(xd, yd);
+
         return null;
     }
 }

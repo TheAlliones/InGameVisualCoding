@@ -11,7 +11,12 @@ public class ProgrammExecuter
     private bool m_stopped;
     private bool m_running;
     private ProgrammState m_state = ProgrammState.Off;
+    public Robot m_robot;
 
+    public ProgrammExecuter(Robot r)
+    {
+        m_robot = r;
+    }
     public void setProgramm(Programm programm)
     {
         m_programm = programm;

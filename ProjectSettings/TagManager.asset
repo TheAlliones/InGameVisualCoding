@@ -49,3 +49,9 @@ TagManager:
   - name: Code_Connector
     uniqueID: 1779466519
     locked: 0
+  - name: World
+    uniqueID: 1395618729
+    locked: 0
+  - name: Robot
+    uniqueID: 1380206957
+    locked: 0

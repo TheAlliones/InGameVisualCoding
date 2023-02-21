@@ -84,6 +84,9 @@ namespace VisualScripting
                 case "Delay":
                     expression.Add(new vsb_Delay());
                     break;
+                case "OmniDirectionalWheels_Move":
+                    expression.Add(new vsb_OmniDirectionalWheels_Move());
+                    break;
                 default:
                     added = false;
                     break;
@@ -134,9 +137,9 @@ namespace VisualScripting
         }
         public void ExecuteEvent(string name)
         {
+            m_event = name;
             if (functions.ContainsKey(name))
             {
-                m_event = name;
                 if (eventsWaited.ContainsKey(name))
                 {
                     eventsWaited.Remove(name);
@@ -160,6 +163,14 @@ namespace VisualScripting
         }
         public bool hasWaited()
         {
+            if (m_event == null)
+            {
+                return false;
+            }
+            if (!eventsWaited.ContainsKey(m_event))
+            {
+                return false;
+            }
             return eventsWaited[m_event];
         }
     }
