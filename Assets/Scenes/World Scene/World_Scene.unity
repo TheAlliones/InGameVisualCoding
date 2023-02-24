@@ -298,6 +298,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_robot: {fileID: 0}
+  m_robotPrefab: {fileID: 4898138767763103272, guid: c3645d2142e504840bc2cda31b13ebe4, type: 3}
 --- !u!1 &1179456404
 GameObject:
   m_ObjectHideFlags: 0

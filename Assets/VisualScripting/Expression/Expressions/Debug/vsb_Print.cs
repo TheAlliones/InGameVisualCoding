@@ -10,13 +10,14 @@ namespace VisualScripting
         {
             m_evaluatedData = new Data[0];
             yield return Utils.monoBehaviour.StartCoroutine(getData(0));
+            string name = m_programm.m_programmExecuter.m_robot.m_name;
             if (mc_getData_data == null)
             {
-               Utils.console.Log("Programm","");
+               Utils.console.Log(name, "");
             }
             else
             {
-                Utils.console.Log("Programm", mc_getData_data.toString());
+                Utils.console.Log(name, mc_getData_data.toString());
             }
         }
     }

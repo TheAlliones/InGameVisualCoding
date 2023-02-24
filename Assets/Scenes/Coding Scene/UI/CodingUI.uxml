@@ -1,7 +1,8 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xsi="http://www.w3.org/2001/XMLSchema-instance" engine="UnityEngine.UIElements" editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <ui:Template name="CategoryButton" src="project://database/Assets/Scenes/Coding%20Scene/UI/BlockPicker/CategoryButton.uxml?fileID=9197481963319205126&amp;guid=2b84fcd64f6110745aa6b4c48f71391a&amp;type=3#CategoryButton" />
     <Style src="project://database/Assets/Scenes/Coding%20Scene/UI/CodingUSS.uss?fileID=7433441132597879392&amp;guid=8390d65ce786e8141881b41311625162&amp;type=3#CodingUSS" />
-    <ui:VisualElement picking-mode="Ignore" name="Screen" style="flex-basis: 100%; flex-grow: 0; justify-content: space-between;">
-        <ui:VisualElement picking-mode="Ignore" name="UpperBar" style="flex-direction: column;">
+    <ui:VisualElement picking-mode="Ignore" name="Screen" style="flex-basis: 100%; flex-grow: 0; justify-content: space-between; flex-direction: row;">
+        <ui:VisualElement picking-mode="Ignore" name="LeftBar" style="flex-direction: column;">
             <ui:VisualElement name="Top" picking-mode="Ignore" style="flex-direction: row;">
                 <ui:Button display-tooltip-when-elided="true" name="Back_Button" focusable="false" enable-rich-text="false" class="DefaultButton" style="background-image: url(&apos;project://database/Assets/Scenes/Coding%20Scene/UI/Art/Execute.png?fileID=2800000&amp;guid=c78d494d20e36a54c8099c572312eab2&amp;type=3#Execute&apos;);" />
             </ui:VisualElement>
@@ -10,12 +11,56 @@
                 <ui:Button display-tooltip-when-elided="true" name="ZoomMinus_Button" class="DefaultButton" style="width: 50px; height: 50px; background-image: url(&apos;project://database/Assets/Scenes/Coding%20Scene/UI/Art/ZoomMinus.png?fileID=2800000&amp;guid=c575bbfddeab7b946819ce63de708901&amp;type=3#ZoomMinus&apos;);" />
             </ui:VisualElement>
         </ui:VisualElement>
-        <ui:VisualElement picking-mode="Ignore" name="MiddelBar" style="flex-direction: row; justify-content: flex-end; align-items: center;">
-            <ui:Button display-tooltip-when-elided="true" name="BlockAdd_Button" class="DefaultButton" style="width: 70px; height: 70px; background-image: url(&apos;project://database/Assets/Scenes/Coding%20Scene/UI/Art/Add.png?fileID=2800000&amp;guid=98c69934f1e455344976c14612f4d806&amp;type=3#Add&apos;);" />
-            <ui:TextField picking-mode="Ignore" value="text" text="Block Name" focusable="true" name="BlockAdd_TextField" class="TextField" style="height: 70px; width: 200px; background-color: rgb(75, 75, 75); border-left-width: 5px; border-right-width: 5px; border-top-width: 5px; border-bottom-width: 5px; border-left-color: rgb(48, 48, 48); border-right-color: rgb(48, 48, 48); border-top-color: rgb(48, 48, 48); border-bottom-color: rgb(48, 48, 48);" />
-        </ui:VisualElement>
-        <ui:VisualElement picking-mode="Ignore" name="LowerBar" style="flex-direction: row-reverse; justify-content: space-between; align-items: flex-end;">
-            <ui:VisualElement name="TrashCan" class="DefaultButton" style="-unity-background-scale-mode: scale-and-crop; background-image: url(&apos;project://database/Assets/Scenes/Coding%20Scene/UI/Art/TrashCan_Close.png?fileID=2800000&amp;guid=24922813eb149044aaa6ba87a303e26f&amp;type=3#TrashCan_Close&apos;);" />
+        <ui:VisualElement picking-mode="Ignore" name="RightBar" style="flex-direction: row-reverse; width: auto; justify-content: flex-start;">
+            <ui:VisualElement name="BlockPicker" style="flex-grow: 1; background-color: rgba(75, 75, 75, 0.63); border-left-color: rgb(0, 0, 0); border-right-color: rgb(0, 0, 0); border-top-color: rgb(0, 0, 0); border-bottom-color: rgb(0, 0, 0); border-left-width: 2px; border-right-width: 2px; border-top-width: 2px; border-bottom-width: 2px;">
+                <ui:VisualElement name="Top" style="flex-direction: row; align-items: flex-start; justify-content: space-between; border-left-color: rgb(99, 99, 99); border-right-color: rgb(99, 99, 99); border-top-color: rgb(99, 99, 99); border-bottom-color: rgb(99, 99, 99); background-color: rgba(65, 65, 65, 0.64); border-top-left-radius: 9px; border-bottom-left-radius: 9px; border-top-right-radius: 9px; border-bottom-right-radius: 9px; border-left-width: 4px; border-right-width: 4px; border-top-width: 4px; border-bottom-width: 4px; margin-left: 4px; margin-right: 4px; margin-top: 4px; margin-bottom: 4px; flex-shrink: 0;">
+                    <ui:VisualElement name="LeftCategory">
+                        <ui:Instance template="CategoryButton" name="CategoryButton" />
+                        <ui:Instance template="CategoryButton" name="CategoryButton" />
+                        <ui:Instance template="CategoryButton" name="CategoryButton" />
+                        <ui:Instance template="CategoryButton" name="CategoryButton" />
+                        <ui:Instance template="CategoryButton" name="CategoryButton" />
+                        <ui:Instance template="CategoryButton" name="CategoryButton" />
+                        <ui:Instance template="CategoryButton" name="CategoryButton" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="LeftSubCategory">
+                        <ui:Instance template="CategoryButton" name="CategoryButton" />
+                        <ui:Instance template="CategoryButton" name="CategoryButton" />
+                        <ui:Instance template="CategoryButton" name="CategoryButton" />
+                        <ui:Instance template="CategoryButton" name="CategoryButton" />
+                        <ui:Instance template="CategoryButton" name="CategoryButton" />
+                        <ui:Instance template="CategoryButton" name="CategoryButton" />
+                        <ui:Instance template="CategoryButton" name="CategoryButton" />
+                    </ui:VisualElement>
+                    <ui:VisualElement style="width: 10px; height: 100%; background-color: rgb(36, 36, 36);" />
+                    <ui:VisualElement name="RightCategory">
+                        <ui:Instance template="CategoryButton" name="CategoryButton" />
+                        <ui:Instance template="CategoryButton" name="CategoryButton" />
+                        <ui:Instance template="CategoryButton" name="CategoryButton" />
+                        <ui:Instance template="CategoryButton" name="CategoryButton" />
+                        <ui:Instance template="CategoryButton" name="CategoryButton" />
+                        <ui:Instance template="CategoryButton" name="CategoryButton" />
+                        <ui:Instance template="CategoryButton" name="CategoryButton" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="RightSubCategory">
+                        <ui:Instance template="CategoryButton" name="CategoryButton" />
+                        <ui:Instance template="CategoryButton" name="CategoryButton" />
+                        <ui:Instance template="CategoryButton" name="CategoryButton" />
+                        <ui:Instance template="CategoryButton" name="CategoryButton" />
+                        <ui:Instance template="CategoryButton" name="CategoryButton" />
+                        <ui:Instance template="CategoryButton" name="CategoryButton" />
+                        <ui:Instance template="CategoryButton" name="CategoryButton" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement name="Bottom" style="flex-direction: row; flex-grow: 1;">
+                    <ui:ScrollView focusable="false" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="AlwaysVisible" name="LeftBlockList" touch-scroll-type="Unrestricted" style="flex-grow: 1; width: 50%;" />
+                    <ui:ScrollView focusable="false" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="AlwaysVisible" name="RightBlockList" style="flex-grow: 1; width: 50%;" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="Left" picking-mode="Ignore" style="flex-direction: column-reverse; justify-content: space-between; align-items: flex-end;">
+                <ui:VisualElement name="TrashCan" class="DefaultButton" style="-unity-background-scale-mode: scale-to-fit; background-image: url(&apos;project://database/Assets/Scenes/Coding%20Scene/UI/Art/TrashCan_Close.png?fileID=2800000&amp;guid=24922813eb149044aaa6ba87a303e26f&amp;type=3#TrashCan_Close&apos;);" />
+                <ui:Button text="X" display-tooltip-when-elided="true" name="BlockPickerCloseButton" style="width: 50px; height: 50px; background-image: none; font-size: 43px; color: rgb(0, 0, 0); background-color: rgb(99, 99, 99); border-left-width: 2px; border-right-width: 2px; border-top-width: 2px; border-bottom-width: 2px; border-top-left-radius: 15px; border-bottom-left-radius: 15px;" />
+            </ui:VisualElement>
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

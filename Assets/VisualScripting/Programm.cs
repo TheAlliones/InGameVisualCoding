@@ -4,10 +4,10 @@ namespace VisualScripting
 {
     public class Programm
     {
-        private Dictionary<string, Data> variables = new Dictionary<string, Data>();
-        private List<Expression> expression = new List<Expression>();
-        private Dictionary<string, int> functions = new Dictionary<string, int>();
-        private Dictionary<string, bool> eventsWaited = new Dictionary<string, bool>();
+        private Dictionary<string, Data> m_variables = new Dictionary<string, Data>();
+        private List<Expression> m_expression = new List<Expression>();
+        private Dictionary<string, int> m_functions = new Dictionary<string, int>();
+        private Dictionary<string, bool> m_eventsWaited = new Dictionary<string, bool>();
         public ProgrammExecuter m_programmExecuter;
         private string m_event;
 
@@ -25,67 +25,67 @@ namespace VisualScripting
             switch (name)
             {
                 case "Divide":
-                    expression.Add(new vsb_Divide());
+                    m_expression.Add(new vsb_Divide());
                     break;
                 case "GetFromVariable":
-                    expression.Add(new vsb_GetFromVariable());
+                    m_expression.Add(new vsb_GetFromVariable());
                     break;
                 case "Plus":
-                    expression.Add(new vsb_Plus());
+                    m_expression.Add(new vsb_Plus());
                     break;
                 case "Minus":
-                    expression.Add(new vsb_Minus());
+                    m_expression.Add(new vsb_Minus());
                     break;
                 case "Multiply":
-                    expression.Add(new vsb_Multiply());
+                    m_expression.Add(new vsb_Multiply());
                     break;
                 case "Print":
-                    expression.Add(new vsb_Print());
+                    m_expression.Add(new vsb_Print());
                     break;
                 case "StoreToVariable":
-                    expression.Add(new vsb_StoreToVariable());
+                    m_expression.Add(new vsb_StoreToVariable());
                     break;
                 case "Text":
-                    expression.Add(new vsb_Text());
+                    m_expression.Add(new vsb_Text());
                     break;
                 case "Number":
-                    expression.Add(new vsb_Number());
+                    m_expression.Add(new vsb_Number());
                     break;
                 case "Branch":
-                    expression.Add(new vsb_Branch());
+                    m_expression.Add(new vsb_Branch());
                     break;
                 case "Equals":
-                    expression.Add(new vsb_Equals());
+                    m_expression.Add(new vsb_Equals());
                     break;
                 case "Lesser":
-                    expression.Add(new vsb_Lesser());
+                    m_expression.Add(new vsb_Lesser());
                     break;
                 case "Greater":
-                    expression.Add(new vsb_Greater());
+                    m_expression.Add(new vsb_Greater());
                     break;
                 case "Boolean":
-                    expression.Add(new vsb_Boolean());
+                    m_expression.Add(new vsb_Boolean());
                     break;
                 case "DataBranch":
-                    expression.Add(new vsb_DataBranch());
+                    m_expression.Add(new vsb_DataBranch());
                     break;
                 case "While-Loop":
-                    expression.Add(new vsb_While_Loop());
+                    m_expression.Add(new vsb_While_Loop());
                     break;
                 case "For-Loop":
-                    expression.Add(new vsb_For_Loop());
+                    m_expression.Add(new vsb_For_Loop());
                     break;
                 case "Not":
-                    expression.Add(new vsb_Not());
+                    m_expression.Add(new vsb_Not());
                     break;
                 case "Modulo":
-                    expression.Add(new vsb_Modulo());
+                    m_expression.Add(new vsb_Modulo());
                     break;
                 case "Delay":
-                    expression.Add(new vsb_Delay());
+                    m_expression.Add(new vsb_Delay());
                     break;
                 case "OmniDirectionalWheels_Move":
-                    expression.Add(new vsb_OmniDirectionalWheels_Move());
+                    m_expression.Add(new vsb_OmniDirectionalWheels_Move());
                     break;
                 default:
                     added = false;
@@ -95,71 +95,75 @@ namespace VisualScripting
         }
         public int getAmount()
         {
-            return expression.Count;
+            return m_expression.Count;
         }
         public void setupExpression(int index,string[] inputs, int[] following, Data[] addData)
         {
-            expression[index].setup(this,inputs, following, addData);
+            m_expression[index].setup(this,inputs, following, addData);
         }
         public Expression getExpression(int index)
         {
-            if(expression.Count > index)
+            if(m_expression.Count > index)
             {
-                return expression[index];
+                return m_expression[index];
             }
             return null;
         }
         public Data getVariable(string id)
         {
-            if (variables.ContainsKey(id))
+            if (m_variables.ContainsKey(id))
             {
-                return variables[id];
+                return m_variables[id];
             }
             return null;
         }
         public void setVariable(string id, Data value) {
-            if (variables.ContainsKey(id))
+            if (m_variables.ContainsKey(id))
             {
-                variables.Remove(id);
+                m_variables.Remove(id);
             }
-            variables.Add(id, value);
+            m_variables.Add(id, value);
         }
         public void addFunction(string name, int index)
         {
-            functions.Add(name, index);
+            m_functions.Add(name, index);
         }
         public void ExecuteFunction(string name)
         {
-            if (functions.ContainsKey(name))
+            if (m_functions.ContainsKey(name))
             {
-                Utils.monoBehaviour.StartCoroutine(expression[functions[name]].Evaluate());
+                Utils.monoBehaviour.StartCoroutine(m_expression[m_functions[name]].Evaluate());
             }
         }
         public void ExecuteEvent(string name)
         {
             m_event = name;
-            if (functions.ContainsKey(name))
+            if (m_functions.ContainsKey(name))
             {
-                if (eventsWaited.ContainsKey(name))
+                if (m_eventsWaited.ContainsKey(name))
                 {
-                    eventsWaited.Remove(name);
+                    m_eventsWaited.Remove(name);
                 }
-                eventsWaited.Add(name, false);
-                Utils.monoBehaviour.StartCoroutine(expression[functions[name]].Evaluate());
+                m_eventsWaited.Add(name, false);
+                Utils.monoBehaviour.StartCoroutine(m_expression[m_functions[name]].Evaluate());
             }
         }
         public bool isFunctionFinished(string name)
         {
-            if (functions.ContainsKey(name))
+            if (m_functions.ContainsKey(name))
             {
-                return expression[functions[name]].m_finsihed;
+                return m_expression[m_functions[name]].m_finsihed;
             }
             return true;
         }
+        public bool existsFucntion(string name)
+        {
+            return m_functions.ContainsKey(name);
+        }
         public void setWaited()
         {
-            eventsWaited.Remove(m_event);
-            eventsWaited.Add(m_event, true);
+            m_eventsWaited.Remove(m_event);
+            m_eventsWaited.Add(m_event, true);
         }
         public bool hasWaited()
         {
@@ -167,11 +171,11 @@ namespace VisualScripting
             {
                 return false;
             }
-            if (!eventsWaited.ContainsKey(m_event))
+            if (!m_eventsWaited.ContainsKey(m_event))
             {
                 return false;
             }
-            return eventsWaited[m_event];
+            return m_eventsWaited[m_event];
         }
     }
 

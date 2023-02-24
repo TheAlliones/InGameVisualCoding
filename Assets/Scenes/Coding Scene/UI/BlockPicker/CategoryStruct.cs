@@ -1,0 +1,11 @@
+﻿using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+[System.Serializable]
+public struct CategoryStruct
+{
+    public string m_name;
+    public Color m_color;
+    public SubCategoryStruct[] m_subCategories;
+}

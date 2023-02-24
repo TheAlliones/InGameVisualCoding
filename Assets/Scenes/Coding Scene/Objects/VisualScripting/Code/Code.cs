@@ -30,6 +30,10 @@ public class Code : MonoBehaviour
         }
         return null;
     }
+    public void addBlockMid(string name)
+    {
+        addBlock(name, Vector2.zero);
+    }
     public void addBlock(string name)
     {
         addBlock(name, Vector2.zero);

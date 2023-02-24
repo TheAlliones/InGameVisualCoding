@@ -33,46 +33,66 @@ public class ProgrammExecuter
         {
             return;
         }
-        m_running = true;
         if (m_programm == null)
         {
             Utils.console.Log("ERROR", "Robot had no Programm to Execute");
             return;
         }
+        m_running = true;
         Utils.monoBehaviour.StartCoroutine(MainLoop());
-        
     }
 
 
     IEnumerator MainLoop()
     {
-        m_programm.ExecuteEvent("OnStart");
-        m_state = ProgrammState.Start;
-        yield return new WaitUntil(() => m_programm.isFunctionFinished("OnStart"));
-        if (!m_programm.hasWaited())
+        if (m_programm.existsFucntion("OnStart"))
         {
-            yield return new WaitForSeconds(MsFromTicks(1));
-        }
-        while (!m_stopped)
-        {
-            m_programm.ExecuteEvent("OnUpdate");
-            m_state = ProgrammState.Update;
-            yield return new WaitUntil(() => m_programm.isFunctionFinished("OnUpdate"));
+            m_programm.ExecuteEvent("OnStart");
+            m_state = ProgrammState.Start;
+            yield return new WaitUntil(() => m_programm.isFunctionFinished("OnStart"));
             if (!m_programm.hasWaited())
             {
                 yield return new WaitForSeconds(MsFromTicks(1));
             }
         }
-        m_programm.ExecuteEvent("OnStop");
-        m_state = ProgrammState.Stop;
-        yield return new WaitUntil(() => m_programm.isFunctionFinished("OnStop"));
-        if (!m_programm.hasWaited())
+        m_state = ProgrammState.Update;
+        while (!m_stopped)
         {
-            yield return new WaitForSeconds(MsFromTicks(1));
+            if (m_programm.existsFucntion("OnUpdate"))
+            {
+                m_programm.ExecuteEvent("OnUpdate");
+                yield return new WaitUntil(() => m_programm.isFunctionFinished("OnUpdate"));
+                if (!m_programm.hasWaited())
+                {
+                    yield return new WaitForSeconds(MsFromTicks(1));
+                }
+            }
+            else
+            {
+                yield return new WaitForSeconds(MsFromTicks(1));
+            }
+            
         }
-        m_state = ProgrammState.Off;
-        m_running = false;
-        m_stopped = false;
+        if (m_programm.existsFucntion("OnStop"))
+        {
+            m_programm.ExecuteEvent("OnStop");
+            m_state = ProgrammState.Stop;
+            yield return new WaitUntil(() => m_programm.isFunctionFinished("OnStop"));
+            if (!m_programm.hasWaited())
+            {
+                yield return new WaitForSeconds(MsFromTicks(1));
+            }
+            m_state = ProgrammState.Off;
+            m_running = false;
+            m_stopped = false;
+        }
+        else
+        {
+            m_state = ProgrammState.Off;
+            m_running = false;
+            m_stopped = false;
+        }
+        
     }
 
 

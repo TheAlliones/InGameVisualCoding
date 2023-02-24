@@ -16,7 +16,7 @@ public class Camera_Collider : MonoBehaviour
         UpdateCollider();
     }
 
-    private void UpdateCollider()
+    public void UpdateCollider()
     {
         m_sizeY = m_cam.orthographicSize * 2;
         m_ratio = (float)Screen.width / (float)Screen.height;

@@ -8,7 +8,9 @@ public class WorldManager : MonoBehaviour
 {
     public Robot m_robot;
 
-    void Awake()
+    public GameObject m_robotPrefab;
+
+    private void Awake()
     {
         GameObject[] managers = GameObject.FindGameObjectsWithTag("WorldManager");
         if (managers.Length > 1)
@@ -16,6 +18,14 @@ public class WorldManager : MonoBehaviour
             Destroy(gameObject);
         }
         DontDestroyOnLoad(gameObject);
+
+    }
+
+    private void Start()
+    {
+        GameObject g = Instantiate(m_robotPrefab);
+        Transform robots = GameObject.Find("Robots").transform;
+        g.transform.parent = robots;
     }
 
     public void SwitchToCodingScene(Robot codedrobot)
