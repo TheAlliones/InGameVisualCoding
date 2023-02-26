@@ -5,10 +5,6 @@ namespace VisualScripting
 {
     public class vsb_For_Loop : Expression
     {
-        public vsb_For_Loop()
-        {
-            m_newevaluate = false;
-        }
 
         protected override IEnumerator evaluate()
         {

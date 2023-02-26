@@ -1,7 +1,7 @@
 .TextField > TextInput {
     background-color: rgba(0, 0, 0, 0.08);
     color: rgb(255, 255, 255);
-    font-size: 31px;
+    font-size: 30px;
     -unity-font-style: bold;
     text-shadow: 0 0 0 rgb(0, 0, 0);
     border-left-color: rgba(0, 0, 0, 0);
@@ -24,11 +24,11 @@
     border-bottom-left-radius: 4px;
     border-top-right-radius: 4px;
     border-bottom-right-radius: 4px;
-    border-left-color: rgba(135, 135, 135, 255);
-    border-right-color: rgba(135, 135, 135, 255);
-    border-top-color: rgba(135, 135, 135, 255);
-    border-bottom-color: rgba(135, 135, 135, 255);
-    color: rgba(255, 255, 255, 255);
+    border-left-color: rgb(135, 135, 135);
+    border-right-color: rgb(135, 135, 135);
+    border-top-color: rgb(135, 135, 135);
+    border-bottom-color: rgb(135, 135, 135);
+    color: rgb(255, 255, 255);
     width: 70px;
     -unity-font-style: normal;
 }
@@ -41,6 +41,6 @@
 }
 
 .Controll_Button:active {
-    color: rgba(60, 60, 60, 255);
+    color: rgb(60, 60, 60);
     -unity-font-style: bold;
 }

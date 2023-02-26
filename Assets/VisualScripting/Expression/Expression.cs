@@ -69,6 +69,7 @@ namespace VisualScripting
         public IEnumerator Evaluate()
         {
             m_finsihed = false;
+            m_newevaluate = false;
             yield return Utils.monoBehaviour.StartCoroutine(evaluate());
             yield return Utils.monoBehaviour.StartCoroutine(EvaluateFollowing(0));
             m_finsihed = true;

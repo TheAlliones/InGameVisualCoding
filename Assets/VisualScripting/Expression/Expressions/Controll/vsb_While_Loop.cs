@@ -6,10 +6,6 @@ namespace VisualScripting
     public class vsb_While_Loop : Expression
     {
         public static int maxInterations = 1000;
-        public vsb_While_Loop()
-        {
-            m_newevaluate = false;
-        }
 
         protected override IEnumerator evaluate()
         {

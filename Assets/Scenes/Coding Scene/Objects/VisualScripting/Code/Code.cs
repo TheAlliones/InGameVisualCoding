@@ -32,7 +32,7 @@ public class Code : MonoBehaviour
     }
     public void addBlockMid(string name)
     {
-        addBlock(name, Vector2.zero);
+        addBlock(name, GetCameraCenterInWorldSpace());
     }
     public void addBlock(string name)
     {
@@ -118,5 +118,13 @@ public class Code : MonoBehaviour
             }
         }
         m_programm = compiler.Compile(startNodes.ToArray());
+    }
+
+    Vector2 GetCameraCenterInWorldSpace()
+    {
+        Camera camera = Camera.main;
+        Vector2 screenCenter = new Vector3(Screen.width / 2f, Screen.height / 2f);
+        Vector2 worldCenter = camera.ScreenToWorldPoint(screenCenter);
+        return worldCenter;
     }
 }

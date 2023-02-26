@@ -20,7 +20,7 @@ namespace VisualScripting
             yield return Utils.monoBehaviour.StartCoroutine(getData(3));
             data[3] = mc_getData_data;
 
-            m_programm.m_programmExecuter.m_robot.m_cmanager.executeMethodInComponent("OmniDirectionalWheels", "Move",data);
+            m_programm.m_programmExecuter.m_robot.m_cmanager.executeMethodInComponentM("OmniDirectionalWheels", "Move",data);
             yield return null;
         }
     }

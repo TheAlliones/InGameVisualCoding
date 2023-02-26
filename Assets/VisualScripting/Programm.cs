@@ -16,10 +16,7 @@ namespace VisualScripting
 
         }
 
-        public void setExecutor(ProgrammExecuter executor)
-        {
-            m_programmExecuter = executor;
-        }
+
         public bool addExpression(string name) {
             bool added = true;
             switch (name)
@@ -87,11 +84,39 @@ namespace VisualScripting
                 case "OmniDirectionalWheels_Move":
                     m_expression.Add(new vsb_OmniDirectionalWheels_Move());
                     break;
+                case "Wheels_Forward":
+                    m_expression.Add(new vsb_Wheels_Forward());
+                    break;
+                case "Wheels_Backward":
+                    m_expression.Add(new vsb_Wheels_Backward());
+                    break;
+                case "Wheels_TurnLeft":
+                    m_expression.Add(new vsb_Wheels_TurnLeft());
+                    break;
+                case "Wheels_TurnRight":
+                    m_expression.Add(new vsb_Wheels_TurnRight());
+                    break;
+                case "Direction":
+                    m_expression.Add(new vsb_Direction());
+                    break;
+                case "UltraSonicSensor_GetDistance":
+                    m_expression.Add(new vsb_UltraSonicSensor_GetDistance());
+                    break;
+                case "And":
+                    m_expression.Add(new vsb_And());
+                    break;
+                case "Or":
+                    m_expression.Add(new vsb_Or());
+                    break;
                 default:
                     added = false;
                     break;
             }
             return added;
+        }
+        public void setExecutor(ProgrammExecuter executor)
+        {
+            m_programmExecuter = executor;
         }
         public int getAmount()
         {

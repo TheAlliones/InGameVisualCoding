@@ -267,6 +267,7 @@ MonoBehaviour:
   m_addNumbers:
   - m_value: 0
     m_inputField: {fileID: 7938709913788451498}
+    m_dropDownField: {fileID: 0}
   m_addBoolean: []
 --- !u!114 &5058225284436059737
 MonoBehaviour:
@@ -294,6 +295,10 @@ PrefabInstance:
     - target: {fileID: 1011938637912940508, guid: 8dd1900a7cc948341b6cbe4cf1c65783, type: 3}
       propertyPath: m_Name
       value: TextInputField
+      objectReference: {fileID: 0}
+    - target: {fileID: 1066562665206343923, guid: 8dd1900a7cc948341b6cbe4cf1c65783, type: 3}
+      propertyPath: m_Text
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1066562665206343923, guid: 8dd1900a7cc948341b6cbe4cf1c65783, type: 3}
       propertyPath: m_ContentType
@@ -378,6 +383,20 @@ PrefabInstance:
     - target: {fileID: 1471042457795043737, guid: 8dd1900a7cc948341b6cbe4cf1c65783, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2992514961196875076, guid: 8dd1900a7cc948341b6cbe4cf1c65783, type: 3}
+      propertyPath: m_text
+      value: 'Enter number...
+
+'
+      objectReference: {fileID: 0}
+    - target: {fileID: 2992514961196875076, guid: 8dd1900a7cc948341b6cbe4cf1c65783, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5627617023737945097, guid: 8dd1900a7cc948341b6cbe4cf1c65783, type: 3}
+      propertyPath: m_text
+      value: "0\u200B"
       objectReference: {fileID: 0}
     - target: {fileID: 6699634768721391214, guid: 8dd1900a7cc948341b6cbe4cf1c65783, type: 3}
       propertyPath: m_SizeDelta.x

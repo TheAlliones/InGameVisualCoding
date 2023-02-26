@@ -6,10 +6,10 @@ using UnityEngine;
 
 public class ProgrammExecuter
 {
-    static float s_secondsPerTick = 1;
+    static float s_secondsPerTick = 0.5f;
     private Programm m_programm;
     private bool m_stopped;
-    private bool m_running;
+    public bool m_running;
     private ProgrammState m_state = ProgrammState.Off;
     public Robot m_robot;
 
@@ -115,5 +115,10 @@ public class ProgrammExecuter
     public ProgrammState getState()
     {
         return m_state;
+    }
+
+    public static void setSecPerTick(float newValue)
+    {
+        s_secondsPerTick = newValue;
     }
 }

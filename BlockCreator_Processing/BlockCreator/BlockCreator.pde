@@ -35,17 +35,16 @@ PImage Carry_Right_None;
 PGraphics block;
 
 void init() {
-  Name = "Move";
-  ComponentName = "OmiDirectionalWheels";
-  type = BlockType.Component;
+  Name = "Or";
+  ComponentName = "Ultrasonic-Sensor";
+  type = BlockType.Bool;
 
-  leftCarry = true;
-  rightCarry = true;
+  leftCarry = false;
+  rightCarry = false;
 
-  inputs.add(new Connector("North",ConnectorType.Bool));
-  inputs.add(new Connector("South",ConnectorType.Bool));
-  inputs.add(new Connector("West",ConnectorType.Bool));
-  inputs.add(new Connector("East",ConnectorType.Bool));
+  inputs.add(new Connector("Boolean 1",ConnectorType.Bool));
+  inputs.add(new Connector("Boolean 2",ConnectorType.Bool));
+  outputs.add(new Connector("Result",ConnectorType.Bool));
   //inputs.add(new Connector("",ConnectorType.));
   //outputs.add(new Connector("",ConnectorType.));
   connectionSize = 20;

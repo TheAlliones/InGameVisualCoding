@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -9,10 +10,27 @@ public class addNumber
 {
     public double m_value;
     public TMP_InputField m_inputField;
+    public TMP_Dropdown m_dropDownField;
 
     public void init()
     {
-        m_inputField.onValueChanged.AddListener(UpdateValue);
+        if(m_inputField != null)
+        {
+            m_inputField.onValueChanged.AddListener(UpdateValue);
+        }
+        if(m_dropDownField != null)
+        {
+            m_dropDownField.onValueChanged.AddListener(UpdateValue);
+        }
+    }
+
+    private void UpdateValue(int value)
+    {
+        if (Utils.overUI)
+        {
+            return;
+        }
+        m_value = value;
     }
 
     public void UpdateValue(string value)
@@ -35,9 +53,15 @@ public class addNumber
     public void setValue(double value)
     {
         m_value = value;
-        m_inputField.text = m_value.ToString();
+        if (m_inputField != null)
+        {
+            m_inputField.text = m_value.ToString();
+        }
+        if (m_dropDownField != null)
+        {
+            m_dropDownField.value = (int)m_value;
+        }
     }
-
     public double getValue()
     {
         return m_value;

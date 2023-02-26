@@ -36,6 +36,7 @@ public class RobotInterfaceController : MonoBehaviour
         m_stopButton.clicked += StopRobot;
         m_codeButton.clicked += CodeRobot;
         m_statusIndicator = m_interface.Q("StatusIndicator");
+
     }
 
     private void Update()
@@ -44,6 +45,13 @@ public class RobotInterfaceController : MonoBehaviour
         {
             m_state = m_robot.getState();
             m_statusIndicator.style.backgroundColor = m_statesColors[(int)m_state];
+        }
+        else
+        {
+            if(GameObject.Find("Robots").transform.childCount > 0)
+            {
+                OpenForRobot(GameObject.Find("Robots").transform.GetChild(0).GetComponent<RobotController>());
+            }
         }
     }
 
@@ -68,6 +76,10 @@ public class RobotInterfaceController : MonoBehaviour
     }
     private void CodeRobot()
     {
+        if (m_robot.m_executer.m_running)
+        {
+            return;
+        }
         m_robotController.Code();
     }
 

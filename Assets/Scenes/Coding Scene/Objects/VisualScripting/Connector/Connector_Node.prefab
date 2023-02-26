@@ -48,7 +48,7 @@ CircleCollider2D:
   m_UsedByComposite: 0
   m_Offset: {x: 0, y: 0}
   serializedVersion: 2
-  m_Radius: 0.15
+  m_Radius: 0.3
 --- !u!114 &1812744935284931565
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -61,7 +61,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b4d019be0c1879c4cb23ff3a4ad413c9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  s_connector_Prefab: {fileID: 3367904739868327933, guid: e1e5d81063a524945b15247e9ea2e741, type: 3}
-  m_connector: {fileID: 0}
-  Start_End: 0
-  type: 0
+  m_connectorHandle: {fileID: 0}
+  m_Start_End: 1
+  m_type: 0
+  m_FunctionName: 

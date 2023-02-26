@@ -107,23 +107,30 @@ public class SaveLoadSystem : MonoBehaviour
                 string[] args = block.Split("ʄl3ʄ");
                 if (args.Length < 3) break;
                 GameObject gblock = m_CodeBlocks.addBlock(args[0], new Vector2(float.Parse(args[1]), float.Parse(args[2])));
-                addData aData = gblock.GetComponent<addData>();
-                if (args.Length > 3)
+                if(gblock == null)
                 {
-                    string[] addStrings = args[3].Split("ʄl4ʄ");
-                    string[] addNumbers = args[4].Split("ʄl4ʄ");
-                    string[] addBoolean = args[5].Split("ʄl4ʄ");
-                    for (int i = 0; i < aData.m_addStrings.Length; i++)
+                    Debug.Log("null");
+                }
+                else
+                {
+                    addData aData = gblock.GetComponent<addData>();
+                    if (args.Length > 3)
                     {
-                        aData.m_addStrings[i].setValue(addStrings[i]);
-                    }
-                    for (int i = 0; i < aData.m_addNumbers.Length; i++)
-                    {
-                        aData.m_addNumbers[i].setValue(double.Parse(addNumbers[i]));
-                    }
-                    for (int i = 0; i < aData.m_addBoolean.Length; i++)
-                    {
-                        aData.m_addBoolean[i].setValue(bool.Parse(addBoolean[i]));
+                        string[] addStrings = args[3].Split("ʄl4ʄ");
+                        string[] addNumbers = args[4].Split("ʄl4ʄ");
+                        string[] addBoolean = args[5].Split("ʄl4ʄ");
+                        for (int i = 0; i < aData.m_addStrings.Length; i++)
+                        {
+                            aData.m_addStrings[i].setValue(addStrings[i]);
+                        }
+                        for (int i = 0; i < aData.m_addNumbers.Length; i++)
+                        {
+                            aData.m_addNumbers[i].setValue(double.Parse(addNumbers[i]));
+                        }
+                        for (int i = 0; i < aData.m_addBoolean.Length; i++)
+                        {
+                            aData.m_addBoolean[i].setValue(bool.Parse(addBoolean[i]));
+                        }
                     }
                 }
             }
