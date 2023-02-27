@@ -6,7 +6,7 @@ using UnityEngine;
 
 public class ProgrammExecuter
 {
-    static float s_secondsPerTick = 0.5f;
+    static float s_secondsPerTick = 1f;
     private Programm m_programm;
     private bool m_stopped;
     public bool m_running;

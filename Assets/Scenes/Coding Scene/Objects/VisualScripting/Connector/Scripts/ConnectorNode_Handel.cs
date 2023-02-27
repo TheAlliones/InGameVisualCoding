@@ -70,86 +70,125 @@ public class ConnectorNode_Handel : MonoBehaviour
             return;
         }
         ConnectorNode_Handel other = hit.collider.gameObject.GetComponent<ConnectorNode_Handel>();
+        doSearchForNode(other, true);
+    }
+
+
+    private bool doSearchForNode(ConnectorNode_Handel node, bool first)
+    {
         if (m_moved)
         {
-            if((other.m_type == ConnectorType.Carry && this.m_type == ConnectorType.Data) ||(this.m_type == ConnectorType.Carry && other.m_type == ConnectorType.Data))
+            if ((node.m_type == ConnectorType.Carry && this.m_type == ConnectorType.Data) || (this.m_type == ConnectorType.Carry && node.m_type == ConnectorType.Data))
             {
-                Destroy(m_connectorHandle.gameObject);
-                return;
+                return doCheck(node, first);
+                
             }
-            if((other.m_type != this.m_type) && !(other.m_type == ConnectorType.Data || m_type == ConnectorType.Data))
+            if ((node.m_type != this.m_type) && !(node.m_type == ConnectorType.Data || m_type == ConnectorType.Data))
             {
-                Destroy(m_connectorHandle.gameObject);
-                return;
+                return doCheck(node, first);
             }
-            if (other.m_Start_End != m_Start_End)
+            if (node.m_Start_End != m_Start_End)
             {
-                Destroy(m_connectorHandle.gameObject);
-                return;
+                return doCheck(node, first);
             }
-            if (other.m_connectorHandle && other !=this)
+            if (node.m_connectorHandle && node != this)
             {
-                Destroy(m_connectorHandle.gameObject);
-                return;
+                return doCheck(node, first);
             }
-            other.m_connectorHandle = m_connectorHandle;
+            node.m_connectorHandle = m_connectorHandle;
             if (m_Start_End)
             {
-                m_connectorHandle.m_StartNode = other;
+                if(m_connectorHandle == null)
+                {
+                    return false;
+                }
+                m_connectorHandle.m_StartNode = node;
             }
             else
             {
-                m_connectorHandle.m_EndNode = other;
+                if (m_connectorHandle == null)
+                {
+                    return false;
+                }
+                m_connectorHandle.m_EndNode = node;
             }
             m_connectorHandle.updateType();
             if (m_connectorHandle.m_EndNode.transform.parent == m_connectorHandle.m_StartNode.transform.parent)
             {
-                Destroy(m_connectorHandle.gameObject);
-                return;
+                return doCheck(node, first);
             }
-            if (other != this)
+            if (node != this)
             {
                 m_connectorHandle = null;
             }
         }
         if (!m_moved)
         {
-            if ((other.m_type == ConnectorType.Carry && this.m_type == ConnectorType.Data) || (this.m_type == ConnectorType.Carry && other.m_type == ConnectorType.Data))
+            if ((node.m_type == ConnectorType.Carry && this.m_type == ConnectorType.Data) || (this.m_type == ConnectorType.Carry && node.m_type == ConnectorType.Data))
             {
-                Destroy(m_connectorHandle.gameObject);
-                return;
+                return doCheck(node, first);
             }
-            if (other.m_type != this.m_type && !(other.m_type == ConnectorType.Data || m_type == ConnectorType.Data))
+            if (node.m_type != this.m_type && !(node.m_type == ConnectorType.Data || m_type == ConnectorType.Data))
             {
-                Destroy(m_connectorHandle.gameObject);
-                return;
+                return doCheck(node, first);
             }
-            if (other.transform.parent == transform.parent)
+            if (node.transform.parent == transform.parent)
             {
-                Destroy(m_connectorHandle.gameObject);
-                return;
+                return doCheck(node, first);
             }
-            if (other.m_connectorHandle)
+            if (node.m_connectorHandle)
             {
-                Destroy(m_connectorHandle.gameObject);
-                return;
+                return doCheck(node, first);
             }
-            if (other.m_Start_End == m_Start_End)
+            if (node.m_Start_End == m_Start_End)
             {
-                Destroy(m_connectorHandle.gameObject);
-                return;
+                return doCheck(node, first);
             }
-            other.m_connectorHandle = m_connectorHandle;
+            node.m_connectorHandle = m_connectorHandle;
             if (m_Start_End)
             {
-                m_connectorHandle.m_EndNode = other;
+                if (m_connectorHandle == null)
+                {
+                    return false;
+                }
+                m_connectorHandle.m_EndNode = node;
             }
             else
             {
-                m_connectorHandle.m_StartNode = other;
+                if (m_connectorHandle == null)
+                {
+                    return false;
+                }
+                m_connectorHandle.m_StartNode = node;
             }
             m_connectorHandle.updateType();
         }
+        return true;
+    }
+
+    private bool doCheck(ConnectorNode_Handel node, bool first)
+    {
+        if (first)
+        {
+            bool worked = false;
+            for (int i = 0; i < node.transform.parent.childCount; i++)
+            {
+                ConnectorNode_Handel o = node.transform.parent.GetChild(i).GetComponent<ConnectorNode_Handel>();
+                if (o != node)
+                {
+                    if (doSearchForNode(o, false))
+                    {
+                        worked = true;
+                    }
+                }
+            }
+            if (!worked)
+            {
+                Destroy(m_connectorHandle.gameObject);
+            }
+            return worked;
+        }
+        return false;
     }
 
     public void setIndex(int index)

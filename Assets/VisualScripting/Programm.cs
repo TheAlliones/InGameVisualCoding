@@ -108,6 +108,12 @@ namespace VisualScripting
                 case "Or":
                     m_expression.Add(new vsb_Or());
                     break;
+                case "Stop":
+                    m_expression.Add(new vsb_Stop());
+                    break;
+                case "OnTarget":
+                    m_expression.Add(new vsb_OnTarget());
+                    break;
                 default:
                     added = false;
                     break;

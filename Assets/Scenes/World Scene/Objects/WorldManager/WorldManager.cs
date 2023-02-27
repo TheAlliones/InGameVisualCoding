@@ -35,6 +35,8 @@ public class WorldManager : MonoBehaviour
     IEnumerator ISwitchToCodeScene(Robot codedrobot)
     {
         m_robot = codedrobot;
+        m_robot.transform.position = Vector3.zero;
+        m_robot.transform.rotation = new Quaternion(0,0,0,0);
         Transform robots = GameObject.Find("Robots").transform;
         Transform preserve = transform.GetChild(0);
         for (int i = 0; i < robots.childCount; i++)
