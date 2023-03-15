@@ -15,6 +15,7 @@ public class UIController : MonoBehaviour
         m_root = m_document.rootVisualElement;
         m_sptslider = m_root.Q<Slider>("SecondsPerTickSlider");
         m_sptslider.RegisterCallback<ChangeEvent<float>>(OnSliderChange);
+        m_sptslider.value = ProgrammExecuter.getSecPerTick();
     }
 
     private void OnSliderChange(ChangeEvent<float> evt)

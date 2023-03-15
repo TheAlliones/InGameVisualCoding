@@ -24,6 +24,7 @@ public class World : MonoBehaviour
     public bool onTarget(Robot r)
     {
         Vector3Int tilePosition = new Vector3Int((int)r.transform.position.x, (int)r.transform.position.y, 0);
-        return (tilePosition.x == 0) && (tilePosition.y == 22);
+        TileBase tile = m_background.GetTile(tilePosition);
+        return tile.name == "EndTile";
     }
 }

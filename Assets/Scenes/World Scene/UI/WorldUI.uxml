@@ -4,7 +4,7 @@
     <ui:VisualElement name="Screen" picking-mode="Ignore" style="flex-grow: 1; flex-direction: row;">
         <ui:VisualElement name="Left" picking-mode="Ignore" style="width: 40%; flex-direction: column-reverse; justify-content: space-between;">
             <ui:Instance template="CustomConsole" name="CustomConsole" style="width: 100%; height: 50%; padding-left: 0; padding-right: 0; padding-top: 0; padding-bottom: 0; margin-left: 0; margin-right: 0; margin-top: 0; margin-bottom: 0;" />
-            <ui:Slider picking-mode="Ignore" label="Seconds Per Tick" value="1" high-value="2" low-value="0.05" show-input-field="false" name="SecondsPerTickSlider" style="-unity-font-style: bold; color: rgb(0, 0, 0);" />
+            <ui:Slider label="Seconds Per Tick" value="1" high-value="3" low-value="0.001" show-input-field="false" name="SecondsPerTickSlider" style="-unity-font-style: bold; color: rgb(0, 0, 0); margin-top: 20px; margin-left: 42px;" />
         </ui:VisualElement>
         <ui:VisualElement name="Right" picking-mode="Ignore" style="flex-grow: 1; flex-direction: row-reverse;">
             <ui:VisualElement name="RobotInterface" style="background-color: rgb(82, 82, 82); width: 30%; border-left-color: rgb(48, 48, 48); border-right-color: rgb(48, 48, 48); border-top-color: rgb(48, 48, 48); border-bottom-color: rgb(48, 48, 48); border-left-width: 10px; border-right-width: 10px; border-top-width: 10px; border-bottom-width: 10px; border-top-left-radius: 20px; border-bottom-left-radius: 20px; flex-direction: column; display: flex; visibility: visible; align-items: center;">
