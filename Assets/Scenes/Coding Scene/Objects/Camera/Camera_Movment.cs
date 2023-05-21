@@ -19,6 +19,7 @@ public class Camera_Movment : MonoBehaviour
 
     private void OnMouseDrag()
     {
+        if (!Utils.movable) return;
         if (Utils.overUI)
         {
             return;
@@ -28,7 +29,7 @@ public class Camera_Movment : MonoBehaviour
 
     private void OnMouseDown()
     {
-        
+        if (!Utils.movable) return;
         onDown();
     }
 

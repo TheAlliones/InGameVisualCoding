@@ -1,0 +1,11 @@
+﻿using UnityEngine.Tilemaps;
+[System.Serializable]
+public class LevelSave
+{
+    public string m_name;
+    public int m_width;
+    public int m_height;
+    public int[] m_forground;
+    public int[] m_background;
+}
+

@@ -13,8 +13,6 @@ public class RobotInterfaceController : MonoBehaviour
     private VisualElement m_statusIndicator;
     private Button m_closeButton;
     private TextField m_nameTextField;
-    private Button m_startButton;
-    private Button m_stopButton;
     private Button m_codeButton;
     public Color[] m_statesColors;
     public ProgrammState m_state;
@@ -29,11 +27,7 @@ public class RobotInterfaceController : MonoBehaviour
         m_closeButton.clicked += Close;
         m_nameTextField = m_interface.Q<TextField>("NameTextField");
         m_nameTextField.RegisterValueChangedCallback(changeName);
-        m_startButton = m_interface.Q<Button>("Start_Button");
-        m_stopButton = m_interface.Q<Button>("Stop_Button");
         m_codeButton = m_interface.Q<Button>("Code_Button");
-        m_startButton.clicked += StartRobot;
-        m_stopButton.clicked += StopRobot;
         m_codeButton.clicked += CodeRobot;
         m_statusIndicator = m_interface.Q("StatusIndicator");
 
@@ -46,13 +40,6 @@ public class RobotInterfaceController : MonoBehaviour
             m_state = m_robot.getState();
             m_statusIndicator.style.backgroundColor = m_statesColors[(int)m_state];
         }
-        else
-        {
-            if(GameObject.Find("Robots").transform.childCount > 0)
-            {
-                OpenForRobot(GameObject.Find("Robots").transform.GetChild(0).GetComponent<RobotController>());
-            }
-        }
     }
 
 
@@ -61,19 +48,18 @@ public class RobotInterfaceController : MonoBehaviour
         m_robot = robotC.m_robot;
         m_robotController = robotC;
         m_interface.style.display = DisplayStyle.Flex;
-        m_nameTextField.SetValueWithoutNotify(m_robot.m_name);
+        if (m_robot)
+        {
+            m_nameTextField.SetValueWithoutNotify(m_robot.m_name);
+        }
+        else
+        {
+            m_nameTextField.SetValueWithoutNotify("Robot");
+        }
+
     }
 
 
-
-    private void StartRobot()
-    {
-        m_robotController.StartRobot();
-    }
-    private void StopRobot()
-    {
-        m_robotController.StopRobot();
-    }
     private void CodeRobot()
     {
         if (m_robot.m_executer.m_running)

@@ -8,12 +8,11 @@ public class LevelEditor : MonoBehaviour
     public Tilemap m_forground;
     public Tilemap m_background;
     public Camera m_camera;
-    public TileStruct[] m_tiles;
-
-    private Dictionary<string, int> m_tilesPositions;
-    private string m_name = "";
-    private int m_width = 0;
-    private int m_height = 0;
+    public Tile[] m_tiles;
+    public Dictionary<string, int> m_tilesPositions;
+    public string m_name = "";
+    public int m_width = 0;
+    public int m_height = 0;
 
 
 
@@ -24,9 +23,9 @@ public class LevelEditor : MonoBehaviour
         m_tilesPositions = new Dictionary<string, int>();
         for(int i = 0; i < m_tiles.Length; i++)
         {
-            m_tilesPositions.Add(m_tiles[i].m_name, i);
+            m_tilesPositions.Add(m_tiles[i].name, i);
         }
-        CreateNewLevel("default",25,25);
+        CreateNewLevel("Level",25,25);
     }
   
 
@@ -48,7 +47,7 @@ public class LevelEditor : MonoBehaviour
     }
 
 
-    private void SetTile(int x, int y, Tile tile, Tilemap map)
+    public void SetTile(int x, int y, Tile tile, Tilemap map)
     {
         if (x < 0 || x >= m_width)
         {
@@ -63,10 +62,18 @@ public class LevelEditor : MonoBehaviour
 
     public void setTileInForground(int x, int y, string tile)
     {
-        SetTile(x, y, m_tiles[m_tilesPositions[tile]].m_tile, m_forground);
+        if(tile == "None")
+        {
+            SetTile(x, y, null, m_forground);
+        }
+        else
+        {
+            SetTile(x, y, m_tiles[m_tilesPositions[tile]], m_forground);
+        }
+
     }
     public void setTileInBackground(int x, int y, string tile)
     {
-        SetTile(x, y, m_tiles[m_tilesPositions[tile]].m_tile, m_background);
+        SetTile(x, y, m_tiles[m_tilesPositions[tile]], m_background);
     }
 }

@@ -1,0 +1,14 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xsi="http://www.w3.org/2001/XMLSchema-instance" engine="UnityEngine.UIElements" editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/Scenes/MenuScene/UI/MenuStyleSheet.uss?fileID=7433441132597879392&amp;guid=d24628c0725ea4a46a7d9235b761f289&amp;type=3#MenuStyleSheet" />
+    <ui:VisualElement name="Screen" style="width: 100%; height: 100%; align-items: center; justify-content: center;">
+        <ui:VisualElement name="VisualElement" style="width: 50%; height: 50%; justify-content: space-between;">
+            <ui:VisualElement name="Top" />
+            <ui:VisualElement name="Mid" style="flex-direction: row; justify-content: center;">
+                <ui:Button text="PLAY" display-tooltip-when-elided="true" name="Play_Button" style="flex-grow: 0.5; -unity-font-style: bold; font-size: 127px;" />
+            </ui:VisualElement>
+            <ui:VisualElement name="Bottom" style="flex-direction: row-reverse;">
+                <ui:Button text="Editor" display-tooltip-when-elided="true" name="Editor_Button" style="flex-grow: 0.2; font-size: 47px;" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

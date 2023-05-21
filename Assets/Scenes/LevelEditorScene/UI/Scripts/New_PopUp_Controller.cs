@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
 
 public class New_PopUp_Controller : MonoBehaviour
@@ -8,13 +9,16 @@ public class New_PopUp_Controller : MonoBehaviour
     private UIDocument m_document;
     private VisualElement m_root;
     private Button m_newButton;
+    private Button m_saveButton;
     private VisualElement m_popUp;
     private TextField m_NameField;
     private TextField m_WidthField;
     private TextField m_HeightField;
     private Button m_createButton;
+    private Button m_backButton;
 
     public LevelEditor m_levelEditor;
+    public LevelSaveLoadSystem m_saveLoadSystem;
 
     private void Start()
     {
@@ -24,6 +28,8 @@ public class New_PopUp_Controller : MonoBehaviour
         m_newButton = m_root.Q<Button>("New_Button");
         m_popUp.style.display = DisplayStyle.None;
         m_newButton.clicked += CreatePopUp;
+        m_saveButton = m_root.Q<Button>("Save_Button");
+        m_saveButton.clicked += m_saveLoadSystem.Save;
         m_NameField = m_popUp.Q<TextField>("Name_TextField");
         m_WidthField = m_popUp.Q<TextField>("Width_TextField");
         m_HeightField = m_popUp.Q<TextField>("Height_TextField");
@@ -31,6 +37,8 @@ public class New_PopUp_Controller : MonoBehaviour
         m_createButton.clicked += CreateNewLevel;
         m_WidthField.RegisterValueChangedCallback(widthchanged);
         m_HeightField.RegisterValueChangedCallback(heightchanged);
+        m_backButton = m_root.Q<Button>("Back_Button");
+        m_backButton.RegisterCallback<ClickEvent>(evt => SceneManager.LoadScene("MenuScene"));
     }
 
 

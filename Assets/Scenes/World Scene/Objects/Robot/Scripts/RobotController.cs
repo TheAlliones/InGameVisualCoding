@@ -13,12 +13,10 @@ public class RobotController : MonoBehaviour
 
     private void OnMouseDown()
     {
+        Debug.Log(Utils.getTime() + "Click");
         if (Utils.overUI)
         {
-            return;
-        }
-        if(m_robot.getState() != ProgrammState.Off)
-        {
+            Debug.Log(Utils.getTime() + "UI");
             return;
         }
         GameObject.Find("UserInterface").GetComponent<RobotInterfaceController>().OpenForRobot(this);
@@ -30,6 +28,15 @@ public class RobotController : MonoBehaviour
     }
     public void StartRobot()
     {
+        Transform robots = GameObject.Find("Robots").transform;
+        for (int i = 0; i < robots.childCount; i++)
+        {
+            if (robots.GetChild(i).GetComponent<Robot>().m_executer.m_running)
+            {
+                return;
+            }
+        }
+        m_robot.ResetRobot();
         m_robot.StartProgramm();
     }
     public void StopRobot()

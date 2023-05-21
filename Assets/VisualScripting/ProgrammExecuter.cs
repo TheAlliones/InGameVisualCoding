@@ -45,6 +45,7 @@ public class ProgrammExecuter
 
     IEnumerator MainLoop()
     {
+        yield return new WaitForSeconds(MsFromTicks(2));
         if (m_programm.existsFucntion("OnStart"))
         {
             m_programm.ExecuteEvent("OnStart");
@@ -124,5 +125,13 @@ public class ProgrammExecuter
     public static float getSecPerTick()
     {
         return s_secondsPerTick;
+    }
+
+    public void resetProgramm()
+    {
+        if (m_programm != null)
+        {
+            m_programm.resetVariables();
+        }
     }
 }

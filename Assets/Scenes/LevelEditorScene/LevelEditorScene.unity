@@ -384,6 +384,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_levelEditor: {fileID: 314430245}
+  m_saveLoadSystem: {fileID: 1553689677}
 --- !u!114 &261784868
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -397,6 +398,23 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   levelEditor: {fileID: 314430247}
+  m_forgroundTiles:
+  - m_name: BaseWallTile
+    m_image: {fileID: 2800000, guid: 1d4aa1aec5fb5f64e8049f1b90dcb44e, type: 3}
+  m_backgroundTiles:
+  - m_name: BaseTile
+    m_image: {fileID: 2800000, guid: 3795727ca70572e44a8dd27d01ffe41c, type: 3}
+  - m_name: EndTile
+    m_image: {fileID: 2800000, guid: 412a248e70857b64d824471f5d810a05, type: 3}
+  - m_name: StartTile_North
+    m_image: {fileID: 2800000, guid: e3f8494dbcc83c342a6947aff378f8c7, type: 3}
+  - m_name: StartTile_East
+    m_image: {fileID: 2800000, guid: 635559e17be11dc4eaf1d7e64184f6c9, type: 3}
+  - m_name: StartTile_South
+    m_image: {fileID: 2800000, guid: d37106e1832191841a708cff30f25775, type: 3}
+  - m_name: StartTile_West
+    m_image: {fileID: 2800000, guid: b21534fbb7c98b341aa7541d0d927d45, type: 3}
+  m_tileSelectorItem: {fileID: 9197481963319205126, guid: 00dd0d5a8b3ec29448b70f6658c27a17, type: 3}
 --- !u!1 &314430244
 GameObject:
   m_ObjectHideFlags: 0
@@ -431,10 +449,16 @@ MonoBehaviour:
   m_background: {fileID: 43914806}
   m_camera: {fileID: 1352975819}
   m_tiles:
-  - m_name: BaseTile
-    m_tile: {fileID: 11400000, guid: 1be66a2615b997547baf965806212c72, type: 2}
-  - m_name: BaseWallTile
-    m_tile: {fileID: 11400000, guid: 0602e9bc440b4064bb7fda6351f632ed, type: 2}
+  - {fileID: 11400000, guid: 1be66a2615b997547baf965806212c72, type: 2}
+  - {fileID: 11400000, guid: 0602e9bc440b4064bb7fda6351f632ed, type: 2}
+  - {fileID: 11400000, guid: a6e69b842ddebed4c8bc2d6a595ce3df, type: 2}
+  - {fileID: 11400000, guid: 39861dcbbc2e3154ba5d1f5ba47dad35, type: 2}
+  - {fileID: 11400000, guid: 5182712a7b887274980a60fa6d0196f7, type: 2}
+  - {fileID: 11400000, guid: b48031acde13ef24dbd2a756221a0922, type: 2}
+  - {fileID: 11400000, guid: 6d815e74a5895ca4ea6945042cf1bed5, type: 2}
+  m_name: 
+  m_width: 0
+  m_height: 0
 --- !u!4 &314430246
 Transform:
   m_ObjectHideFlags: 0
@@ -448,7 +472,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: 2
+  m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &314430247
 MonoBehaviour:
@@ -462,6 +486,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 976920933a3e60040b45b52bfb54613c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  m_tool: 0
+  m_layer: 0
+  m_forgroundTile: 
+  m_backgroundTile: 
 --- !u!1 &360022031
 GameObject:
   m_ObjectHideFlags: 0
@@ -858,6 +886,51 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 5.1211715, y: 4.413809}
   m_EdgeRadius: 0
+--- !u!1 &1553689676
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1553689678}
+  - component: {fileID: 1553689677}
+  m_Layer: 0
+  m_Name: SaveLoadSystem
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1553689677
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1553689676}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 02f88116b57d14643935bb0cc090fba7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_editor: {fileID: 314430245}
+--- !u!4 &1553689678
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1553689676}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_RootOrder: 2
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1842249104
 GameObject:
   m_ObjectHideFlags: 0
@@ -903,5 +976,5 @@ Transform:
   m_Children:
   - {fileID: 201399754}
   m_Father: {fileID: 0}
-  m_RootOrder: 3
+  m_RootOrder: 4
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}

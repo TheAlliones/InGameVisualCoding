@@ -7,8 +7,7 @@ using VisualScripting;
 public class WorldManager : MonoBehaviour
 {
     public Robot m_robot;
-
-    public GameObject m_robotPrefab;
+    public string m_level;
 
     private void Awake()
     {
@@ -21,13 +20,6 @@ public class WorldManager : MonoBehaviour
 
     }
 
-    private void Start()
-    {
-        GameObject g = Instantiate(m_robotPrefab);
-        Transform robots = GameObject.Find("Robots").transform;
-        g.transform.parent = robots;
-    }
-
     public void SwitchToCodingScene(Robot codedrobot)
     {
         StartCoroutine(ISwitchToCodeScene(codedrobot));
@@ -35,17 +27,17 @@ public class WorldManager : MonoBehaviour
     IEnumerator ISwitchToCodeScene(Robot codedrobot)
     {
         m_robot = codedrobot;
-        m_robot.transform.position = Vector3.zero;
-        m_robot.transform.rotation = new Quaternion(0,0,0,0);
         Transform robots = GameObject.Find("Robots").transform;
         Transform preserve = transform.GetChild(0);
-        for (int i = 0; i < robots.childCount; i++)
+        int c = robots.childCount-1;
+        for (int i = c; i > -1; i--)
         {
             robots.GetChild(i).gameObject.SetActive(false);
             robots.GetChild(i).parent = preserve;
         }
-        SceneManager.LoadScene("Coding_Scene");
-        yield return new WaitForSeconds(0.02f);
+        yield return null;
+        yield return SceneManager.LoadSceneAsync("Coding_Scene");
+        yield return new WaitForFixedUpdate();
         if (codedrobot.m_savedProgramm != "")
         {
             SaveLoadSystem saveLoadSystem = GameObject.Find("Compiler/SaveLoadSystem").GetComponent<SaveLoadSystem>();
@@ -61,16 +53,17 @@ public class WorldManager : MonoBehaviour
 
     IEnumerator ISwitchToWorldScene(Programm codedproagramm,string savedProgramm)
     {
-        SceneManager.LoadScene("World_Scene");
-        yield return new WaitForSeconds(0.02f);
+        yield return SceneManager.LoadSceneAsync("World_Scene");
         Transform robots = GameObject.Find("Robots").transform;
         Transform preserve = transform.GetChild(0);
-        for (int i = 0; i < preserve.childCount; i++)
+        int c = preserve.childCount-1;
+        for (int i = c; i > -1; i--)
         {
             preserve.GetChild(i).gameObject.SetActive(true);
             preserve.GetChild(i).parent = robots;
         }
         m_robot.setProgramm(codedproagramm);
         m_robot.m_savedProgramm = savedProgramm;
+        GameObject.Find("World").GetComponent<WorldLoader>().LoadLevel(m_level);
     }
 }

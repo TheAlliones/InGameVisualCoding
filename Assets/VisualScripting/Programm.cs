@@ -208,6 +208,10 @@ namespace VisualScripting
             }
             return m_eventsWaited[m_event];
         }
+        public void resetVariables()
+        {
+            m_variables = new Dictionary<string, Data>();
+        }
     }
 
 }

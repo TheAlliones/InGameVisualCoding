@@ -1,5 +1,7 @@
 ﻿public enum LevelEditorTool
 {
     None,
-    PaintBrush
+    PaintBrush,
+    Eraser,
+    RectBrush
 }

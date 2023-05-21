@@ -12,6 +12,8 @@ public class Robot : MonoBehaviour
     public string m_name;
     public int m_direction = 0; //0:North,1:East,2:South,3:West
 
+    public Vector3Int m_startPos;
+
     public void Start()
     {
         m_executer = new ProgrammExecuter(this);
@@ -19,6 +21,15 @@ public class Robot : MonoBehaviour
         m_name = "Robot";
     }
 
+
+    public void ResetRobot()
+    {
+        m_executer.resetProgramm();
+        transform.position = new Vector3(m_startPos.x, m_startPos.y, 0);
+        while(m_direction != m_startPos.z) {
+            Rotate(1);
+        }
+    }
     public ProgrammState getState()
     {
         return m_executer.getState();
@@ -75,4 +86,9 @@ public class Robot : MonoBehaviour
         int y = (int)(transform.position.y + changeY);
         return Utils.world.isFreeInForground(x, y);
     }
+    public void setStartPos(Vector3Int start)
+    {
+        m_startPos = start;
+    }
+
 }

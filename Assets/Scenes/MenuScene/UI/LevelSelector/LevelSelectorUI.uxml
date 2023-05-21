@@ -1,0 +1,22 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xsi="http://www.w3.org/2001/XMLSchema-instance" engine="UnityEngine.UIElements" editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <ui:Template name="LevelCard" src="project://database/Assets/Scenes/MenuScene/UI/LevelSelector/LevelCard.uxml?fileID=9197481963319205126&amp;guid=d2b4a4c84fad55b48a4dea30dd421619&amp;type=3#LevelCard" />
+    <ui:VisualElement name="Screen" style="width: 100%; height: 100%; flex-direction: row;">
+        <ui:VisualElement name="LeftArrow" style="width: 100px; justify-content: center; align-items: stretch;">
+            <ui:Button text="&lt;" display-tooltip-when-elided="true" name="Previous_Button" style="justify-content: space-around; align-items: stretch; width: auto; height: auto;" />
+        </ui:VisualElement>
+        <ui:VisualElement name="Levels" style="flex-direction: row; flex-grow: 1; justify-content: space-around;">
+            <ui:VisualElement name="LastLevel" style="flex-grow: 1; padding-left: 40px; padding-right: 40px; padding-top: 40px; padding-bottom: 40px; align-items: stretch; justify-content: center; width: 30%;">
+                <ui:Instance template="LevelCard" name="LevelCard" />
+            </ui:VisualElement>
+            <ui:VisualElement name="CurrentLevel" style="flex-grow: 1; flex-direction: column; padding-left: 40px; padding-right: 40px; padding-top: 40px; padding-bottom: 40px; justify-content: center; width: 30%;">
+                <ui:Instance template="LevelCard" name="LevelCard" />
+            </ui:VisualElement>
+            <ui:VisualElement name="NextLevel" style="flex-grow: 1; padding-left: 40px; padding-right: 40px; padding-top: 40px; padding-bottom: 40px; justify-content: center; width: 30%;">
+                <ui:Instance template="LevelCard" name="LevelCard" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="RightArrow" style="width: 100px; justify-content: center;">
+            <ui:Button text="&gt;" display-tooltip-when-elided="true" name="Next_Button" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
