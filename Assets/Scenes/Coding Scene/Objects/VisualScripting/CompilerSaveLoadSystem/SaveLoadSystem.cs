@@ -26,129 +26,84 @@ public class SaveLoadSystem : MonoBehaviour
         loadFromString(m_loadString);
     }
 
-
-    private string saveToString()
+    private void saveToString()
     {
-        m_saveString = "SAVE 1.1.3ʄl1ʄ";
+        SaveProgramm save = new SaveProgramm(m_CodeBlocks.transform.childCount, m_Connectors.transform.childCount);
+        List<string> addStrings = new List<string>();
+        List<double> addNumbers = new List<double>();
+        List<bool> addBooleans = new List<bool>();
         for (int i = 0; i < m_CodeBlocks.transform.childCount; i++)
         {
             Transform block = m_CodeBlocks.transform.GetChild(i);
-            string blockString = block.name;
-            blockString += "ʄl3ʄ";
-            blockString += block.position.x;
-            blockString += "ʄl3ʄ";
-            blockString += block.position.y;
+            save.m_blockNames[i] = block.name;
+            save.m_blockX[i] = block.position.x;
+            save.m_blockY[i] = block.position.y;
             addData aData = block.GetComponent<addData>();
-            blockString += "ʄl3ʄ";
-            for (int j = 0; j < aData.m_addStrings.Length; j++)
-            {
-                blockString += aData.m_addStrings[j].getValue();
-                if (j < aData.m_addStrings.Length - 1)
-                {
-                    blockString += "ʄl4ʄ";
-                }
-            }
-            blockString += "ʄl3ʄ";
-            for (int j = 0; j < aData.m_addNumbers.Length; j++)
-            {
-                blockString += aData.m_addNumbers[j].getValue();
-                if (j < aData.m_addNumbers.Length - 1)
-                {
-                    blockString += "ʄl4ʄ";
-                }
-            }
-            blockString += "ʄl3ʄ";
-            for (int j = 0; j < aData.m_addBoolean.Length; j++)
-            {
-                blockString += aData.m_addBoolean[j].getValue();
-                if (j < aData.m_addBoolean.Length - 1)
-                {
-                    blockString += "ʄl4ʄ";
-                }
-            }
-            if (i < m_CodeBlocks.transform.childCount - 1)
-            {
-                blockString += "ʄl2ʄ";
-            }
-            m_saveString += blockString;
+            save.m_blockAddStringsIndex[i] = aData.m_addStrings.Length > 0 ? addStrings.Count : -1;
+            save.m_blockAddNumbersIndex[i] = aData.m_addNumbers.Length > 0 ? addNumbers.Count : -1;
+            save.m_blockAddBooleansIndex[i] = aData.m_addBooleans.Length > 0 ? addBooleans.Count : -1;
+            save.m_blockAddStringsAmount[i] = aData.m_addStrings.Length;
+            save.m_blockAddNumbersAmount[i] = aData.m_addNumbers.Length;
+            save.m_blockAddBooleansAmount[i] = aData.m_addBooleans.Length;
+            addStrings.AddRange(aData.getAddStrings());
+            addNumbers.AddRange(aData.getAddNumbers());
+            addBooleans.AddRange(aData.getAddBooleans());
         }
-        m_saveString += "ʄl1ʄ";
-
+        save.m_blockAddStrings = addStrings.ToArray();
+        save.m_blockAddNumbers = addNumbers.ToArray();
+        save.m_blockAddBooleans = addBooleans.ToArray();
         for (int i = 0; i < m_Connectors.transform.childCount; i++)
         {
             Connector_Handle con = m_Connectors.transform.GetChild(i).GetComponent<Connector_Handle>();
-            string connectorString = "" + (int) con.m_type;
-            connectorString += "ʄl3ʄ";
-            connectorString += con.m_StartNode.transform.parent.parent.GetSiblingIndex();
-            connectorString += "ʄl3ʄ";
-            connectorString += con.m_StartNode.transform.GetSiblingIndex();
-            connectorString += "ʄl3ʄ";
-            connectorString += con.m_EndNode.transform.parent.parent.GetSiblingIndex();
-            connectorString += "ʄl3ʄ";
-            connectorString += con.m_EndNode.transform.GetSiblingIndex();
-            if (i < m_Connectors.transform.childCount - 1)
-            {
-                connectorString += "ʄl2ʄ";
-            }
-            m_saveString += connectorString;
+            save.m_conectorType[i] = (int)con.m_type;
+            save.m_connectorStartIndex[i] = con.m_StartNode.transform.parent.parent.GetSiblingIndex();
+            save.m_connectorStartConectorIndex[i] = con.m_StartNode.transform.GetSiblingIndex();
+            save.m_connectorEndIndex[i] = con.m_EndNode.transform.parent.parent.GetSiblingIndex();
+            save.m_connectorEndConectorIndex[i] = con.m_EndNode.transform.GetSiblingIndex();
         }
-
-        return m_saveString;
+        m_saveString = JsonUtility.ToJson(save);
     }
 
     private void loadFromString(string loadString)
     {
-        if (loadString != "")
+        SaveProgramm saveProgramm = JsonUtility.FromJson<SaveProgramm>(loadString);
+        for (int i = 0; i < saveProgramm.m_blockNames.Length; i++)
         {
-            string[] layer = loadString.Split("ʄl1ʄ");
-            string[] blocks_layer2 = layer[1].Split("ʄl2ʄ");
-            foreach (string block in blocks_layer2)
+            GameObject gblock = m_CodeBlocks.addBlock(saveProgramm.m_blockNames[i], new Vector2(saveProgramm.m_blockX[i], saveProgramm.m_blockY[i]));
+            addData aData = gblock.GetComponent<addData>();
+            if (saveProgramm.m_blockAddStringsIndex[i] != -1)
             {
-                string[] args = block.Split("ʄl3ʄ");
-                if (args.Length < 3) break;
-                GameObject gblock = m_CodeBlocks.addBlock(args[0], new Vector2(float.Parse(args[1]), float.Parse(args[2])));
-                if(gblock == null)
+                for (int j = 0; j < saveProgramm.m_blockAddStringsAmount[i]; j++)
                 {
-                    Debug.Log("null");
-                }
-                else
-                {
-                    addData aData = gblock.GetComponent<addData>();
-                    if (args.Length > 3)
-                    {
-                        string[] addStrings = args[3].Split("ʄl4ʄ");
-                        string[] addNumbers = args[4].Split("ʄl4ʄ");
-                        string[] addBoolean = args[5].Split("ʄl4ʄ");
-                        for (int i = 0; i < aData.m_addStrings.Length; i++)
-                        {
-                            aData.m_addStrings[i].setValue(addStrings[i]);
-                        }
-                        for (int i = 0; i < aData.m_addNumbers.Length; i++)
-                        {
-                            aData.m_addNumbers[i].setValue(double.Parse(addNumbers[i]));
-                        }
-                        for (int i = 0; i < aData.m_addBoolean.Length; i++)
-                        {
-                            aData.m_addBoolean[i].setValue(bool.Parse(addBoolean[i]));
-                        }
-                    }
+                    aData.m_addStrings[j].setValue(saveProgramm.m_blockAddStrings[saveProgramm.m_blockAddStringsIndex[i] + j]);
                 }
             }
-            string[] connector_layer = layer[2].Split("ʄl2ʄ");
-            foreach (string connector in connector_layer)
+            if (saveProgramm.m_blockAddNumbersIndex[i] != -1)
             {
-                string[] args = connector.Split("ʄl3ʄ");
-                if (args.Length < 5) break;
-                Connector_Handle handle = m_Connectors.addConnector();
-                handle.m_type = (ConnectorType) int.Parse(args[0]);
-                ConnectorNode_Handel start = m_CodeBlocks.transform.GetChild(int.Parse(args[1])).GetChild(2).GetChild(int.Parse(args[2])).GetComponent<ConnectorNode_Handel>();
-                ConnectorNode_Handel end = m_CodeBlocks.transform.GetChild(int.Parse(args[3])).GetChild(2).GetChild(int.Parse(args[4])).GetComponent<ConnectorNode_Handel>();
-                handle.m_StartNode = start;
-                handle.m_EndNode = end;
-                start.m_connectorHandle = handle;
-                end.m_connectorHandle = handle;
-                
+                for (int j = 0; j < saveProgramm.m_blockAddNumbersAmount[i]; j++)
+                {
+                    aData.m_addNumbers[j].setValue(saveProgramm.m_blockAddNumbers[saveProgramm.m_blockAddNumbersIndex[i] + j]);
+                }
+            }
+            if (saveProgramm.m_blockAddBooleansIndex[i] != -1)
+            {
+                for (int j = 0; j < saveProgramm.m_blockAddBooleansAmount[i]; j++)
+                {
+                    aData.m_addBooleans[j].setValue(saveProgramm.m_blockAddBooleans[saveProgramm.m_blockAddBooleansIndex[i] + j]);
+                }
             }
         }
+        for (int i = 0; i < saveProgramm.m_conectorType.Length; i++)
+        {
+            Connector_Handle handle = m_Connectors.addConnector();
+            handle.m_type = (ConnectorType)saveProgramm.m_conectorType[i];
+            ConnectorNode_Handel start = m_CodeBlocks.transform.GetChild(saveProgramm.m_connectorStartIndex[i]).GetChild(2).GetChild(saveProgramm.m_connectorStartConectorIndex[i]).GetComponent<ConnectorNode_Handel>();
+            ConnectorNode_Handel end = m_CodeBlocks.transform.GetChild(saveProgramm.m_connectorEndIndex[i]).GetChild(2).GetChild(saveProgramm.m_connectorEndConectorIndex[i]).GetComponent<ConnectorNode_Handel>();
+            handle.m_StartNode = start;
+            handle.m_EndNode = end;
+            start.m_connectorHandle = handle;
+            end.m_connectorHandle = handle;
+        }
     }
+
 }

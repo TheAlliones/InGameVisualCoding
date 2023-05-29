@@ -27,12 +27,14 @@
             </ui:VisualElement>
         </ui:VisualElement>
     </ui:VisualElement>
-    <ui:VisualElement name="NewWindow" style="position: absolute; width: 100%; height: 100%; align-items: center; justify-content: center; top: -1px; left: 0; display: none; visibility: visible;">
-        <ui:VisualElement name="PopUp" style="background-color: rgb(113, 113, 113); border-left-width: 6px; border-right-width: 6px; border-top-width: 6px; border-bottom-width: 6px; border-top-left-radius: 2px; border-bottom-left-radius: 2px; border-top-right-radius: 5px; border-bottom-right-radius: 5px;">
-            <ui:TextField picking-mode="Ignore" label="Name" value="Level" text="Level" name="Name_TextField" max-length="18" multiline="false" style="width: 340px;" />
-            <ui:TextField picking-mode="Ignore" label="Width" value="25" text="25" name="Width_TextField" max-length="3" />
-            <ui:TextField picking-mode="Ignore" label="Heiht" value="25" text="25" name="Height_TextField" password="false" is-delayed="false" max-length="3" />
-            <ui:Button text="Create" display-tooltip-when-elided="true" name="Create_Button" />
+    <ui:VisualElement name="NewWindow" style="position: absolute; width: 100%; height: 100%; align-items: center; justify-content: center; top: -1px; left: 0; display: flex; visibility: visible;">
+        <ui:VisualElement style="width: 30%;">
+            <ui:VisualElement name="PopUp" style="background-color: rgb(113, 113, 113); border-left-width: 6px; border-right-width: 6px; border-top-width: 6px; border-bottom-width: 6px; border-top-left-radius: 2px; border-bottom-left-radius: 2px; border-top-right-radius: 5px; border-bottom-right-radius: 5px; width: auto; height: auto;">
+                <ui:TextField picking-mode="Ignore" label="Name" value="Level" text="Level" name="Name_TextField" max-length="18" multiline="false" class="NewInputField" />
+                <ui:TextField picking-mode="Ignore" label="Width" value="25" text="25" name="Width_TextField" max-length="3" class="NewInputField" style="flex-grow: 1;" />
+                <ui:TextField picking-mode="Ignore" label="Heiht" value="25" text="25" name="Height_TextField" password="false" is-delayed="false" max-length="3" class="NewInputField" style="flex-grow: 1;" />
+                <ui:Button text="Create" display-tooltip-when-elided="true" name="Create_Button" style="flex-grow: 1;" />
+            </ui:VisualElement>
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

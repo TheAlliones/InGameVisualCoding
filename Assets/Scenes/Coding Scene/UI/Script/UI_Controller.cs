@@ -47,6 +47,5 @@ public class UI_Controller : MonoBehaviour
         {
             cam.orthographicSize = 15;
         }
-        cam.transform.GetChild(1).GetComponent<Camera_Collider>().UpdateCollider();
     }
 }

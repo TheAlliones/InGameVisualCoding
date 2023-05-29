@@ -26,8 +26,8 @@ public class LevelSaveLoadSystem : MonoBehaviour
         save.m_background = new int[save.m_width * save.m_height];
         for (int i = 0; i < save.m_width * save.m_height; i++)
         {
-            int x = i / save.m_width;
-            int y = i % save.m_width;
+            int y = i / save.m_width;
+            int x = i % save.m_width;
             TileBase t = m_editor.m_forground.GetTile(new Vector3Int(x, y, 0));
             if (t == null)
             {
@@ -42,7 +42,8 @@ public class LevelSaveLoadSystem : MonoBehaviour
             t = m_editor.m_background.GetTile(new Vector3Int(x, y, 0));
             if (t == null)
             {
-                save.m_background[i] = -1;
+                Debug.Log("Fail");
+                save.m_background[i] = 0;
             }
             else
             {
@@ -73,8 +74,8 @@ public class LevelSaveLoadSystem : MonoBehaviour
         m_editor.CreateNewLevel(save.m_name, save.m_width, save.m_height);
         for (int i = 0; i < save.m_width * save.m_height; i++)
         {
-            int x = i / save.m_width;
-            int y = i % save.m_width;
+            int y = i / save.m_width;
+            int x = i % save.m_width;
             m_editor.SetTile(x, y, m_editor.m_tiles[save.m_background[i]], m_editor.m_background);
             if(save.m_forground[i] != -1)
             {

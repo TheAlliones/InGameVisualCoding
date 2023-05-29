@@ -34,8 +34,8 @@ public class WorldLoader : MonoBehaviour
         LevelSave save = JsonUtility.FromJson<LevelSave>(m_saveString);
         for (int i = 0; i < save.m_width * save.m_height; i++)
         {
-            int x = i / save.m_width;
-            int y = i % save.m_width;
+            int y = i / save.m_width;
+            int x = i % save.m_width;
             SetTile(x, y, m_tiles[save.m_background[i]], m_background);
             if (save.m_forground[i] != -1)
             {
@@ -60,8 +60,8 @@ public class WorldLoader : MonoBehaviour
         LevelSave save = JsonUtility.FromJson<LevelSave>(m_saveString);
         for (int i = 0; i < save.m_width * save.m_height; i++)
         {
-            int x = i / save.m_width;
-            int y = i % save.m_width; 
+            int y = i / save.m_width;
+            int x = i % save.m_width; 
             if (save.m_background[i] > 2 && save.m_background[i] < 7)
             {
                 GameObject robot = Instantiate(m_robotPrefab);

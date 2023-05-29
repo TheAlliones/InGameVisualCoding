@@ -11,12 +11,6 @@ namespace VisualScripting
         public ProgrammExecuter m_programmExecuter;
         private string m_event;
 
-        public Programm()
-        {
-
-        }
-
-
         public bool addExpression(string name) {
             bool added = true;
             switch (name)
@@ -213,5 +207,4 @@ namespace VisualScripting
             m_variables = new Dictionary<string, Data>();
         }
     }
-
 }

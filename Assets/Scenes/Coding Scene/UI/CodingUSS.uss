@@ -87,3 +87,10 @@
     border-top-color: rgb(149, 149, 149);
     border-bottom-color: rgb(149, 149, 149);
 }
+
+.NewInputField {
+    width: 100%;
+    flex-grow: 1;
+    font-size: 33px;
+    -unity-text-align: middle-center;
+}

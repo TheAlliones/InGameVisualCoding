@@ -13,10 +13,8 @@ public class RobotController : MonoBehaviour
 
     private void OnMouseDown()
     {
-        Debug.Log(Utils.getTime() + "Click");
         if (Utils.overUI)
         {
-            Debug.Log(Utils.getTime() + "UI");
             return;
         }
         GameObject.Find("UserInterface").GetComponent<RobotInterfaceController>().OpenForRobot(this);

@@ -265,7 +265,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_addStrings: []
   m_addNumbers: []
-  m_addBoolean:
+  m_addBooleans:
   - m_value: 1
     m_toggle: {fileID: 3164657300159706905}
 --- !u!114 &7854024346061016891
