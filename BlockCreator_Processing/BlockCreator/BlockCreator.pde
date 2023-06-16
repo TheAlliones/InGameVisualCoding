@@ -35,16 +35,13 @@ PImage Carry_Right_None;
 PGraphics block;
 
 void init() {
-  Name = "Or";
-  ComponentName = "Ultrasonic-Sensor";
-  type = BlockType.Bool;
+  Name = "Mark";
+  ComponentName = "Marker";
+  type = BlockType.Component;
 
-  leftCarry = false;
-  rightCarry = false;
+  leftCarry = true;
+  rightCarry = true;
 
-  inputs.add(new Connector("Boolean 1",ConnectorType.Bool));
-  inputs.add(new Connector("Boolean 2",ConnectorType.Bool));
-  outputs.add(new Connector("Result",ConnectorType.Bool));
   //inputs.add(new Connector("",ConnectorType.));
   //outputs.add(new Connector("",ConnectorType.));
   connectionSize = 20;

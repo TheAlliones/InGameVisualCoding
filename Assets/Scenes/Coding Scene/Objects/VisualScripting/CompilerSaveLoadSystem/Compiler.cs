@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using VisualScripting;
 
@@ -40,7 +41,6 @@ public class Compiler : MonoBehaviour
         }
         return m_programm;
     }
-
     //setting up
     private string[] getInputConnections(Transform t) {
         int d = 0;
@@ -88,13 +88,10 @@ public class Compiler : MonoBehaviour
         }
         return cons;
     }
-
-
     private int getIndexOfOther(ConnectorNode_Handel ch) {
         ConnectorNode_Handel other = ch.m_connectorHandle.m_StartNode == ch ? ch.m_connectorHandle.m_EndNode : ch.m_connectorHandle.m_StartNode;
         return other.getIndex();
     }
-
     private int[] getFollowing(Transform t) {
         int d = 0;
         for (int i = 0; i < t.childCount; i++)
@@ -126,11 +123,6 @@ public class Compiler : MonoBehaviour
         }
         return cons;
     }
-
-
-
-
-
     //adding Expression
     private int addExpressionsFromNode(ConnectorNode_Handel node)
     {
@@ -147,7 +139,6 @@ public class Compiler : MonoBehaviour
         }
         return index;
     }
-
     private ConnectorNode_Handel[] getNodes(ConnectorNode_Handel node) {
         ConnectorNode_Handel[] nodes = new ConnectorNode_Handel[node.transform.parent.childCount];
         for(int i = 0; i < nodes.Length; i++)
@@ -157,9 +148,134 @@ public class Compiler : MonoBehaviour
         }
         return nodes;
     }
-
     private string getNameFromNode(ConnectorNode_Handel node)
     {
         return node.transform.parent.parent.name;
+    }
+
+
+    public static Programm CompileProgrammOnSave(SaveProgramm save)
+    {
+        Programm programm = new Programm();
+        int[] indextable = new int[save.m_blockNames.Length];
+        int[] functiontable = new int[save.m_blockNames.Length];
+        for(int i = 0; i < save.m_blockFunctionName.Length; i++)
+        {
+            if(save.m_blockFunctionName[i] != "")
+            {
+                functiontable[i] = -1;
+            }
+        }
+        int index = 0;
+        for(int i = 0; i < indextable.Length; i++)
+        {
+            if(functiontable[i] != -1)
+            {
+                indextable[i] = index;
+                index++;
+            }
+            else
+            {
+                indextable[i] = -1;
+            }
+        }
+        int inputIndex = 0;
+        int followingIndex = 0;
+        for (int i = 0; i < save.m_blockNames.Length; i++)
+        {
+            programm.addExpression(save.m_blockNames[i]);
+            List<string> inputs = new List<string>();
+            List<int> following = new List<int>();
+            if (save.m_blockFunctionName[i] == "")
+            {
+                for (int j = 0; j < save.m_blockInputConnectionAmount[i]; j++)
+                {
+                    int exp = save.m_blockInputConnectionIndex[inputIndex + j];
+                    int ind = save.m_blockInputConnectionIndexIndex[inputIndex + j];
+                    if (exp == -1)
+                    {
+                        inputs.Add("-1");
+                    }
+                    else if(exp != -2)
+                    {
+                        inputs.Add(indextable[exp] + "/" + ind);
+                    }
+                }
+                for (int j = 0; j < save.m_blockFollowingAmount[i]; j++)
+                {
+                    int ind = save.m_blockFollowingIndex[followingIndex + j];
+                    if (ind == -1)
+                    {
+                        following.Add(-1);
+                    }
+                    else if (ind != -2)
+                    {
+                        following.Add(indextable[ind]);
+                    }
+                }
+                addString[] addStrings = new addString[0];
+                addNumber[] addNumbers = new addNumber[0];
+                addBoolean[] addBooleans = new addBoolean[0];
+                if (save.m_blockAddNumbersIndex[i] != -1)
+                {
+                    for (int f = 0; f < save.m_blockAddNumbersAmount[i]; f++)
+                    {
+                        addNumbers = new addNumber[save.m_blockAddNumbersAmount[i]];
+                        addNumbers[f] = new addNumber();
+                        addNumbers[f].m_value = save.m_blockAddNumbers[save.m_blockAddNumbersIndex[i] + f];
+                    }
+                }
+                if (save.m_blockAddStringsIndex[i] != -1)
+                {
+                    for (int f = 0; f < save.m_blockAddStringsAmount[i]; f++)
+                    {
+                        addStrings = new addString[save.m_blockAddStringsAmount[i]];
+                        addStrings[f] = new addString();
+                        addStrings[f].m_value = save.m_blockAddStrings[save.m_blockAddStringsIndex[i] + f];
+                    }
+                }
+                if (save.m_blockAddBooleansIndex[i] != -1)
+                {
+                    for (int f = 0; f < save.m_blockAddBooleansAmount[i]; f++)
+                    {
+                        addBooleans = new addBoolean[save.m_blockAddBooleansAmount[i]];
+                        addBooleans[f] = new addBoolean();
+                        addBooleans[f].m_value = save.m_blockAddBooleans[save.m_blockAddBooleansIndex[i] + f];
+                    }
+                }
+                Data[] addData = new Data[addStrings.Length + addNumbers.Length + addBooleans.Length];
+                int ja = 0;
+                for (int d = 0; d < addStrings.Length; d++)
+                {
+                    addData[ja] = new Text(addStrings[d].getValue());
+                    ja++;
+                }
+                for (int d = 0; d < addNumbers.Length; d++)
+                {
+                    addData[ja] = new Number(addNumbers[d].m_value);
+                    ja++;
+                }
+                for (int d = 0; d < addBooleans.Length; d++)
+                {
+                    addData[ja] = new Boolean(addBooleans[d].m_value);
+                    ja++;
+                }
+                programm.setupExpression(indextable[i], inputs.ToArray(), following.ToArray(), addData);
+            }
+            else
+            {
+                for(int j = 0; j < save.m_connectorStartIndex.Length; j++)
+                {
+                    if(save.m_connectorStartIndex[j] == i)
+                    {
+                        programm.addFunction(save.m_blockFunctionName[i], indextable[save.m_connectorEndIndex[j]]);
+                    }
+                }
+            }
+            inputIndex += save.m_blockInputConnectionAmount[i];
+            followingIndex += save.m_blockFollowingAmount[i];
+            
+        }
+        return programm;
     }
 }

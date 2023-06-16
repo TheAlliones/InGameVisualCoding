@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using UnityEngine;
 using VisualScripting;
 
-public class WheelsComponent : RobotComponent
+public class Wheels : RobotComponent
 {
-    public WheelsComponent() : base("Wheels")
+    public Wheels() : base("Wheels")
     {
 
     }

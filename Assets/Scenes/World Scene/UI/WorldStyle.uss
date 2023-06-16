@@ -44,3 +44,7 @@
     color: rgb(60, 60, 60);
     -unity-font-style: bold;
 }
+
+.dropdown > VisualElement > PopupTextElement {
+    color: rgba(0, 0, 0, 255);
+}

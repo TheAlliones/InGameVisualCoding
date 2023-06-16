@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using UnityEngine;
 
 namespace VisualScripting
 {
@@ -107,6 +108,15 @@ namespace VisualScripting
                     break;
                 case "OnTarget":
                     m_expression.Add(new vsb_OnTarget());
+                    break;
+                case "Append":
+                    m_expression.Add(new vsb_Append());
+                    break;
+                case "Split":
+                    m_expression.Add(new vsb_Split());
+                    break;
+                case "Marker_Mark":
+                    m_expression.Add(new vsb_Marker_Mark());
                     break;
                 default:
                     added = false;

@@ -39,16 +39,28 @@
             </ui:VisualElement>
         </ui:VisualElement>
     </ui:VisualElement>
-    <ui:VisualElement name="SaveRobotPopUp" style="position: absolute; width: 100%; height: 100%; align-items: center; justify-content: center; color: rgb(154, 205, 236);">
+    <ui:VisualElement name="SaveRobotPopUp" style="position: absolute; width: 100%; height: 100%; align-items: center; justify-content: center; color: rgb(154, 205, 236); top: 0; left: 0; display: none;">
         <ui:VisualElement name="VisualElement" style="width: 30%; height: 30%; background-color: rgb(82, 82, 82); border-left-width: 6px; border-right-width: 6px; border-top-width: 6px; border-bottom-width: 6px; border-left-color: rgb(48, 48, 48); border-right-color: rgb(48, 48, 48); border-top-color: rgb(48, 48, 48); border-bottom-color: rgb(48, 48, 48); justify-content: space-between;">
             <ui:VisualElement name="Top" style="flex-direction: row; justify-content: space-between;">
                 <ui:Label text="Save Robot" display-tooltip-when-elided="true" style="background-color: rgba(255, 255, 255, 0); color: rgb(255, 255, 255); -unity-font-style: bold; -unity-text-align: upper-center; font-size: 27px;" />
                 <ui:Button text="X" display-tooltip-when-elided="true" name="SP_CloseButton" style="width: 30px; height: 30px; display: flex; visibility: visible; overflow: visible; color: rgb(255, 255, 255); background-color: rgb(82, 82, 82); border-left-color: rgb(48, 48, 48); border-right-color: rgb(48, 48, 48); border-top-color: rgb(48, 48, 48); border-bottom-color: rgb(48, 48, 48); border-top-left-radius: 5px; border-bottom-left-radius: 5px; border-top-right-radius: 5px; border-bottom-right-radius: 5px;" />
             </ui:VisualElement>
-            <ui:TextField picking-mode="Ignore" name="SP_NameTextField" style="color: rgb(255, 255, 255); font-size: 20px; -unity-text-align: upper-left; align-items: auto; padding-top: 12px;" />
-            <ui:VisualElement style="flex-direction: row; justify-content: space-around;">
-                <ui:Button text="SAVE" display-tooltip-when-elided="true" class="Controll_Button" style="background-color: rgb(75, 75, 75); -unity-font-style: bold; font-size: 18px; width: auto; display: flex;" />
-                <ui:Button text="Override And Save" display-tooltip-when-elided="false" class="Controll_Button" style="background-color: rgb(75, 75, 75); -unity-font-style: bold; font-size: 18px; width: auto; display: flex;" />
+            <ui:TextField picking-mode="Ignore" name="SP_NameTextField" style="color: rgb(0, 0, 0); font-size: 20px; -unity-text-align: upper-left; align-items: auto; padding-top: 12px;" />
+            <ui:VisualElement name="Bottom" style="flex-direction: row; justify-content: space-around;">
+                <ui:Button text="SAVE" display-tooltip-when-elided="true" name="SP_SaveButton" class="Controll_Button" style="background-color: rgb(75, 75, 75); -unity-font-style: bold; font-size: 18px; width: auto; display: flex;" />
+                <ui:Button text="Override And Save" display-tooltip-when-elided="false" name="SP_SaveOverrideButton" class="Controll_Button" style="background-color: rgb(75, 75, 75); -unity-font-style: bold; font-size: 18px; width: auto; display: flex;" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+    <ui:VisualElement name="LoadRobotPopUp" style="position: absolute; width: 100%; height: 100%; align-items: center; justify-content: center; color: rgb(154, 205, 236); top: 0; left: 0; display: none;">
+        <ui:VisualElement name="VisualElement" style="width: 30%; height: 30%; background-color: rgb(82, 82, 82); border-left-width: 6px; border-right-width: 6px; border-top-width: 6px; border-bottom-width: 6px; border-left-color: rgb(48, 48, 48); border-right-color: rgb(48, 48, 48); border-top-color: rgb(48, 48, 48); border-bottom-color: rgb(48, 48, 48); justify-content: space-between;">
+            <ui:VisualElement name="Top" style="flex-direction: row; justify-content: space-between;">
+                <ui:Label text="Load Robot" display-tooltip-when-elided="true" style="background-color: rgba(255, 255, 255, 0); color: rgb(255, 255, 255); -unity-font-style: bold; -unity-text-align: upper-center; font-size: 27px;" />
+                <ui:Button text="X" display-tooltip-when-elided="true" name="LP_CloseButton" style="width: 30px; height: 30px; display: flex; visibility: visible; overflow: visible; color: rgb(255, 255, 255); background-color: rgb(82, 82, 82); border-left-color: rgb(48, 48, 48); border-right-color: rgb(48, 48, 48); border-top-color: rgb(48, 48, 48); border-bottom-color: rgb(48, 48, 48); border-top-left-radius: 5px; border-bottom-left-radius: 5px; border-top-right-radius: 5px; border-bottom-right-radius: 5px;" />
+            </ui:VisualElement>
+            <ui:DropdownField index="-1" name="LP_DropDown" class="dropdown" />
+            <ui:VisualElement name="Bottom" style="flex-direction: row; justify-content: space-around;">
+                <ui:Button text="LOAD" display-tooltip-when-elided="true" name="LP_LoadButton" class="Controll_Button" style="background-color: rgb(75, 75, 75); -unity-font-style: bold; font-size: 18px; width: auto; display: flex;" />
             </ui:VisualElement>
         </ui:VisualElement>
     </ui:VisualElement>

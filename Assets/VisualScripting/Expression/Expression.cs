@@ -28,7 +28,7 @@ namespace VisualScripting
             m_inputs_ind = new int[inputs.Length];
             for (int i = 0; i < inputs.Length; i++)
             {
-                if(inputs[i] == "-1")
+                if (inputs[i] == "-1")
                 {
                     m_inputs_exp[i] = -1;
                     m_inputs_ind[i] = -1;
@@ -40,8 +40,6 @@ namespace VisualScripting
                     m_inputs_ind[i] = int.Parse(i_s[1]);
                 }
             }
-
-
             m_following = following;
             setupAddData(addData);
         }
