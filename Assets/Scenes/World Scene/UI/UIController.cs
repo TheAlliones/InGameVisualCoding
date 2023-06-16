@@ -31,6 +31,7 @@ public class UIController : MonoBehaviour
 
     private void StartRobots()
     {
+        Utils.world.Reset();
         Transform robots = GameObject.Find("Robots").transform;
         for(int i = 0; i < robots.childCount; i++)
         {

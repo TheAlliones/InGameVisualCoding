@@ -166,7 +166,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_cmanager: {fileID: 0}
-  m_savedProgramm: 
+  m_savedProgramm: '{"m_blockNames":["OnStart","OnUpdate","OnStop"],"m_blockX":[-5.380375385284424,-5.622933387756348,-5.413451194763184],"m_blockY":[3.4288864135742189,0.8379268646240234,-1.9514882564544678],"m_blockAddStrings":[],"m_blockAddStringsIndex":[-1,-1,-1],"m_blockAddStringsAmount":[0,0,0],"m_blockAddNumbers":[],"m_blockAddNumbersIndex":[-1,-1,-1],"m_blockAddNumbersAmount":[0,0,0],"m_blockAddBooleans":[],"m_blockAddBooleansIndex":[-1,-1,-1],"m_blockAddBooleansAmount":[0,0,0],"m_blockInputConnectionIndex":[-2,-2,-2],"m_blockInputConnectionIndexIndex":[-2,-2,-2],"m_blockInputConnectionAmount":[1,1,1],"m_blockFollowingIndex":[-1,-1,-1],"m_blockFollowingAmount":[1,1,1],"m_blockFunctionName":["OnStart","OnUpdate","OnStop"],"m_connectorType":[],"m_connectorStartIndex":[],"m_connectorStartConectorIndex":[],"m_connectorEndIndex":[],"m_connectorEndConectorIndex":[]}'
   m_name: 
   m_direction: 0
   m_startPos: {x: 0, y: 0, z: 0}

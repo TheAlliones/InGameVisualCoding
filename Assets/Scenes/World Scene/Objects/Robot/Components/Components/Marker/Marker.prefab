@@ -45,3 +45,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_componentName: Marker
+  m_markTile: {fileID: 11400000, guid: 1f79d2c473501e3438d62a79b1981816, type: 2}

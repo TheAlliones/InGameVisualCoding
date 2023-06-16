@@ -8,6 +8,7 @@ public class World : MonoBehaviour
 {
     public Tilemap m_background;
     public Tilemap m_forground;
+    public Tilemap m_markedTiles;
 
     void Start()
     {
@@ -26,5 +27,10 @@ public class World : MonoBehaviour
         Vector3Int tilePosition = new Vector3Int((int)r.transform.position.x, (int)r.transform.position.y, 0);
         TileBase tile = m_background.GetTile(tilePosition);
         return tile.name == "EndTile";
+    }
+
+    public void Reset()
+    {
+        m_markedTiles.ClearAllTiles();
     }
 }

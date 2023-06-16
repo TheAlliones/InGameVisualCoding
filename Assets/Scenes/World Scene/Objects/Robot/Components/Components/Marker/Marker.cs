@@ -1,10 +1,12 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Tilemaps;
 using VisualScripting;
 
 public class Marker : RobotComponent
 {
+    public Tile m_markTile;
     public Marker() : base("Marker")
     {
 
@@ -16,7 +18,7 @@ public class Marker : RobotComponent
         switch (method)
         {
             case "Mark":
-                Debug.Log("Mark");
+                Utils.world.m_markedTiles.SetTile(Vector3Int.RoundToInt(m_robot.transform.position), m_markTile);
                 break;
         }
         return null;
