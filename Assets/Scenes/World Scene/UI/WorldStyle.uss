@@ -13,6 +13,8 @@
     border-top-right-radius: 10px;
     border-bottom-right-radius: 10px;
     -unity-text-align: middle-center;
+    margin-left: 0;
+    margin-right: 0;
 }
 
 .Controll_Button {
@@ -46,5 +48,25 @@
 }
 
 .dropdown > VisualElement > PopupTextElement {
-    color: rgba(0, 0, 0, 255);
+    color: rgb(0, 0, 0);
+}
+
+.RobotInterfaceDropDown {
+    font-size: 14px;
+    -unity-font-style: normal;
+    color: rgb(255, 255, 255);
+    -unity-text-align: middle-left;
+    width: auto;
+    flex-grow: 0;
+    flex-shrink: 1;
+}
+
+.RobotInterfaceNameTextField {
+    background-color: rgb(75, 75, 75);
+    margin-left: 30px;
+    margin-right: 30px;
+    margin-top: 10px;
+    -unity-text-align: upper-left;
+    -unity-font-style: normal;
+    width: 100%;
 }

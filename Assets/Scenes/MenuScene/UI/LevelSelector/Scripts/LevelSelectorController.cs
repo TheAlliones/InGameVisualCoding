@@ -7,7 +7,8 @@ using UnityEngine.UIElements;
 
 public class LevelSelectorController : MonoBehaviour
 {
-    private LevelSave[] m_levels;
+    private LevelSave[] m_resourceLevels;
+    private LevelSave[] m_userLevels;
     private int m_index;
 
     private UIDocument m_document;
@@ -16,7 +17,7 @@ public class LevelSelectorController : MonoBehaviour
     private Button m_Previous_Button;
     private Button m_Next_Button;
 
-    private Label[] m_CardNames;
+    private LabelAutoFit[] m_CardNames;
     private Button[] m_PlayButtons;
     private Button[] m_EditButtons;
 
@@ -26,11 +27,11 @@ public class LevelSelectorController : MonoBehaviour
         m_root = m_document.rootVisualElement;
         m_Previous_Button = m_root.Q<Button>("Previous_Button");
         m_Next_Button = m_root.Q<Button>("Next_Button");
-        m_Next_Button.RegisterCallback<ClickEvent>(evt => m_index = (m_index <= m_levels.Length-4) ? m_index + 1 : m_index);
+        m_Next_Button.RegisterCallback<ClickEvent>(evt => m_index = (m_index <= (m_userLevels.Length + m_resourceLevels.Length)-4) ? m_index + 1 : m_index);
         m_Previous_Button.RegisterCallback<ClickEvent>(evt => m_index = (m_index > 0) ? m_index - 1 : m_index);
         m_Next_Button.RegisterCallback<ClickEvent>(evt => UpdateCards());
         m_Previous_Button.RegisterCallback<ClickEvent>(evt => UpdateCards());
-        m_CardNames = m_root.Query<Label>("CardName_Text").ToList().ToArray();
+        m_CardNames = m_root.Query<LabelAutoFit>("CardName_Text").ToList().ToArray();
         m_PlayButtons = m_root.Query<Button>("Play_Button").ToList().ToArray();
         m_EditButtons = m_root.Query<Button>("Edit_Button").ToList().ToArray();
         for (int i = 0; i < 3; i++)
@@ -52,16 +53,40 @@ public class LevelSelectorController : MonoBehaviour
     }
     private void UpdateCards()
     {
-        m_CardNames[0].text = m_levels[m_index].m_name;
-        m_CardNames[1].text = m_levels[m_index+1].m_name;
-        m_CardNames[2].text = m_levels[m_index+2].m_name;
+        StartCoroutine("UpdateText0");
+        StartCoroutine("UpdateText1");
+        StartCoroutine("UpdateText2");
+        m_EditButtons[0].style.display = m_index < m_resourceLevels.Length ? DisplayStyle.None : DisplayStyle.Flex;
+        m_EditButtons[1].style.display = m_index+1 < m_resourceLevels.Length ? DisplayStyle.None : DisplayStyle.Flex;
+        m_EditButtons[2].style.display = m_index+2 < m_resourceLevels.Length ? DisplayStyle.None : DisplayStyle.Flex;
+    }
+    IEnumerator UpdateText0()
+    {
+        m_CardNames[0].text = m_index < m_resourceLevels.Length ? m_resourceLevels[m_index].m_name : m_userLevels[m_index - m_resourceLevels.Length].m_name;
+        m_CardNames[0].UpdateFontSize();
+        yield return new WaitForSeconds(0.1f);
+        m_CardNames[0].UpdateFontSize();
+    }
+    IEnumerator UpdateText1()
+    {
+        m_CardNames[1].text = m_index + 1 < m_resourceLevels.Length ? m_resourceLevels[m_index + 1].m_name : m_userLevels[m_index + 1 - m_resourceLevels.Length].m_name;
+        m_CardNames[1].UpdateFontSize();
+        yield return new WaitForSeconds(0.1f);
+        m_CardNames[1].UpdateFontSize();
+    }
+    IEnumerator UpdateText2()
+    {
+        m_CardNames[2].text = m_index + 2 < m_resourceLevels.Length ? m_resourceLevels[m_index + 2].m_name : m_userLevels[m_index + 2 - m_resourceLevels.Length].m_name;
+        m_CardNames[2].UpdateFontSize();
+        yield return new WaitForSeconds(0.1f);
+        m_CardNames[2].UpdateFontSize();
     }
     private void LoadLevels()
     {
         string folderPath = Application.persistentDataPath + "/Levels";
         string[] filePaths = Directory.GetFiles(folderPath);
         string levelString;
-        m_levels = new LevelSave[filePaths.Length];
+        m_userLevels = new LevelSave[filePaths.Length];
 
         for (int i = 0; i < filePaths.Length;i++)
         {
@@ -75,7 +100,17 @@ public class LevelSelectorController : MonoBehaviour
             LevelSave save = JsonUtility.FromJson<LevelSave>(levelString);
             save.m_background = null;
             save.m_forground = null;
-            m_levels[i] = save;
+            m_userLevels[i] = save;
+        }
+
+        TextAsset[] files = Resources.LoadAll<TextAsset>("Levels");
+        m_resourceLevels = new LevelSave[files.Length];
+        for (int i = 0; i < files.Length; i++)
+        {
+            LevelSave save = JsonUtility.FromJson<LevelSave>(files[i].text);
+            save.m_background = null;
+            save.m_forground = null;
+            m_resourceLevels[i] = save;
         }
     }
 
@@ -84,8 +119,17 @@ public class LevelSelectorController : MonoBehaviour
         yield return SceneManager.LoadSceneAsync("World_Scene",LoadSceneMode.Additive);
         GameObject world = GameObject.Find("World");
         WorldLoader loader = world.GetComponent<WorldLoader>();
-        loader.LoadLevel(m_levels[index].m_name);
-        loader.LoadRobot(m_levels[index].m_name);
+        if(index < m_resourceLevels.Length)
+        {
+            loader.LoadLevel(index,"", true);
+            loader.LoadRobot(index,"", true);
+        }
+        else
+        {
+            loader.LoadLevel(index - m_resourceLevels.Length,m_userLevels[index - m_resourceLevels.Length].m_name, false);
+            loader.LoadRobot(index - m_resourceLevels.Length, m_userLevels[index - m_resourceLevels.Length].m_name, false);
+        }
+
         yield return SceneManager.UnloadSceneAsync("MenuScene");
     }
     private IEnumerator EditLevelRoutine(int index)
@@ -94,7 +138,7 @@ public class LevelSelectorController : MonoBehaviour
         GameObject world = GameObject.Find("SaveLoadSystem");
         LevelSaveLoadSystem loader = world.GetComponent<LevelSaveLoadSystem>();
         yield return new WaitForFixedUpdate();
-        loader.Load(m_levels[index].m_name);
+        loader.Load(m_userLevels[index - m_resourceLevels.Length].m_name);
         yield return SceneManager.UnloadSceneAsync("MenuScene");
     }
 }

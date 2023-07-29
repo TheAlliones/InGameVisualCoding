@@ -15,23 +15,34 @@ public class WorldLoader : MonoBehaviour
     {
     }
 
-    public void LoadLevel(string level)
+    public void LoadLevel(int index, string levelName, bool resourceLevel)
     {
-        GameObject.Find("WorldManager").GetComponent<WorldManager>().m_level = level;
+        GameObject.Find("WorldManager").GetComponent<WorldManager>().m_levelIndex = index;
+        GameObject.Find("WorldManager").GetComponent<WorldManager>().m_levelName = levelName;
+        GameObject.Find("WorldManager").GetComponent<WorldManager>().m_levelResourceLevel = resourceLevel;
         m_forground.ClearAllTiles();
         m_background.ClearAllTiles();
-        string m_saveString = "";
-        string path = Path.Combine(Application.persistentDataPath + "/Levels/" + level + ".dat");
-        if (File.Exists(path))
+        LevelSave save;
+        if (resourceLevel)
         {
-            using (StreamReader reader = new StreamReader(path))
-            {
-                string data = reader.ReadToEnd();
-                m_saveString = data;
-            }
+            TextAsset[] files = Resources.LoadAll<TextAsset>("Levels");
+            save = JsonUtility.FromJson<LevelSave>(files[index].text);
         }
-        if (m_saveString == "") return;
-        LevelSave save = JsonUtility.FromJson<LevelSave>(m_saveString);
+        else
+        {
+            string m_saveString = "";
+            string path = Path.Combine(Application.persistentDataPath + "/Levels/" + levelName + ".dat");
+            if (File.Exists(path))
+            {
+                using (StreamReader reader = new StreamReader(path))
+                {
+                    string data = reader.ReadToEnd();
+                    m_saveString = data;
+                }
+            }
+            if (m_saveString == "") return;
+            save = JsonUtility.FromJson<LevelSave>(m_saveString);
+        }
         for (int i = 0; i < save.m_width * save.m_height; i++)
         {
             int y = i / save.m_width;
@@ -44,20 +55,29 @@ public class WorldLoader : MonoBehaviour
         }
     }
 
-    public void LoadRobot(string level)
+    public void LoadRobot(int index, string levelName, bool resourceLevel)
     {
-        string m_saveString = "";
-        string path = Path.Combine(Application.persistentDataPath + "/Levels/" + level + ".dat");
-        if (File.Exists(path))
+        LevelSave save;
+        if (resourceLevel)
         {
-            using (StreamReader reader = new StreamReader(path))
-            {
-                string data = reader.ReadToEnd();
-                m_saveString = data;
-            }
+            TextAsset[] files = Resources.LoadAll<TextAsset>("Levels");
+            save = JsonUtility.FromJson<LevelSave>(files[index].text);
         }
-        if (m_saveString == "") return;
-        LevelSave save = JsonUtility.FromJson<LevelSave>(m_saveString);
+        else
+        {
+            string m_saveString = "";
+            string path = Path.Combine(Application.persistentDataPath + "/Levels/" + levelName + ".dat");
+            if (File.Exists(path))
+            {
+                using (StreamReader reader = new StreamReader(path))
+                {
+                    string data = reader.ReadToEnd();
+                    m_saveString = data;
+                }
+            }
+            if (m_saveString == "") return;
+            save = JsonUtility.FromJson<LevelSave>(m_saveString);
+        }
         for (int i = 0; i < save.m_width * save.m_height; i++)
         {
             int y = i / save.m_width;

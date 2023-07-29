@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.IO;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
@@ -10,6 +11,8 @@ public class New_PopUp_Controller : MonoBehaviour
     private VisualElement m_root;
     private Button m_newButton;
     private Button m_saveButton;
+    private Button m_exportButton;
+    private Button m_importButton;
     private VisualElement m_popUp;
     private TextField m_NameField;
     private TextField m_WidthField;
@@ -30,6 +33,10 @@ public class New_PopUp_Controller : MonoBehaviour
         m_newButton.clicked += CreatePopUp;
         m_saveButton = m_root.Q<Button>("Save_Button");
         m_saveButton.clicked += m_saveLoadSystem.Save;
+        m_exportButton = m_root.Q<Button>("Export_Button");
+        m_exportButton.clicked += m_saveLoadSystem.Export;
+        m_importButton = m_root.Q<Button>("Import_Button");
+        m_importButton.clicked += m_saveLoadSystem.Import;
         m_NameField = m_popUp.Q<TextField>("Name_TextField");
         m_WidthField = m_popUp.Q<TextField>("Width_TextField");
         m_HeightField = m_popUp.Q<TextField>("Height_TextField");
@@ -63,15 +70,15 @@ public class New_PopUp_Controller : MonoBehaviour
         }
 
     }
-
     private void CreatePopUp()
     {
         m_popUp.style.display = DisplayStyle.Flex;
     }
-
     private void CreateNewLevel()
     {
         m_levelEditor.CreateNewLevel(m_NameField.value, int.Parse(m_WidthField.value), int.Parse(m_HeightField.value));
         m_popUp.style.display = DisplayStyle.None;
     }
+
+    
 }

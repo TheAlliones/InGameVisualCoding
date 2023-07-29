@@ -16,7 +16,7 @@ public class RobotInterfaceController : MonoBehaviour
     private VisualElement m_savePopUp;
     private VisualElement m_loadPopUp;
     private Button m_closeButton;
-    private TextField m_nameTextField;
+    private TextFieldAutoFit m_nameTextField;
     private Button m_codeButton;
     private Button m_saveButton;
     private Button m_loadButton;
@@ -27,8 +27,18 @@ public class RobotInterfaceController : MonoBehaviour
     private Button m_saveSaveOverrideButton;
     private TextField m_saveNameField;
     private DropdownField m_loadDropDown;
+    private DropdownField m_movmentComponentDropDown;
+    private DropdownField m_sensor1DropDown;
+    private DropdownField m_sensor2DropDown;
+    private DropdownField m_tool1DropDown;
+    private DropdownField m_tool2DropDown;
+    private DropdownField m_tool3DropDown;
+
     public Color[] m_statesColors;
     public ProgrammState m_state;
+    public string[] m_movmentComponents;
+    public string[] m_sensorComponents;
+    public string[] m_toolComponents;
 
     private void Start()
     {
@@ -46,7 +56,7 @@ public class RobotInterfaceController : MonoBehaviour
         m_loadPopUp.style.display = DisplayStyle.None;
         m_closeButton = m_interface.Q<Button>("CloseButton");
         m_closeButton.clicked += Close;
-        m_nameTextField = m_interface.Q<TextField>("NameTextField");
+        m_nameTextField = m_interface.Q<TextFieldAutoFit>("NameTextField");
         m_nameTextField.RegisterValueChangedCallback(changeName);
         m_statusIndicator = m_interface.Q("StatusIndicator");
         m_codeButton = m_interface.Q<Button>("Code_Button");
@@ -69,6 +79,24 @@ public class RobotInterfaceController : MonoBehaviour
         m_loadDropDown = m_loadPopUp.Q<DropdownField>("LP_DropDown");
         m_loadLoadButton = m_loadPopUp.Q<Button>("LP_LoadButton");
         m_loadLoadButton.clicked += LoadRobot;
+        m_movmentComponentDropDown = m_interface.Q<DropdownField>("MovmentDropDown");
+        m_movmentComponentDropDown.RegisterCallback<MouseDownEvent>(evt => UpdateComponentDropDown(0));
+        m_movmentComponentDropDown.RegisterValueChangedCallback(v => m_robot.m_components[0] = v.newValue);
+        m_sensor1DropDown = m_interface.Q<DropdownField>("Sensor1DropDown");
+        m_sensor1DropDown.RegisterCallback<MouseDownEvent>(evt => UpdateComponentDropDown(1));
+        m_sensor1DropDown.RegisterValueChangedCallback(v => m_robot.m_components[1] = v.newValue);
+        m_sensor2DropDown = m_interface.Q<DropdownField>("Sensor2DropDown");
+        m_sensor2DropDown.RegisterCallback<MouseDownEvent>(evt => UpdateComponentDropDown(2));
+        m_sensor2DropDown.RegisterValueChangedCallback(v => m_robot.m_components[2] = v.newValue);
+        m_tool1DropDown = m_interface.Q<DropdownField>("Tool1DropDown");
+        m_tool1DropDown.RegisterCallback<MouseDownEvent>(evt => UpdateComponentDropDown(3));
+        m_tool1DropDown.RegisterValueChangedCallback(v => m_robot.m_components[3] = v.newValue);
+        m_tool2DropDown = m_interface.Q<DropdownField>("Tool2DropDown");
+        m_tool2DropDown.RegisterCallback<MouseDownEvent>(evt => UpdateComponentDropDown(4));
+        m_tool2DropDown.RegisterValueChangedCallback(v => m_robot.m_components[4] = v.newValue);
+        m_tool3DropDown = m_interface.Q<DropdownField>("Tool3DropDown");
+        m_tool3DropDown.RegisterCallback<MouseDownEvent>(evt => UpdateComponentDropDown(5));
+        m_tool3DropDown.RegisterValueChangedCallback(v => m_robot.m_components[5] = v.newValue);
     }
 
     private void Update()
@@ -86,13 +114,13 @@ public class RobotInterfaceController : MonoBehaviour
         m_interface.style.display = DisplayStyle.Flex;
         if (m_robot)
         {
-            m_nameTextField.SetValueWithoutNotify(m_robot.m_name);
+            StartCoroutine("UpdateNameTextField");
+            UpdateComponentDropDown(-1);
         }
         else
         {
             m_nameTextField.SetValueWithoutNotify("Robot");
         }
-
     }
     private void CodeRobot()
     {
@@ -142,6 +170,7 @@ public class RobotInterfaceController : MonoBehaviour
         RobotSave save = new RobotSave();
         save.m_name = m_robot.m_name;
         save.m_saveProgramm = m_robot.m_savedProgramm;
+        save.m_components = m_robot.m_components;
         string saveString = JsonUtility.ToJson(save);
         string filePath = Application.persistentDataPath + "/Robots/" + m_saveNameField.value + ".dat";
         File.WriteAllText(filePath, saveString);
@@ -181,11 +210,126 @@ public class RobotInterfaceController : MonoBehaviour
         if (saveString == "") return;
         RobotSave save = JsonUtility.FromJson<RobotSave>(saveString);
         m_robot.ResetRobot();
-        m_nameTextField.value = save.m_name;
         m_robot.m_name = save.m_name;
         m_robot.m_savedProgramm = save.m_saveProgramm;
+        m_robot.m_components = save.m_components;
+        StartCoroutine("UpdateNameTextField");
         m_robot.setProgramm(Compiler.CompileProgrammOnSave(JsonUtility.FromJson<SaveProgramm>(save.m_saveProgramm)));
         m_robot.ResetRobot();
+        UpdateComponentDropDown(-1);
         m_loadPopUp.style.display = DisplayStyle.None;
+    }
+
+    private IEnumerator UpdateNameTextField()
+    {
+        m_nameTextField.value = m_robot.m_name;
+        yield return new WaitForSeconds(0.1f);
+        m_nameTextField.UpdateFontSize();
+    }
+    private void UpdateComponentDropDown(int index)
+    {
+        if (index == -1)
+        {
+            m_movmentComponentDropDown.value = m_robot.m_components[0];
+            UpdateComponentDropDown(0);
+            m_sensor1DropDown.value = m_robot.m_components[1];
+            UpdateComponentDropDown(1);
+            m_sensor2DropDown.value = m_robot.m_components[2];
+            UpdateComponentDropDown(2);
+            m_tool1DropDown.value = m_robot.m_components[3];
+            UpdateComponentDropDown(3);
+            m_tool2DropDown.value = m_robot.m_components[4];
+            UpdateComponentDropDown(4);
+            m_tool3DropDown.value = m_robot.m_components[5];
+            UpdateComponentDropDown(5);
+        }
+        List<string> l = new List<string>(); ;
+        switch (index)
+        {
+            case 0:
+                if (m_robot.m_components[0] != "None")
+                {
+                    l.Add("None");
+                }
+                foreach(string s in m_movmentComponents)
+                {
+                    if(m_robot.m_components[0] != s)
+                    {
+                        l.Add(s);
+                    }
+                }
+                m_movmentComponentDropDown.choices = l;
+                break;
+            case 1:
+                if (m_robot.m_components[1] != "None")
+                {
+                    l.Add("None");
+                }
+                foreach (string s in m_sensorComponents)
+                {
+                    if (m_robot.m_components[1] != s && m_robot.m_components[2] != s)
+                    {
+                        l.Add(s);
+                    }
+                }
+                m_sensor1DropDown.choices = l;
+                break;
+            case 2:
+                if (m_robot.m_components[2] != "None")
+                {
+                    l.Add("None");
+                }
+                foreach (string s in m_sensorComponents)
+                {
+                    if (m_robot.m_components[1] != s && m_robot.m_components[2] != s)
+                    {
+                        l.Add(s);
+                    }
+                }
+                m_sensor2DropDown.choices = l;
+                break;
+            case 3:
+                if (m_robot.m_components[3] != "None")
+                {
+                    l.Add("None");
+                }
+                foreach (string s in m_toolComponents)
+                {
+                    if (m_robot.m_components[3] != s && m_robot.m_components[4] != s && m_robot.m_components[5] != s)
+                    {
+                        l.Add(s);
+                    }
+                }
+                m_tool1DropDown.choices = l;
+                break;
+            case 4:
+                if (m_robot.m_components[4] != "None")
+                {
+                    l.Add("None");
+                }
+                foreach (string s in m_toolComponents)
+                {
+                    if (m_robot.m_components[3] != s && m_robot.m_components[4] != s && m_robot.m_components[5] != s)
+                    {
+                        l.Add(s);
+                    }
+                }
+                m_tool2DropDown.choices = l;
+                break;
+            case 5:
+                if (m_robot.m_components[5] != "None")
+                {
+                    l.Add("None");
+                }
+                foreach (string s in m_toolComponents)
+                {
+                    if (m_robot.m_components[3] != s && m_robot.m_components[4] != s && m_robot.m_components[5] != s)
+                    {
+                        l.Add(s);
+                    }
+                }
+                m_tool3DropDown.choices = l;
+                break;
+        }
     }
 }

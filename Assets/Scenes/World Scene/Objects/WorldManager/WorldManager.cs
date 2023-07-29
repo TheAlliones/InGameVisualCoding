@@ -7,7 +7,9 @@ using VisualScripting;
 public class WorldManager : MonoBehaviour
 {
     public Robot m_robot;
-    public string m_level;
+    public int m_levelIndex;
+    public string m_levelName;
+    public bool m_levelResourceLevel;
 
     private void Awake()
     {
@@ -64,6 +66,6 @@ public class WorldManager : MonoBehaviour
         }
         m_robot.setProgramm(codedproagramm);
         m_robot.m_savedProgramm = savedProgramm;
-        GameObject.Find("World").GetComponent<WorldLoader>().LoadLevel(m_level);
+        GameObject.Find("World").GetComponent<WorldLoader>().LoadLevel(m_levelIndex, m_levelName,m_levelResourceLevel);
     }
 }

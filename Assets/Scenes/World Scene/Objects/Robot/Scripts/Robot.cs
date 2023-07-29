@@ -12,6 +12,8 @@ public class Robot : MonoBehaviour
     public string m_name;
     public int m_direction = 0; //0:North,1:East,2:South,3:West
 
+    public string[] m_components;
+
     public Vector3Int m_startPos;
 
     public void Start()
@@ -19,6 +21,11 @@ public class Robot : MonoBehaviour
         m_executer = new ProgrammExecuter(this);
         m_cmanager = GetComponentInChildren<ComponentManager>();
         m_name = "Robot";
+        m_components = new string[6];
+        for(int i = 0; i < m_components.Length; i++)
+        {
+            m_components[i] = "None";
+        }
     }
 
 
