@@ -7,4 +7,5 @@ public struct CodeBlockCategoryStruct
 {
     public string m_name;
     public Texture2D m_image;
+    public string m_flag;
 }

@@ -46,6 +46,17 @@ public class WorldManager : MonoBehaviour
             saveLoadSystem.m_loadString = codedrobot.m_savedProgramm;
             saveLoadSystem.load();
         }
+        BlockPicker picker = GameObject.Find("User Interface").GetComponent<BlockPicker>();
+        foreach (string s in m_robot.m_components)
+        {
+            if(s != "None" && s != "")
+            {
+                picker.m_flagsDic.Add(s, true);
+            }
+        }
+        yield return new WaitForFixedUpdate();
+        picker.loadSubCategory(0);
+        picker.loadSubCategory(1);
     }
 
     public void SwitchToWorldScene(Programm codedproagramm, string savedProgramm)

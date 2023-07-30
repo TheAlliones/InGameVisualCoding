@@ -36,12 +36,30 @@ public class RobotInterfaceController : MonoBehaviour
 
     public Color[] m_statesColors;
     public ProgrammState m_state;
-    public string[] m_movmentComponents;
-    public string[] m_sensorComponents;
-    public string[] m_toolComponents;
+    public string[] m_movmentComponentsNames;
+    public GameObject[] m_movmentComponents;
+    public string[] m_sensorComponentsNames;
+    public GameObject[] m_sensorComponents;
+    public string[] m_toolComponentsNames;
+    public GameObject[] m_toolComponents;
+
+    private Dictionary<string, GameObject> m_stringComponentDic;
 
     private void Start()
     {
+        m_stringComponentDic = new Dictionary<string, GameObject>();
+        for(int i = 0; i < m_movmentComponentsNames.Length; i++)
+        {
+            m_stringComponentDic.Add(m_movmentComponentsNames[i], m_movmentComponents[i]);
+        }
+        for (int i = 0; i < m_sensorComponentsNames.Length; i++)
+        {
+            m_stringComponentDic.Add(m_sensorComponentsNames[i], m_sensorComponents[i]);
+        }
+        for (int i = 0; i < m_toolComponentsNames.Length; i++)
+        {
+            m_stringComponentDic.Add(m_toolComponentsNames[i], m_toolComponents[i]);
+        }
         if (!Directory.Exists(Application.persistentDataPath + "/Robots"))
         {
             Directory.CreateDirectory(Application.persistentDataPath + "/Robots");
@@ -81,22 +99,22 @@ public class RobotInterfaceController : MonoBehaviour
         m_loadLoadButton.clicked += LoadRobot;
         m_movmentComponentDropDown = m_interface.Q<DropdownField>("MovmentDropDown");
         m_movmentComponentDropDown.RegisterCallback<MouseDownEvent>(evt => UpdateComponentDropDown(0));
-        m_movmentComponentDropDown.RegisterValueChangedCallback(v => m_robot.m_components[0] = v.newValue);
+        m_movmentComponentDropDown.RegisterValueChangedCallback(v => UpdateRobotComponents(0,v.newValue));
         m_sensor1DropDown = m_interface.Q<DropdownField>("Sensor1DropDown");
         m_sensor1DropDown.RegisterCallback<MouseDownEvent>(evt => UpdateComponentDropDown(1));
-        m_sensor1DropDown.RegisterValueChangedCallback(v => m_robot.m_components[1] = v.newValue);
+        m_sensor1DropDown.RegisterValueChangedCallback(v => UpdateRobotComponents(1,v.newValue));
         m_sensor2DropDown = m_interface.Q<DropdownField>("Sensor2DropDown");
         m_sensor2DropDown.RegisterCallback<MouseDownEvent>(evt => UpdateComponentDropDown(2));
-        m_sensor2DropDown.RegisterValueChangedCallback(v => m_robot.m_components[2] = v.newValue);
+        m_sensor2DropDown.RegisterValueChangedCallback(v => UpdateRobotComponents(2,v.newValue));
         m_tool1DropDown = m_interface.Q<DropdownField>("Tool1DropDown");
         m_tool1DropDown.RegisterCallback<MouseDownEvent>(evt => UpdateComponentDropDown(3));
-        m_tool1DropDown.RegisterValueChangedCallback(v => m_robot.m_components[3] = v.newValue);
+        m_tool1DropDown.RegisterValueChangedCallback(v => UpdateRobotComponents(3,v.newValue));
         m_tool2DropDown = m_interface.Q<DropdownField>("Tool2DropDown");
         m_tool2DropDown.RegisterCallback<MouseDownEvent>(evt => UpdateComponentDropDown(4));
-        m_tool2DropDown.RegisterValueChangedCallback(v => m_robot.m_components[4] = v.newValue);
+        m_tool2DropDown.RegisterValueChangedCallback(v => UpdateRobotComponents(4,v.newValue));
         m_tool3DropDown = m_interface.Q<DropdownField>("Tool3DropDown");
         m_tool3DropDown.RegisterCallback<MouseDownEvent>(evt => UpdateComponentDropDown(5));
-        m_tool3DropDown.RegisterValueChangedCallback(v => m_robot.m_components[5] = v.newValue);
+        m_tool3DropDown.RegisterValueChangedCallback(v => UpdateRobotComponents(5,v.newValue));
     }
 
     private void Update()
@@ -219,7 +237,6 @@ public class RobotInterfaceController : MonoBehaviour
         UpdateComponentDropDown(-1);
         m_loadPopUp.style.display = DisplayStyle.None;
     }
-
     private IEnumerator UpdateNameTextField()
     {
         m_nameTextField.value = m_robot.m_name;
@@ -251,7 +268,7 @@ public class RobotInterfaceController : MonoBehaviour
                 {
                     l.Add("None");
                 }
-                foreach(string s in m_movmentComponents)
+                foreach(string s in m_movmentComponentsNames)
                 {
                     if(m_robot.m_components[0] != s)
                     {
@@ -265,7 +282,7 @@ public class RobotInterfaceController : MonoBehaviour
                 {
                     l.Add("None");
                 }
-                foreach (string s in m_sensorComponents)
+                foreach (string s in m_sensorComponentsNames)
                 {
                     if (m_robot.m_components[1] != s && m_robot.m_components[2] != s)
                     {
@@ -279,7 +296,7 @@ public class RobotInterfaceController : MonoBehaviour
                 {
                     l.Add("None");
                 }
-                foreach (string s in m_sensorComponents)
+                foreach (string s in m_sensorComponentsNames)
                 {
                     if (m_robot.m_components[1] != s && m_robot.m_components[2] != s)
                     {
@@ -293,7 +310,7 @@ public class RobotInterfaceController : MonoBehaviour
                 {
                     l.Add("None");
                 }
-                foreach (string s in m_toolComponents)
+                foreach (string s in m_toolComponentsNames)
                 {
                     if (m_robot.m_components[3] != s && m_robot.m_components[4] != s && m_robot.m_components[5] != s)
                     {
@@ -307,7 +324,7 @@ public class RobotInterfaceController : MonoBehaviour
                 {
                     l.Add("None");
                 }
-                foreach (string s in m_toolComponents)
+                foreach (string s in m_toolComponentsNames)
                 {
                     if (m_robot.m_components[3] != s && m_robot.m_components[4] != s && m_robot.m_components[5] != s)
                     {
@@ -321,7 +338,7 @@ public class RobotInterfaceController : MonoBehaviour
                 {
                     l.Add("None");
                 }
-                foreach (string s in m_toolComponents)
+                foreach (string s in m_toolComponentsNames)
                 {
                     if (m_robot.m_components[3] != s && m_robot.m_components[4] != s && m_robot.m_components[5] != s)
                     {
@@ -330,6 +347,24 @@ public class RobotInterfaceController : MonoBehaviour
                 }
                 m_tool3DropDown.choices = l;
                 break;
+        }
+    }
+    private void UpdateRobotComponents(int index, string newvalue)
+    {
+        m_robot.m_components[index] = newvalue;
+        Transform robotComponentTransform = m_robot.transform.GetChild(0);
+
+        for(int i = robotComponentTransform.childCount -1; i >= 0; i--)
+        {
+            Destroy(robotComponentTransform.GetChild(i).gameObject);
+        }
+        foreach(string comp in m_robot.m_components)
+        {
+            GameObject c;
+            if (m_stringComponentDic.TryGetValue(comp,out c))
+            {
+                Instantiate(c, robotComponentTransform);
+            }
         }
     }
 }

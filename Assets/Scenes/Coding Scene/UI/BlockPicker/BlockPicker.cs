@@ -19,9 +19,11 @@ public class BlockPicker : MonoBehaviour
     public Code m_code;
     public VisualTreeAsset m_categoryButton;
     public CategoryStruct[] m_categories;
+    public Dictionary<string,bool> m_flagsDic;
 
     void Start()
     {
+        m_flagsDic = new Dictionary<string, bool>();
         m_document = GetComponent<UIDocument>();
         m_root = m_document.rootVisualElement;
         m_leftcategoryPanel = m_root.Q("LeftCategory");
@@ -65,7 +67,7 @@ public class BlockPicker : MonoBehaviour
     }
 
 
-    private void loadSubCategory(int index)
+    public void loadSubCategory(int index)
     {
         if (index % 2 == 0)
         {
@@ -136,6 +138,13 @@ public class BlockPicker : MonoBehaviour
 
     private void addSubCategoryBlocks(int index, int indexSub, int blockIndex)
     {
+        if(m_categories[index].m_subCategories[indexSub].m_codeBlocks[blockIndex].m_flag != "")
+        {
+            if (!m_flagsDic.TryGetValue(m_categories[index].m_subCategories[indexSub].m_codeBlocks[blockIndex].m_flag, out bool x))
+            {
+                return;
+            }
+        }
         Image pBlock = new Image();
         Texture2D img = m_categories[index].m_subCategories[indexSub].m_codeBlocks[blockIndex].m_image;
         float rel = ((float)img.height) / ((float)img.width);
