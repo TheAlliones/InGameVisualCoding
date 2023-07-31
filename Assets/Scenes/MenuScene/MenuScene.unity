@@ -321,4 +321,3 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 365c3af7c3ca6834e832c0569014d220, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}

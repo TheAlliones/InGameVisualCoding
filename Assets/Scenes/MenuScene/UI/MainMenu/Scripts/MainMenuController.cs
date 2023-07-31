@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.IO;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
@@ -23,6 +24,10 @@ public class MainMenuController : MonoBehaviour
         m_Editor_Button = m_root.Q<Button>("Editor_Button");
         m_Play_Button.RegisterCallback<ClickEvent>(evt => PlayClicked());
         m_Editor_Button.RegisterCallback<ClickEvent>(evt => EditorClicked());
+        if (!Directory.Exists(Application.persistentDataPath + "/Levels"))
+        {
+            Directory.CreateDirectory(Application.persistentDataPath + "/Levels");
+        }
     }
 
     private void PlayClicked()

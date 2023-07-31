@@ -43,6 +43,7 @@ public class LevelSelectorController : MonoBehaviour
         LoadLevels(); 
         UpdateCards();
     }
+
     private void LoadLevel(int index)
     {
         StartCoroutine(LoadLevelRoutine(index));
