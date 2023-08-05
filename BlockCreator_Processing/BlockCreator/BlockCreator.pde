@@ -35,15 +35,18 @@ PImage Carry_Right_None;
 PGraphics block;
 
 void init() {
-  Name = "Level Failed";
+  Name = "Random";
   ComponentName = "";
-  type = BlockType.Level;
+  type = BlockType.Number;
 
-  leftCarry = true;
+  leftCarry = false;
   rightCarry = false;
 
   //inputs.add(new Connector("",ConnectorType.));
   //outputs.add(new Connector("",ConnectorType.));
+  inputs.add(new Connector("From",ConnectorType.Number));
+  inputs.add(new Connector("To",ConnectorType.Number));
+  outputs.add(new Connector("Value",ConnectorType.Number));
   connectionSize = 20;
   midDistance = 70;
   Connectionpadding = 15;
@@ -65,7 +68,7 @@ void setup() {
 }
 
 void draw() {
-  background(51);
+  background(100);
 
 
   int block_Width = determinWidth();
@@ -109,13 +112,13 @@ void draw() {
     }
   }
 
-  block.image(Bottom_Left, ofx, ofy+Top_Left.height+block_Height+carrySize-8);
-  block.image(Bottom_Right, ofx+block_Width+Top_Right.width, ofy+Top_Left.height+block_Height+carrySize-8);
+  block.image(Bottom_Left, ofx, ofy+Top_Left.height+block_Height+carrySize);
+  block.image(Bottom_Right, ofx+block_Width+Top_Right.width, ofy+Top_Left.height+block_Height+carrySize);
   Mid.resize(Mid.width, block_Height);
   block.image(Mid, ofx, ofy+Top_Left.height+carrySize);
   block.image(Mid, ofx+block_Width+Top_Right.width+17, ofy+Top_Left.height+carrySize);
   Bottom_Mid.resize(block_Width, 10);
-  block.image(Bottom_Mid, ofx+Bottom_Left.width, ofy+Top_Left.height+block_Height+17+carrySize-8);
+  block.image(Bottom_Mid, ofx+Bottom_Left.width, ofy+Top_Left.height+block_Height+17+carrySize);
   block.ellipseMode(RADIUS);
   block.textSize(connectionSize);
   block.textAlign(LEFT, CENTER);

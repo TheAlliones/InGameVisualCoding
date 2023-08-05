@@ -7,7 +7,8 @@ namespace VisualScripting
     {
         protected override IEnumerator evaluate()
         {
-            Debug.Log("Level Failed!!!");
+            FailFinController.Instance.LevelFailed();
+            LevelExecuter.Instance.StopLevel();
             yield return null;
         }
     }

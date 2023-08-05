@@ -90,4 +90,12 @@
             </ui:VisualElement>
         </ui:VisualElement>
     </ui:VisualElement>
+    <ui:VisualElement name="FailedFinUI" style="flex-grow: 1; flex-direction: column; display: flex; justify-content: space-around; align-items: center; position: absolute; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(70, 70, 70, 0.92);">
+        <ui:Label text="Level Finished" display-tooltip-when-elided="true" name="FinishedText" style="font-size: 101px; -unity-font-style: bold; display: none;" />
+        <ui:Label text="Level Failed" display-tooltip-when-elided="true" name="FailedText" style="font-size: 101px; -unity-font-style: bold; display: none;" />
+        <ui:VisualElement name="Buttons" style="flex-direction: row; width: 60%; justify-content: space-around; align-items: stretch;">
+            <ui:Button text="Back To Level" display-tooltip-when-elided="true" name="FailFinLevelButton" class="Controll_Button" style="flex-grow: 1; font-size: 40px; margin-right: 20px; width: auto;" />
+            <ui:Button text="Back To Menu" display-tooltip-when-elided="true" name="FailFinMenuButton" class="Controll_Button" style="flex-grow: 1; font-size: 40px; margin-left: 20px; width: auto;" />
+        </ui:VisualElement>
+    </ui:VisualElement>
 </ui:UXML>

@@ -423,6 +423,8 @@ MonoBehaviour:
     m_gameObject: {fileID: 8573343177907379174, guid: 14d94bd5fdc55c64f803346194cc77ad, type: 3}
   - m_name: Plus
     m_gameObject: {fileID: 6546682416965626408, guid: e5c1877cadbc8db41b2cb79db3ff5999, type: 3}
+  - m_name: RandomNumber
+    m_gameObject: {fileID: 1677421360621425411, guid: b1d04f6eb2a5ea241b0c65fa9f455a3d, type: 3}
   - m_name: Append
     m_gameObject: {fileID: 1504285175261551620, guid: e60cf601f933f9b49b3ade070731f7a6, type: 3}
   - m_name: Text
@@ -441,6 +443,10 @@ MonoBehaviour:
     m_gameObject: {fileID: 379491378174417443, guid: 1a64629a3f21a67498a168ab8f7390d9, type: 3}
   - m_name: LevelFinished
     m_gameObject: {fileID: 6914795646071074908, guid: 80150dafba67e57489c40c4691c52813, type: 3}
+  - m_name: GetTile
+    m_gameObject: {fileID: 2426243012179876244, guid: 5b543a4b9385eb84889381d0798ff93a, type: 3}
+  - m_name: SetTile
+    m_gameObject: {fileID: 1183157228721391951, guid: e5211b6485ede224e9b76b1cc9dab389, type: 3}
   compiler: {fileID: 1912871662}
 --- !u!114 &1152367061
 MonoBehaviour:
@@ -542,6 +548,9 @@ MonoBehaviour:
         m_flag: 
       - m_name: Direction
         m_image: {fileID: 2800000, guid: 6fe07fe0f0aeb634da7b6929e129fdf0, type: 3}
+        m_flag: 
+      - m_name: RandomNumber
+        m_image: {fileID: 2800000, guid: 41f95e81c3a09d44494a8d846aa88ea3, type: 3}
         m_flag: 
       m_flag: 
     - m_name: Operators
@@ -762,6 +771,15 @@ MonoBehaviour:
         m_flag: 
       - m_name: RobotPosition
         m_image: {fileID: 2800000, guid: 99e38074464a4db4eb8347d862dfe406, type: 3}
+        m_flag: 
+      m_flag: 
+    - m_name: Map
+      m_codeBlocks:
+      - m_name: GetTile
+        m_image: {fileID: 2800000, guid: eeb34ccfdf951ae4b9d1516741869535, type: 3}
+        m_flag: 
+      - m_name: SetTile
+        m_image: {fileID: 2800000, guid: 17be37808fd521c4384d716d1c541833, type: 3}
         m_flag: 
       m_flag: 
     m_flag: Level

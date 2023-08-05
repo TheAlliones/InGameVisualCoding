@@ -41,6 +41,7 @@ public class UIController : MonoBehaviour
     }
     private void BackToMenu()
     {
+        LevelExecuter.Instance.StopLevel();
         Destroy(GameObject.Find("WorldManager"));
         SceneManager.LoadScene("MenuScene");
     }

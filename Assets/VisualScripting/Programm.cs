@@ -131,6 +131,15 @@ namespace VisualScripting
                 case "RobotPosition":
                     m_expression.Add(new vsb_RobotPosition());
                     break;
+                case "SetTile":
+                    m_expression.Add(new vsb_SetTile());
+                    break;
+                case "GetTile":
+                    m_expression.Add(new vsb_GetTile());
+                    break;
+                case "RandomNumber":
+                    m_expression.Add(new vsb_RandomNumber());
+                    break;
                 default:
                     added = false;
                     break;

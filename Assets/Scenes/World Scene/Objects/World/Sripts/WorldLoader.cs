@@ -6,6 +6,7 @@ using UnityEngine.Tilemaps;
 
 public class WorldLoader : MonoBehaviour
 {
+    public static WorldLoader Instance;
     public Tilemap m_forground;
     public Tilemap m_background;
     public Tile[] m_tiles;
@@ -15,8 +16,17 @@ public class WorldLoader : MonoBehaviour
 
     private int m_width;
     private int m_height;
+    private Dictionary<string, int> m_tilesIds;
     void Start()
     {
+        Instance = this;
+        m_tilesIds = new Dictionary<string, int>();
+        int i = 0;
+        foreach (Tile t in m_tiles)
+        {
+            m_tilesIds.Add(t.name, i);
+            i++;
+        }
     }
 
     public void LoadLevel(int index, string levelName, bool resourceLevel)
@@ -133,5 +143,38 @@ public class WorldLoader : MonoBehaviour
     {
         map.SetTile(new Vector3Int(x, y, 0), tile);
 
+    }
+    public void SetTile(int x, int y, int tileId, bool forground)
+    {
+        if (forground)
+        {
+            m_forground.SetTile(new Vector3Int(x, y, 0), m_tiles[tileId]);
+        }
+        else
+        {
+            m_background.SetTile(new Vector3Int(x, y, 0), m_tiles[tileId]);
+        }
+    }
+    public int GetTileId(int x, int y, bool forground)
+    {
+        TileBase t = null;
+        if (forground)
+        {
+            t = m_forground.GetTile(new Vector3Int(x, y, 0));
+        }
+        else
+        {
+            t = m_background.GetTile(new Vector3Int(x, y, 0));
+        }
+        if(t == null)
+        {
+            return -1;
+        }
+        int id;
+        if (m_tilesIds.TryGetValue(t.name, out id))
+        {
+            return id;
+        }
+        return -1;
     }
 }

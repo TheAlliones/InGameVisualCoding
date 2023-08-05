@@ -166,4 +166,8 @@ public class ProgrammExecuter
             s_secondsPerTick = s_newSecondsPerTick;
         }
     }
+    public bool hasProgramm()
+    {
+        return m_programm != null;
+    }
 }

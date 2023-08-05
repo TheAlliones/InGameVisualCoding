@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class LevelExecuter : MonoBehaviour
 {
+    public static LevelExecuter Instance;
     public static int ACTIVE_TICK;
     public long ActiveTick;
     private RobotController[] m_robots;
@@ -21,6 +22,7 @@ public class LevelExecuter : MonoBehaviour
 
     private void Start()
     {
+        Instance = this;
         Transform robots = GameObject.Find("Robots").transform;
         m_robots = new RobotController[robots.childCount];
         for (int i = 0; i < robots.childCount; i++)
@@ -82,7 +84,19 @@ public class LevelExecuter : MonoBehaviour
             robot.StartProgramm();
         }
         int lastTick = ACTIVE_TICK;
-        yield return new WaitUntil(() => WaitTicks(lastTick, 4));
+        bool hasProgramm = true;
+        foreach (RobotController robot in m_robots)
+        {
+            if (!robot.m_robot.m_executer.hasProgramm())
+            {
+                hasProgramm = false;
+                break;
+            }
+        }
+        if (hasProgramm)
+        {
+            yield return new WaitUntil(() => WaitTicks(lastTick, 4));
+        }
         yield return new WaitUntil(() => RobotsStopped());
         m_levelRobot.StopProgramm();
         yield return new WaitUntil(() => m_levelRobot.m_robot.m_executer.getState() == ProgrammState.Off);
@@ -103,7 +117,10 @@ public class LevelExecuter : MonoBehaviour
             robot.InstantStopRobot();
         }
         m_levelRobot.InstantStopRobot();
-        StopCoroutine(m_levelExecution);
+        if(m_levelExecution != null)
+        {
+            StopCoroutine(m_levelExecution);
+        }
         m_running = false;
     }
     private bool AllWaiting()
