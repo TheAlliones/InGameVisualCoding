@@ -7,5 +7,8 @@ public class LevelSave
     public int m_height;
     public int[] m_forground;
     public int[] m_background;
+    public string m_levelRobot;
+    public string[] m_robotTags;
+    public int[] m_tagPositions;
 }
 

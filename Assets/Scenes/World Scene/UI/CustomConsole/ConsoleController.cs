@@ -26,7 +26,7 @@ public class ConsoleController : MonoBehaviour
         Utils.console = this;
     }
 
-    private void Clear()
+    public void Clear()
     {
         m_consolMessageContainer.Clear();
     }
@@ -38,7 +38,8 @@ public class ConsoleController : MonoBehaviour
         Label cauthor = conmessage.Q<Label>("Author");
         Label cmessage = conmessage.Q<Label>("Message");
         DateTime time = System.DateTime.Now;
-        ctime.text = "[" + time.Hour + ":" + time.Minute + "]";
+        //ctime.text = "[" + time.Hour + ":" + time.Minute + "]";
+        ctime.text = "[" + LevelExecuter.ACTIVE_TICK + "]";
         cauthor.text = author + ":";
         cmessage.text = message;
         m_consolMessageContainer.Add(conmessage);

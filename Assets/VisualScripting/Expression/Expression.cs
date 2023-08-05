@@ -79,19 +79,28 @@ namespace VisualScripting
             {
                 if(m_following[index] == -1)
                 {
-                    yield return new WaitForSecondsRealtime(ProgrammExecuter.MsFromTicks(m_executionticks));
-                    if(m_executionticks > 0) m_programm.setWaited();
+                    int lastTick = LevelExecuter.ACTIVE_TICK;
+                    m_programm.m_isWaiting = true;
+                    yield return new WaitUntil(() => LevelExecuter.WaitTicks(lastTick, m_executionticks));
+                    m_programm.m_isWaiting = false;
+                    if (m_executionticks > 0) m_programm.setWaited();
                 }
                 else
                 {
-                    yield return new WaitForSecondsRealtime(ProgrammExecuter.MsFromTicks(m_executionticks));
+                    int lastTick = LevelExecuter.ACTIVE_TICK;
+                    m_programm.m_isWaiting = true;
+                    yield return new WaitUntil(() => LevelExecuter.WaitTicks(lastTick, m_executionticks));
+                    m_programm.m_isWaiting = false;
                     if (m_executionticks > 0) m_programm.setWaited();
                     yield return Utils.monoBehaviour.StartCoroutine(m_programm.getExpression(m_following[index]).Evaluate());
                 }
             }
             else
             {
-                yield return new WaitForSecondsRealtime(ProgrammExecuter.MsFromTicks(m_executionticks));
+                int lastTick = LevelExecuter.ACTIVE_TICK;
+                m_programm.m_isWaiting = true;
+                yield return new WaitUntil(() => LevelExecuter.WaitTicks(lastTick, m_executionticks));
+                m_programm.m_isWaiting = false;
                 if (m_executionticks > 0) m_programm.setWaited();
             }
         }

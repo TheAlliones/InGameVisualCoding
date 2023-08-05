@@ -65,21 +65,21 @@ public class LevelSelectorController : MonoBehaviour
     {
         m_CardNames[0].text = m_index < m_resourceLevels.Length ? m_resourceLevels[m_index].m_name : m_userLevels[m_index - m_resourceLevels.Length].m_name;
         m_CardNames[0].UpdateFontSize();
-        yield return new WaitForSeconds(0.1f);
+        yield return new WaitForFixedUpdate();
         m_CardNames[0].UpdateFontSize();
     }
     IEnumerator UpdateText1()
     {
         m_CardNames[1].text = m_index + 1 < m_resourceLevels.Length ? m_resourceLevels[m_index + 1].m_name : m_userLevels[m_index + 1 - m_resourceLevels.Length].m_name;
         m_CardNames[1].UpdateFontSize();
-        yield return new WaitForSeconds(0.1f);
+        yield return new WaitForFixedUpdate();
         m_CardNames[1].UpdateFontSize();
     }
     IEnumerator UpdateText2()
     {
         m_CardNames[2].text = m_index + 2 < m_resourceLevels.Length ? m_resourceLevels[m_index + 2].m_name : m_userLevels[m_index + 2 - m_resourceLevels.Length].m_name;
         m_CardNames[2].UpdateFontSize();
-        yield return new WaitForSeconds(0.1f);
+        yield return new WaitForFixedUpdate();
         m_CardNames[2].UpdateFontSize();
     }
     private void LoadLevels()

@@ -35,12 +35,12 @@ PImage Carry_Right_None;
 PGraphics block;
 
 void init() {
-  Name = "Mark";
-  ComponentName = "Marker";
-  type = BlockType.Component;
+  Name = "Level Failed";
+  ComponentName = "";
+  type = BlockType.Level;
 
   leftCarry = true;
-  rightCarry = true;
+  rightCarry = false;
 
   //inputs.add(new Connector("",ConnectorType.));
   //outputs.add(new Connector("",ConnectorType.));
@@ -109,13 +109,13 @@ void draw() {
     }
   }
 
-  block.image(Bottom_Left, ofx, ofy+Top_Left.height+block_Height+carrySize);
-  block.image(Bottom_Right, ofx+block_Width+Top_Right.width, ofy+Top_Left.height+block_Height+carrySize);
+  block.image(Bottom_Left, ofx, ofy+Top_Left.height+block_Height+carrySize-8);
+  block.image(Bottom_Right, ofx+block_Width+Top_Right.width, ofy+Top_Left.height+block_Height+carrySize-8);
   Mid.resize(Mid.width, block_Height);
   block.image(Mid, ofx, ofy+Top_Left.height+carrySize);
   block.image(Mid, ofx+block_Width+Top_Right.width+17, ofy+Top_Left.height+carrySize);
   Bottom_Mid.resize(block_Width, 10);
-  block.image(Bottom_Mid, ofx+Bottom_Left.width, ofy+Top_Left.height+block_Height+17+carrySize);
+  block.image(Bottom_Mid, ofx+Bottom_Left.width, ofy+Top_Left.height+block_Height+17+carrySize-8);
   block.ellipseMode(RADIUS);
   block.textSize(connectionSize);
   block.textAlign(LEFT, CENTER);

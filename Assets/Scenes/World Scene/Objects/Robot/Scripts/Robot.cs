@@ -11,18 +11,19 @@ public class Robot : MonoBehaviour
     public string m_savedProgramm = "";
     public string m_name;
     public int m_direction = 0; //0:North,1:East,2:South,3:West
+    public string m_tag;
 
     public string[] m_components;
 
     public Vector3Int m_startPos;
 
-    public void Start()
+    private void Awake()
     {
         m_executer = new ProgrammExecuter(this);
         m_cmanager = GetComponentInChildren<ComponentManager>();
         m_name = "Robot";
         m_components = new string[6];
-        for(int i = 0; i < m_components.Length; i++)
+        for (int i = 0; i < m_components.Length; i++)
         {
             m_components[i] = "None";
         }
@@ -44,14 +45,6 @@ public class Robot : MonoBehaviour
     public void setProgramm(Programm programm)
     {
         m_executer.setProgramm(programm);
-    }
-    public void StartProgramm()
-    {
-        m_executer.Start();
-    }
-    public void StopProgramm()
-    {
-        m_executer.Stop();
     }
     public void Move(int directionX, int directionY)
     {

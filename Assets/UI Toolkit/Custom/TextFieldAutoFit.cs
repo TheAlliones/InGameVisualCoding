@@ -23,6 +23,12 @@ public class TextFieldAutoFit : TextField
             defaultValue = 200,
             restriction = new UxmlValueBounds { min = "1" }
         };
+        readonly UxmlIntAttributeDescription spacing = new UxmlIntAttributeDescription
+        {
+            name = "spacing",
+            defaultValue = 90,
+
+        };
 
         public override IEnumerable<UxmlChildElementDescription> uxmlChildElementsDescription { get { yield break; } }
 
@@ -33,6 +39,7 @@ public class TextFieldAutoFit : TextField
             TextFieldAutoFit instance = ve as TextFieldAutoFit;
             instance.minFontSize = Mathf.Max(minFontSize.GetValueFromBag(bag, cc), 1);
             instance.maxFontSize = Mathf.Max(maxFontSize.GetValueFromBag(bag, cc), 1);
+            instance.spacing = spacing.GetValueFromBag(bag, cc);
             instance.RegisterCallback<GeometryChangedEvent>(instance.OnGeometryChanged);
             instance.RegisterValueChangedCallback(evt => instance.UpdateFontSize());
             instance.style.fontSize = 1; // Triggers OnGeometryChanged callback
@@ -46,6 +53,7 @@ public class TextFieldAutoFit : TextField
 
     public int minFontSize { get; set; }
     public int maxFontSize { get; set; }
+    public int spacing { get; set; }
 
     // Call this if the font size does not update by just setting the text
     // Should probably wait till the end of frame to get the real font size, instead of using this method
@@ -68,7 +76,7 @@ public class TextFieldAutoFit : TextField
             Vector2 textSize = MeasureTextSize(text, float.MaxValue, MeasureMode.AtMost, float.MaxValue, MeasureMode.AtMost);
             float fontSize = Mathf.Max(style.fontSize.value.value, 1); // Unity can return a font size of 0 which would break the auto fit // Should probably wait till the end of frame to get the real font size
             float heightDictatedFontSize = Mathf.Abs(child.contentRect.height);
-            float widthDictatedFontSize = Mathf.Abs(child.contentRect.width*0.9f / textSize.x) * fontSize;
+            float widthDictatedFontSize = Mathf.Abs(child.contentRect.width*(spacing/100f) / textSize.x) * fontSize;
             float newFontSize = Mathf.FloorToInt(Mathf.Min(heightDictatedFontSize, widthDictatedFontSize));
             newFontSize = Mathf.Clamp(newFontSize, minFontSize, maxFontSize);
             if (Mathf.Abs(newFontSize - fontSize) > 1)

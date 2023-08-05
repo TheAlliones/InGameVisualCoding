@@ -11,15 +11,20 @@ public class WorldLoader : MonoBehaviour
     public Tile[] m_tiles;
 
     public GameObject m_robotPrefab;
+    public GameObject m_levelRobotPrefab;
+
+    private int m_width;
+    private int m_height;
     void Start()
     {
     }
 
     public void LoadLevel(int index, string levelName, bool resourceLevel)
     {
-        GameObject.Find("WorldManager").GetComponent<WorldManager>().m_levelIndex = index;
-        GameObject.Find("WorldManager").GetComponent<WorldManager>().m_levelName = levelName;
-        GameObject.Find("WorldManager").GetComponent<WorldManager>().m_levelResourceLevel = resourceLevel;
+        WorldManager manager = GameObject.Find("WorldManager").GetComponent<WorldManager>();
+        manager.m_levelIndex = index;
+        manager.m_levelName = levelName;
+        manager.m_levelResourceLevel = resourceLevel;
         m_forground.ClearAllTiles();
         m_background.ClearAllTiles();
         LevelSave save;
@@ -53,6 +58,20 @@ public class WorldLoader : MonoBehaviour
                 SetTile(x, y, m_tiles[save.m_forground[i]], m_forground);
             }
         }
+        m_width = save.m_width;
+        m_height = save.m_height;
+        Robot levelRobot = GameObject.Find("LevelRobot").GetComponent<Robot>();
+        levelRobot.m_savedProgramm = save.m_levelRobot;
+        levelRobot.m_name = save.m_name;
+        levelRobot.m_components = new string[]{ "Level" };
+        levelRobot.setProgramm(Compiler.CompileProgrammOnSave(JsonUtility.FromJson<SaveProgramm>(save.m_levelRobot)));
+        StartCoroutine("CenterCamera");
+    }
+
+    private IEnumerator CenterCamera()
+    {
+        yield return new WaitForFixedUpdate();
+        Camera.main.transform.position = new Vector3(m_width / 2, m_height / 2, Camera.main.transform.position.z);
     }
 
     public void LoadRobot(int index, string levelName, bool resourceLevel)
@@ -78,6 +97,15 @@ public class WorldLoader : MonoBehaviour
             if (m_saveString == "") return;
             save = JsonUtility.FromJson<LevelSave>(m_saveString);
         }
+
+        Dictionary<Vector3Int, string> propertiesDic = new Dictionary<Vector3Int, string>();
+        int ja = 0;
+        foreach (string value in save.m_robotTags)
+        {
+            Vector3Int pos = new Vector3Int(save.m_tagPositions[ja], save.m_tagPositions[ja + 1]);
+            ja += 2;
+            propertiesDic.Add(pos, value);
+        }
         for (int i = 0; i < save.m_width * save.m_height; i++)
         {
             int y = i / save.m_width;
@@ -89,8 +117,14 @@ public class WorldLoader : MonoBehaviour
                 robot.transform.position = new Vector3(x, y, 0);
                 robot.transform.parent = robots.transform;
                 robot.transform.Rotate(new Vector3(0, 0, 90 * (save.m_background[i] - 3) * -1));
-                robot.GetComponent<Robot>().m_direction = save.m_background[i] - 3;
-                robot.GetComponent<Robot>().setStartPos(new Vector3Int(x,y, save.m_background[i] - 3));
+                Robot robotComp = robot.GetComponent<Robot>();
+                robotComp.m_direction = save.m_background[i] - 3;
+                robotComp.setStartPos(new Vector3Int(x,y, save.m_background[i] - 3));
+                string tag;
+                if(propertiesDic.TryGetValue(new Vector3Int(x, y, 0), out tag))
+                {
+                    robotComp.m_tag = tag;
+                }
             }
         }
     }

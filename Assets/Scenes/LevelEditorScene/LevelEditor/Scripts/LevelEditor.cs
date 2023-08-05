@@ -13,7 +13,7 @@ public class LevelEditor : MonoBehaviour
     public string m_name = "";
     public int m_width = 0;
     public int m_height = 0;
-
+    public GameObject m_levelRobotPrefab;
 
 
 
@@ -25,12 +25,17 @@ public class LevelEditor : MonoBehaviour
         {
             m_tilesPositions.Add(m_tiles[i].name, i);
         }
-        CreateNewLevel("Level",25,25);
     }
   
 
     public void CreateNewLevel(string name, int width, int height)
     {
+        Transform robots = GameObject.Find("Robots").transform;
+        for (int i = robots.childCount-1; i >= 0; i--)
+        {
+            Destroy(robots.GetChild(i).gameObject);
+        }
+        Instantiate(m_levelRobotPrefab, robots);
         m_name = name;
         m_width = width;
         m_height = height;
@@ -44,6 +49,7 @@ public class LevelEditor : MonoBehaviour
                 setTileInBackground(ix, iy, "BaseTile");
             }
         }
+        GetComponent<RobotEditor>().ResetEditor();
     }
 
 

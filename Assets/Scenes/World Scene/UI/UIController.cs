@@ -13,9 +13,11 @@ public class UIController : MonoBehaviour
     private Button m_stopButton;
     private Slider m_sptslider;
     private Button m_backButton;
+    private LevelExecuter m_levelExecuter;
 
     void Start()
     {
+        m_levelExecuter = GameObject.Find("World").GetComponent<LevelExecuter>();
         m_document = GetComponent<UIDocument>();
         m_root = m_document.rootVisualElement;
         m_sptslider = m_root.Q<Slider>("SecondsPerTickSlider");
@@ -31,28 +33,17 @@ public class UIController : MonoBehaviour
 
     private void StartRobots()
     {
-        Utils.world.Reset();
-        Transform robots = GameObject.Find("Robots").transform;
-        for(int i = 0; i < robots.childCount; i++)
-        {
-            robots.GetChild(i).GetComponent<RobotController>().StartRobot();
-        }
+        m_levelExecuter.StartLevel();
     }
     private void StopRobots()
     {
-        Transform robots = GameObject.Find("Robots").transform;
-        for (int i = 0; i < robots.childCount; i++)
-        {
-            robots.GetChild(i).GetComponent<RobotController>().StopRobot();
-        }
+        m_levelExecuter.StopLevel();
     }
-
     private void BackToMenu()
     {
         Destroy(GameObject.Find("WorldManager"));
         SceneManager.LoadScene("MenuScene");
     }
-
     private void OnSliderChange(ChangeEvent<float> evt)
     {
         ProgrammExecuter.setSecPerTick(evt.newValue);

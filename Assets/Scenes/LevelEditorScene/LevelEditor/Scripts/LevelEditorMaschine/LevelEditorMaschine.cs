@@ -12,6 +12,10 @@ public class LevelEditorMaschine : MonoBehaviour
     [SerializeField] private string m_forgroundTile;
     [SerializeField] private string m_backgroundTile;
 
+    public bool IsLevel()
+    {
+        return m_editor.m_name != "";
+    }
     public bool SetTool(LevelEditorTool tool)
     {
         if(m_tool == tool)

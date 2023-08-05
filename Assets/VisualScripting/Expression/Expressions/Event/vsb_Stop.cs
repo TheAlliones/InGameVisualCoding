@@ -6,7 +6,7 @@ namespace VisualScripting
     {
         protected override IEnumerator evaluate()
         {
-            m_programm.m_programmExecuter.m_robot.StopProgramm();
+            m_programm.m_programmExecuter.Stop();
             yield return null;
         }
     }

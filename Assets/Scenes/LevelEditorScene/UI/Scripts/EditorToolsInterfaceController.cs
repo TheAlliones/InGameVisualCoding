@@ -5,7 +5,8 @@ using UnityEngine.UIElements;
 
 public class EditorToolsInterfaceController : MonoBehaviour
 {
-    public LevelEditorMaschine levelEditor;
+    public LevelEditorMaschine m_levelEditorMaschine;
+    public RobotEditor m_robotEditor;
     public LevelTileStruct[] m_forgroundTiles;
     public LevelTileStruct[] m_backgroundTiles;
     public VisualTreeAsset m_tileSelectorItem;
@@ -16,12 +17,20 @@ public class EditorToolsInterfaceController : MonoBehaviour
     private Button m_paintBrushButton;
     private Button m_eraserButton;
     private Button m_rectBrushButton;
+    private Button m_codeButton;
+    private Button m_robotButton;
 
     private VisualElement m_layerSelector; 
     private Button m_forgroudButton;
     private Button m_backgroundButton;
 
     private VisualElement m_tileSelector;
+
+    private VisualElement m_robotSelector;
+    private Button m_robotSelectorNext;
+    private Button m_robotSelectorPrevious;
+
+    private VisualElement m_robotPropertiesSelector;
 
     private void Start()
     {
@@ -30,61 +39,89 @@ public class EditorToolsInterfaceController : MonoBehaviour
         m_paintBrushButton = m_root.Q<Button>("PaintBrush_Button");
         m_paintBrushButton.RegisterCallback<ClickEvent>(evt => paintBrushClick());
         m_layerSelector = m_root.Q("LayerSelector");
-        m_layerSelector.style.display = DisplayStyle.None;
         m_forgroudButton = m_layerSelector.Q<Button>("Forground_Button");
         m_forgroudButton.RegisterCallback<ClickEvent>(evt => forgroudLayerClick());
         m_backgroundButton = m_layerSelector.Q<Button>("Background_Button");
         m_backgroundButton.RegisterCallback<ClickEvent>(evt => backgroundLayerClick());
         m_tileSelector = m_root.Q("TileSelector");
         loadTilesInSelector(true);
-        m_tileSelector.style.display = DisplayStyle.None;
         m_eraserButton = m_root.Q<Button>("Eraser_Button");
         m_eraserButton.RegisterCallback<ClickEvent>(evt => eraserClick());
         m_rectBrushButton = m_root.Q<Button>("RectBrush_Button");
         m_rectBrushButton.RegisterCallback<ClickEvent>(evt => rectBrushClick());
+        m_codeButton = m_root.Q<Button>("Code_Button");
+        m_codeButton.RegisterCallback<ClickEvent>(evt => codeClick());
+        m_robotButton = m_root.Q<Button>("Robot_Button");
+        m_robotButton.RegisterCallback<ClickEvent>(evt => robotClick());
+        m_robotSelector = m_root.Q("RobotSelector");
+        m_robotSelectorNext = m_root.Q<Button>("RobotSelector_Next_Button");
+        m_robotSelectorNext.RegisterCallback<ClickEvent>(evt => m_robotEditor.Next());
+        m_robotSelectorPrevious = m_root.Q<Button>("RobotSelector_Previous_Button");
+        m_robotSelectorPrevious.RegisterCallback<ClickEvent>(evt => m_robotEditor.Previous());
+        m_robotPropertiesSelector = m_root.Q("RobotPropertiesSelector");
+        m_robotEditor.SetTagField(m_robotPropertiesSelector.Q<TextFieldAutoFit>("RobotPropertiesSelector_TagField"));
+        HideAllSelector();
     }
-    
 
+    private void robotClick()
+    {
+        m_levelEditorMaschine.SetTool(LevelEditorTool.None);
+        if (!m_levelEditorMaschine.IsLevel()) return;
+        if (m_robotEditor.SelectedTool())
+        {
+            HideAllSelector();
+            m_robotSelector.style.display = DisplayStyle.Flex;
+            m_robotPropertiesSelector.style.display = DisplayStyle.Flex;
+        }
+        else
+        {
+            HideAllSelector();
+        }
+    }
+    private void codeClick()
+    {
+        m_robotEditor.UnSelected();
+        m_levelEditorMaschine.SetTool(LevelEditorTool.None);
+        HideAllSelector();
+        if (!m_levelEditorMaschine.IsLevel()) return;
+        GameObject.Find("WorldManager").GetComponent<WorldManager>().SwitchToCodingScene(GameObject.Find("Robots").transform.GetChild(0).GetComponent<Robot>(),false);
+    }
     private void forgroudLayerClick()
     {
         loadTilesInSelector(true);
-        levelEditor.SetLayer(LevelEditorLayer.Forground);
+        m_levelEditorMaschine.SetLayer(LevelEditorLayer.Forground);
     }
     private void backgroundLayerClick()
     {
         loadTilesInSelector(false);
-        levelEditor.SetLayer(LevelEditorLayer.Background);
+        m_levelEditorMaschine.SetLayer(LevelEditorLayer.Background);
     }
-
     private void paintBrushClick()
     {
-        m_layerSelector.style.display = DisplayStyle.None;
-        m_tileSelector.style.display = DisplayStyle.None;
-        if (levelEditor.SetTool(LevelEditorTool.PaintBrush))
+        m_robotEditor.UnSelected();
+        HideAllSelector();
+        if (m_levelEditorMaschine.SetTool(LevelEditorTool.PaintBrush))
         {
             m_layerSelector.style.display = DisplayStyle.Flex;
             m_tileSelector.style.display = DisplayStyle.Flex;
         }
     }
-
     private void eraserClick()
     {
-        m_layerSelector.style.display = DisplayStyle.None;
-        m_tileSelector.style.display = DisplayStyle.None;
-        levelEditor.SetTool(LevelEditorTool.Eraser);
+        m_robotEditor.UnSelected();
+        HideAllSelector();
+        m_levelEditorMaschine.SetTool(LevelEditorTool.Eraser);
     }
-
     private void rectBrushClick()
     {
-        m_layerSelector.style.display = DisplayStyle.None;
-        m_tileSelector.style.display = DisplayStyle.None;
-        if (levelEditor.SetTool(LevelEditorTool.RectBrush))
+        m_robotEditor.UnSelected();
+        HideAllSelector();
+        if (m_levelEditorMaschine.SetTool(LevelEditorTool.RectBrush))
         {
             m_layerSelector.style.display = DisplayStyle.Flex;
             m_tileSelector.style.display = DisplayStyle.Flex;
         }
     }
-
     private void loadTilesInSelector(bool forground)
     {
         m_tileSelector.Clear();
@@ -96,7 +133,7 @@ public class EditorToolsInterfaceController : MonoBehaviour
                 item.Q("item").style.backgroundImage = new StyleBackground(m_forgroundTiles[i].m_image);
                 m_tileSelector.Add(item);
                 item.name = m_forgroundTiles[i].m_name;
-                item.RegisterCallback<MouseDownEvent>(evt => levelEditor.SetTile(item.name));
+                item.RegisterCallback<MouseDownEvent>(evt => m_levelEditorMaschine.SetTile(item.name));
             }
         }
         else
@@ -107,8 +144,15 @@ public class EditorToolsInterfaceController : MonoBehaviour
                 item.Q("item").style.backgroundImage = new StyleBackground(m_backgroundTiles[i].m_image);
                 m_tileSelector.Add(item);
                 item.name = m_backgroundTiles[i].m_name;
-                item.RegisterCallback<MouseDownEvent>(evt => levelEditor.SetTile(item.name));
+                item.RegisterCallback<MouseDownEvent>(evt => m_levelEditorMaschine.SetTile(item.name));
             }
         }
+    }
+    private void HideAllSelector()
+    {
+        m_layerSelector.style.display = DisplayStyle.None;
+        m_tileSelector.style.display = DisplayStyle.None;
+        m_robotSelector.style.display = DisplayStyle.None;
+        m_robotPropertiesSelector.style.display = DisplayStyle.None;
     }
 }

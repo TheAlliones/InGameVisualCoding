@@ -20,6 +20,8 @@ public class BlockPicker : MonoBehaviour
     public VisualTreeAsset m_categoryButton;
     public CategoryStruct[] m_categories;
     public Dictionary<string,bool> m_flagsDic;
+    private bool leftLoaded = false;
+    private bool rightLoaded = false;
 
     void Start()
     {
@@ -39,20 +41,15 @@ public class BlockPicker : MonoBehaviour
         m_blockPicker = m_root.Q("BlockPicker");
         m_blockPickerButton = m_root.Q<Button>("BlockPickerCloseButton");
         m_blockPickerButton.RegisterCallback<ClickEvent>(evt => OpenClose());
+    }
+
+    public void Init()
+    {
         for (int i = 0; i < m_categories.Length; i++)
         {
             addCategory(i);
         }
-        if(m_categories.Length > 1)
-        {
-            loadSubCategory(1);
-        }
-        if (m_categories.Length > 0)
-        {
-            loadSubCategory(0);
-        }
     }
-
     private void OpenClose()
     {
         open = !open;
@@ -65,11 +62,9 @@ public class BlockPicker : MonoBehaviour
             m_blockPicker.style.display = DisplayStyle.None;
         }
     }
-
-
     public void loadSubCategory(int index)
     {
-        if (index % 2 == 0)
+        if (m_categories[index].m_left)
         {
             m_leftsubCategoryPanel.Clear();
         }
@@ -84,10 +79,9 @@ public class BlockPicker : MonoBehaviour
         }
         loadSubCategoryBlocks(index, 0);
     }
-
     private void loadSubCategoryBlocks(int index, int subIndex)
     {
-        if (index % 2 == 0)
+        if (m_categories[index].m_left)
         {
             m_leftblockList.Clear();
         }
@@ -100,33 +94,55 @@ public class BlockPicker : MonoBehaviour
             addSubCategoryBlocks(index, subIndex, i);
         }
     }
-
-    private void addCategory(int index)
+    public void addCategory(int index)
     {
+        if (m_categories[index].m_flag != "")
+        {
+            if (!m_flagsDic.TryGetValue(m_categories[index].m_flag, out bool x))
+            {
+                return;
+            }
+        }
         VisualElement pButton = m_categoryButton.Instantiate();
         Button pB = pButton.Q<Button>("CategroyButton");
         pB.style.backgroundColor = m_categories[index].m_color;
         pB.text = m_categories[index].m_name;
         pB.RegisterCallback<ClickEvent>(evt => loadSubCategory(index));
-        if(index % 2 == 0)
+        if(m_categories[index].m_left)
         {
             m_leftcategoryPanel.Add(pButton);
+            if (!leftLoaded)
+            {
+                leftLoaded = true;
+                loadSubCategory(index);
+            }
         }
         else
         {
             m_rightcategoryPanel.Add(pButton);
+            if (!rightLoaded)
+            {
+                rightLoaded = true;
+                loadSubCategory(index);
+            }
         }
 
     }
-
     private void addSubCategory(int index,int indexSub)
     {
+        if (m_categories[index].m_subCategories[indexSub].m_flag != "")
+        {
+            if (!m_flagsDic.TryGetValue(m_categories[index].m_subCategories[indexSub].m_flag, out bool x))
+            {
+                return;
+            }
+        }
         VisualElement pButton = m_categoryButton.Instantiate();
         Button pB = pButton.Q<Button>("CategroyButton");
         pB.text = m_categories[index].m_subCategories[indexSub].m_name;
         pB.style.backgroundColor = m_categories[index].m_color;
         pB.RegisterCallback<ClickEvent>(evt => loadSubCategoryBlocks(index, indexSub));
-        if (index % 2 == 0)
+        if (m_categories[index].m_left)
         {
             m_leftsubCategoryPanel.Add(pButton);
         }
@@ -135,7 +151,6 @@ public class BlockPicker : MonoBehaviour
             m_rightsubCategoryPanel.Add(pButton);
         }
     }
-
     private void addSubCategoryBlocks(int index, int indexSub, int blockIndex)
     {
         if(m_categories[index].m_subCategories[indexSub].m_codeBlocks[blockIndex].m_flag != "")
@@ -153,7 +168,7 @@ public class BlockPicker : MonoBehaviour
         pBlock.image = img;
         pBlock.scaleMode = ScaleMode.StretchToFill;
         pBlock.RegisterCallback<MouseDownEvent>(evt => m_code.addBlockMid(m_categories[index].m_subCategories[indexSub].m_codeBlocks[blockIndex].m_name));
-        if (index % 2 == 0)
+        if (m_categories[index].m_left)
         {
             m_leftblockList.Add(pBlock);
         }

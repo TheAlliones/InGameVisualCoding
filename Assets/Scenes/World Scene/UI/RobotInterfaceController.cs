@@ -240,7 +240,7 @@ public class RobotInterfaceController : MonoBehaviour
     private IEnumerator UpdateNameTextField()
     {
         m_nameTextField.value = m_robot.m_name;
-        yield return new WaitForSeconds(0.1f);
+        yield return new WaitForFixedUpdate();
         m_nameTextField.UpdateFontSize();
     }
     private void UpdateComponentDropDown(int index)

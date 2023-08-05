@@ -7,11 +7,13 @@ using UnityEngine;
 public class ProgrammExecuter
 {
     private static float s_secondsPerTick = 1f;
+    private static float s_newSecondsPerTick = 1f;
     private Programm m_programm;
     private bool m_stopped;
     public bool m_running;
     private ProgrammState m_state = ProgrammState.Off;
     public Robot m_robot;
+    private IEnumerator m_mainLoop;
 
     public ProgrammExecuter(Robot r)
     {
@@ -26,7 +28,6 @@ public class ProgrammExecuter
         }
         m_state = ProgrammState.Off;
     }
-
     public void Start()
     {
         if (m_running)
@@ -39,22 +40,31 @@ public class ProgrammExecuter
             return;
         }
         m_running = true;
-        Utils.monoBehaviour.StartCoroutine(MainLoop());
+        m_mainLoop = MainLoop();
+        Utils.monoBehaviour.StartCoroutine(m_mainLoop);
     }
-
-
     IEnumerator MainLoop()
     {
-        yield return new WaitForSeconds(MsFromTicks(2));
+        m_state = ProgrammState.Start;
+        {
+            int lastTick = LevelExecuter.ACTIVE_TICK;
+            m_programm.m_isWaiting = true;
+            yield return new WaitUntil(() => LevelExecuter.WaitTicks(lastTick, 1));
+            m_programm.m_isWaiting = false;
+        }
+       
         if (m_programm.existsFucntion("OnStart"))
         {
             m_programm.ExecuteEvent("OnStart");
-            m_state = ProgrammState.Start;
             yield return new WaitUntil(() => m_programm.isFunctionFinished("OnStart"));
-            if (!m_programm.hasWaited())
-            {
-                yield return new WaitForSeconds(MsFromTicks(1));
-            }
+
+        }
+        else
+        {
+            int lastTick = LevelExecuter.ACTIVE_TICK;
+            m_programm.m_isWaiting = true;
+            yield return new WaitUntil(() => LevelExecuter.WaitTicks(lastTick, 1));
+            m_programm.m_isWaiting = false;
         }
         m_state = ProgrammState.Update;
         while (!m_stopped)
@@ -65,24 +75,30 @@ public class ProgrammExecuter
                 yield return new WaitUntil(() => m_programm.isFunctionFinished("OnUpdate"));
                 if (!m_programm.hasWaited())
                 {
-                    yield return new WaitForSeconds(MsFromTicks(1));
+                    int lastTick = LevelExecuter.ACTIVE_TICK;
+                    m_programm.m_isWaiting = true;
+                    yield return new WaitUntil(() => LevelExecuter.WaitTicks(lastTick, 1));
+                    m_programm.m_isWaiting = false;
                 }
             }
             else
             {
-                yield return new WaitForSeconds(MsFromTicks(1));
+                int lastTick = LevelExecuter.ACTIVE_TICK;
+                m_programm.m_isWaiting = true;
+                yield return new WaitUntil(() => LevelExecuter.WaitTicks(lastTick, 1));
+                m_programm.m_isWaiting = false;
             }
             
         }
         if (m_programm.existsFucntion("OnStop"))
         {
+            int lastTick = LevelExecuter.ACTIVE_TICK;
+            m_programm.m_isWaiting = true;
+            yield return new WaitUntil(() => LevelExecuter.WaitTicks(lastTick, 1));
+            m_programm.m_isWaiting = false;
             m_programm.ExecuteEvent("OnStop");
             m_state = ProgrammState.Stop;
             yield return new WaitUntil(() => m_programm.isFunctionFinished("OnStop"));
-            if (!m_programm.hasWaited())
-            {
-                yield return new WaitForSeconds(MsFromTicks(1));
-            }
             m_state = ProgrammState.Off;
             m_running = false;
             m_stopped = false;
@@ -95,8 +111,17 @@ public class ProgrammExecuter
         }
         
     }
-
-
+    public void InstantStopProgramm()
+    {
+        if(m_mainLoop != null)
+        {
+            Utils.monoBehaviour.StopCoroutine(m_mainLoop);
+        }
+        Utils.monoBehaviour.StopAllCoroutines();
+        m_state = ProgrammState.Off;
+        m_running = false;
+        m_stopped = false;
+    }
     public void Stop()
     {
         if (!m_running)
@@ -106,32 +131,39 @@ public class ProgrammExecuter
         m_stopped = true;
         m_state = ProgrammState.Stopped;
     }
-
-  
     public static float MsFromTicks(int ticks)
     {
         return ticks * s_secondsPerTick;
     }
-
     public ProgrammState getState()
     {
         return m_state;
     }
-
     public static void setSecPerTick(float newValue)
     {
-        s_secondsPerTick = newValue;
+        s_newSecondsPerTick = newValue;
     }
     public static float getSecPerTick()
     {
         return s_secondsPerTick;
     }
-
     public void resetProgramm()
     {
         if (m_programm != null)
         {
-            m_programm.resetVariables();
+            m_programm.reset();
+        }
+    }
+    public bool isWaiting()
+    {
+        if (getState() == ProgrammState.Off) return true;
+        return m_programm.m_isWaiting;
+    }
+    public static void UpdateSecondsPerTick()
+    {
+        if (s_secondsPerTick != s_newSecondsPerTick)
+        {
+            s_secondsPerTick = s_newSecondsPerTick;
         }
     }
 }

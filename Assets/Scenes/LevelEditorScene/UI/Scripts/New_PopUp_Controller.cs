@@ -23,6 +23,7 @@ public class New_PopUp_Controller : MonoBehaviour
     public LevelEditor m_levelEditor;
     public LevelSaveLoadSystem m_saveLoadSystem;
 
+
     private void Start()
     {
         m_document = GetComponent<UIDocument>();
@@ -45,9 +46,13 @@ public class New_PopUp_Controller : MonoBehaviour
         m_WidthField.RegisterValueChangedCallback(widthchanged);
         m_HeightField.RegisterValueChangedCallback(heightchanged);
         m_backButton = m_root.Q<Button>("Back_Button");
-        m_backButton.RegisterCallback<ClickEvent>(evt => SceneManager.LoadScene("MenuScene"));
+        m_backButton.RegisterCallback<ClickEvent>(evt => BackToMenu());
     }
-
+    private void BackToMenu()
+    {
+        Destroy(GameObject.Find("WorldManager"));
+        SceneManager.LoadScene("MenuScene");
+    }
 
     private void widthchanged(ChangeEvent<string> evt)
     {
@@ -78,6 +83,7 @@ public class New_PopUp_Controller : MonoBehaviour
     {
         m_levelEditor.CreateNewLevel(m_NameField.value, int.Parse(m_WidthField.value), int.Parse(m_HeightField.value));
         m_popUp.style.display = DisplayStyle.None;
+
     }
 
     

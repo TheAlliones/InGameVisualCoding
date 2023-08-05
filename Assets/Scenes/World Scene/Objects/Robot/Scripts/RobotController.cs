@@ -19,26 +19,28 @@ public class RobotController : MonoBehaviour
         }
         GameObject.Find("UserInterface").GetComponent<RobotInterfaceController>().OpenForRobot(this);
     }
-
     public void Code()
     {
-        GameObject.Find("WorldManager").GetComponent<WorldManager>().SwitchToCodingScene(m_robot);
+        GameObject.Find("WorldManager").GetComponent<WorldManager>().SwitchToCodingScene(m_robot,true);
     }
-    public void StartRobot()
+    public void InstantStopRobot()
     {
-        Transform robots = GameObject.Find("Robots").transform;
-        for (int i = 0; i < robots.childCount; i++)
-        {
-            if (robots.GetChild(i).GetComponent<Robot>().m_executer.m_running)
-            {
-                return;
-            }
-        }
+        m_robot.m_executer.InstantStopProgramm();
+    }
+    public void ResetRobot()
+    {
         m_robot.ResetRobot();
-        m_robot.StartProgramm();
     }
-    public void StopRobot()
+    public void StartProgramm()
     {
-        m_robot.StopProgramm();
+        m_robot.m_executer.Start();
+    }
+    public void StopProgramm()
+    {
+        m_robot.m_executer.Stop();
+    }
+    public bool IsWaiting()
+    {
+        return m_robot.m_executer.isWaiting();
     }
 }

@@ -11,6 +11,8 @@ using System.Text;
 
 public class LevelSaveLoadSystem : MonoBehaviour
 {
+    private string m_saveString;
+
     public void Start()
     {
         if (!Directory.Exists(Application.persistentDataPath + "/Levels"))
@@ -20,8 +22,10 @@ public class LevelSaveLoadSystem : MonoBehaviour
     }
 
     public LevelEditor m_editor;
+    public RobotEditor m_robotEditor;
     public void Save()
     {
+        if (m_editor.m_name == "") return;
         string saveString = GetSaveString();
         string filePath = Application.persistentDataPath + "/Levels/" + m_editor.m_name + ".dat";
         File.WriteAllText(filePath, saveString);
@@ -38,7 +42,8 @@ public class LevelSaveLoadSystem : MonoBehaviour
                 saveString =  data;
             }
         }
-        LoadLevelFromString(saveString);
+        m_saveString = saveString;
+        StartCoroutine("LoadLevelFromString");
     }
 
 
@@ -62,6 +67,7 @@ public class LevelSaveLoadSystem : MonoBehaviour
 
     public void Export()
     {
+        if (m_editor.m_name == "") return;
         string saveString = GetSaveString();
 #if UNITY_WEBGL && !UNITY_EDITOR
         var bytes = Encoding.UTF8.GetBytes(saveString);
@@ -124,26 +130,39 @@ public class LevelSaveLoadSystem : MonoBehaviour
                 save.m_background[i] = index;
             }
         }
+        Robot robot = GameObject.Find("Robots").transform.GetChild(0).GetComponent<Robot>();
+        save.m_levelRobot = robot.m_savedProgramm;
+        int[] tagPositions;
+        save.m_robotTags = m_robotEditor.GetTags(out tagPositions);
+        save.m_tagPositions = tagPositions;
         return JsonUtility.ToJson(save);
     }
 
-    private void LoadLevelFromString(string saveString)
+    private IEnumerator LoadLevelFromString()
     {
-        if (saveString == "") return;
-        LevelSave save = JsonUtility.FromJson<LevelSave>(saveString);
-        m_editor.CreateNewLevel(save.m_name, save.m_width, save.m_height);
-        for (int i = 0; i < save.m_width * save.m_height; i++)
+        if (m_saveString != "")
         {
-            int y = i / save.m_width;
-            int x = i % save.m_width;
-            m_editor.SetTile(x, y, m_editor.m_tiles[save.m_background[i]], m_editor.m_background);
-            if (save.m_forground[i] != -1)
+            LevelSave save = JsonUtility.FromJson<LevelSave>(m_saveString);
+            m_editor.CreateNewLevel(save.m_name, save.m_width, save.m_height);
+            for (int i = 0; i < save.m_width * save.m_height; i++)
             {
-                m_editor.SetTile(x, y, m_editor.m_tiles[save.m_forground[i]], m_editor.m_forground);
+                int y = i / save.m_width;
+                int x = i % save.m_width;
+                m_editor.SetTile(x, y, m_editor.m_tiles[save.m_background[i]], m_editor.m_background);
+                if (save.m_forground[i] != -1)
+                {
+                    m_editor.SetTile(x, y, m_editor.m_tiles[save.m_forground[i]], m_editor.m_forground);
+                }
             }
+            yield return new WaitForFixedUpdate();
+            Robot levelRobot = GameObject.Find("Robots").transform.GetChild(0).GetComponent<Robot>();
+            levelRobot.m_savedProgramm = save.m_levelRobot;
+            levelRobot.m_name = save.m_name;
+            levelRobot.m_components = new string[] { "Level" };
+            levelRobot.setProgramm(Compiler.CompileProgrammOnSave(JsonUtility.FromJson<SaveProgramm>(save.m_levelRobot)));
+            m_robotEditor.LoadFromArrays(save.m_robotTags, save.m_tagPositions);
         }
     }
-
     private IEnumerator OutputRoutineOpen(string url)
     {
         UnityWebRequest www = UnityWebRequest.Get(url);
@@ -154,7 +173,8 @@ public class LevelSaveLoadSystem : MonoBehaviour
         }
         else
         {
-            LoadLevelFromString(www.downloadHandler.text);
+            m_saveString = www.downloadHandler.text;
+            StartCoroutine("LoadLevelFromString");
         }
     }
 }

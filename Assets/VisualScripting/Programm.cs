@@ -11,6 +11,7 @@ namespace VisualScripting
         private Dictionary<string, bool> m_eventsWaited = new Dictionary<string, bool>();
         public ProgrammExecuter m_programmExecuter;
         private string m_event;
+        public bool m_isWaiting;
 
         public bool addExpression(string name) {
             bool added = true;
@@ -118,6 +119,18 @@ namespace VisualScripting
                 case "Marker_Mark":
                     m_expression.Add(new vsb_Marker_Mark());
                     break;
+                case "LevelFailed":
+                    m_expression.Add(new vsb_LevelFailed());
+                    break;
+                case "LevelFinished":
+                    m_expression.Add(new vsb_LevelFinished());
+                    break;
+                case "RobotOnTarget":
+                    m_expression.Add(new vsb_RobotOnTarget());
+                    break;
+                case "RobotPosition":
+                    m_expression.Add(new vsb_RobotPosition());
+                    break;
                 default:
                     added = false;
                     break;
@@ -212,9 +225,10 @@ namespace VisualScripting
             }
             return m_eventsWaited[m_event];
         }
-        public void resetVariables()
+        public void reset()
         {
             m_variables = new Dictionary<string, Data>();
+            m_isWaiting = false;
         }
     }
 }
