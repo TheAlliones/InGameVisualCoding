@@ -24,9 +24,11 @@ public class RobotEditor : MonoBehaviour
         {
             m_background = GameObject.Find("Background").GetComponent<Tilemap>();
         }
-        m_propertiesDic = new Dictionary<Vector3Int, string>();
+        if(m_propertiesDic == null)
+        {
+            m_propertiesDic = new Dictionary<Vector3Int, string>();
+        }
     }
-
     public void LoadFromArrays(string[] tags, int[] posi)
     {
         int i = 0;
