@@ -7,7 +7,7 @@ using VisualScripting;
 public class Code : MonoBehaviour
 {
     public CodeBlockStruct[] m_blocks;
-    public Compiler compiler;
+    public Converter compiler;
     private int m_sortingLayer = 0;
     private bool m_onTrashCan = false;
     private Programm m_programm;
@@ -117,7 +117,7 @@ public class Code : MonoBehaviour
                 }
             }
         }
-        m_programm = compiler.Compile(startNodes.ToArray());
+        m_programm = compiler.Convert(startNodes.ToArray());
     }
 
     Vector2 GetCameraCenterInWorldSpace()

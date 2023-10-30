@@ -12,7 +12,7 @@ namespace VisualScripting
             random.InitState(3274837482);
         }
 
-        protected override IEnumerator evaluate()
+        protected override IEnumerator execute()
         {
             m_evaluatedData = new Data[1];
             yield return Utils.monoBehaviour.StartCoroutine(getData(0));

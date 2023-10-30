@@ -232,7 +232,7 @@ public class RobotInterfaceController : MonoBehaviour
         m_robot.m_savedProgramm = save.m_saveProgramm;
         m_robot.m_components = save.m_components;
         StartCoroutine("UpdateNameTextField");
-        m_robot.setProgramm(Compiler.CompileProgrammOnSave(JsonUtility.FromJson<SaveProgramm>(save.m_saveProgramm)));
+        m_robot.setProgramm(Converter.ConvertProgrammOnSave(JsonUtility.FromJson<SaveProgramm>(save.m_saveProgramm)));
         m_robot.ResetRobot();
         UpdateComponentDropDown(-1);
         m_loadPopUp.style.display = DisplayStyle.None;

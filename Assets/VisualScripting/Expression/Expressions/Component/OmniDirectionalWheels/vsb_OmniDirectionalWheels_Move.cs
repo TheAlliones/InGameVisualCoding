@@ -8,7 +8,7 @@ namespace VisualScripting
         {
             m_executionticks = 1;
         }
-        protected override IEnumerator evaluate()
+        protected override IEnumerator execute()
         {
             Data[] data = new Data[4];
             yield return Utils.monoBehaviour.StartCoroutine(getData(0));

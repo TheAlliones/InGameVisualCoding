@@ -159,7 +159,7 @@ public class LevelSaveLoadSystem : MonoBehaviour
             levelRobot.m_savedProgramm = save.m_levelRobot;
             levelRobot.m_name = save.m_name;
             levelRobot.m_components = new string[] { "Level" };
-            levelRobot.setProgramm(Compiler.CompileProgrammOnSave(JsonUtility.FromJson<SaveProgramm>(save.m_levelRobot)));
+            levelRobot.setProgramm(Converter.ConvertProgrammOnSave(JsonUtility.FromJson<SaveProgramm>(save.m_levelRobot)));
             m_robotEditor.LoadFromArrays(save.m_robotTags, save.m_tagPositions);
         }
     }

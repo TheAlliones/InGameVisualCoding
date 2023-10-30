@@ -12,7 +12,7 @@ namespace VisualScripting
         }
 
 
-        protected override IEnumerator evaluate()
+        protected override IEnumerator execute()
         {
             m_evaluatedData = new Data[1];
             m_evaluatedData[0] = m_bool;

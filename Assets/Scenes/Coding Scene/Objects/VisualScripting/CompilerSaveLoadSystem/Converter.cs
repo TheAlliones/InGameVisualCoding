@@ -4,13 +4,13 @@ using System.Linq;
 using UnityEngine;
 using VisualScripting;
 
-public class Compiler : MonoBehaviour
+public class Converter : MonoBehaviour
 {
     private List<Transform> m_alreadyAdded;
     private int m_alreadyAddedOffset;
     private Programm m_programm;
 
-    public Programm Compile(ConnectorNode_Handel[] functionStarts)
+    public Programm Convert(ConnectorNode_Handel[] functionStarts)
     {
         m_programm = new Programm();
         m_alreadyAddedOffset = 0;
@@ -18,7 +18,7 @@ public class Compiler : MonoBehaviour
         for(int fi = 0; fi < functionStarts.Length; fi++)
         {
             m_alreadyAdded = new List<Transform>();
-            int index = addExpressionsFromNode(functionStarts[fi]);
+            int index = AddExpressionsFromNode(functionStarts[fi]);
             for (int ei = 0; ei < m_alreadyAdded.Count; ei++)
             {
                 for (int i = 0; i < m_alreadyAdded[ei].childCount; i++)
@@ -30,19 +30,19 @@ public class Compiler : MonoBehaviour
             for (int ei = 0; ei < m_alreadyAdded.Count; ei++)
             {
                 addData ad = m_alreadyAdded[ei].parent.GetComponent<addData>();
-                m_programm.setupExpression(ei+ m_alreadyAddedOffset, getInputConnections(m_alreadyAdded[ei]), getFollowing(m_alreadyAdded[ei]), ad.getData());
+                m_programm.setupExpression(ei+ m_alreadyAddedOffset, GetInputConnections(m_alreadyAdded[ei]), GetFollowing(m_alreadyAdded[ei]), ad.getData());
             }
             m_alreadyAddedOffset += m_alreadyAdded.Count;
             m_alreadyAdded.Clear();
             if(index != -1)
             {
-                m_programm.addFunction(functionStarts[fi].m_FunctionName, index);
+                m_programm.addEvent(functionStarts[fi].m_FunctionName, index);
             }
         }
         return m_programm;
     }
     //setting up
-    private string[] getInputConnections(Transform t) {
+    private string[] GetInputConnections(Transform t) {
         int d = 0;
         for (int i = 0; i < t.childCount; i++)
         {
@@ -61,7 +61,7 @@ public class Compiler : MonoBehaviour
             {
                 if (ch.m_connectorHandle)
                 {
-                    int ie = getIndexOfOther(ch);
+                    int ie = GetIndexOfOther(ch);
                     ConnectorNode_Handel ipN = ch.m_connectorHandle.m_StartNode == ch ? ch.m_connectorHandle.m_EndNode : ch.m_connectorHandle.m_StartNode;
                     int ipm = 0;
                     for(int jd = 0; jd < ipN.transform.GetSiblingIndex(); jd++)
@@ -88,11 +88,11 @@ public class Compiler : MonoBehaviour
         }
         return cons;
     }
-    private int getIndexOfOther(ConnectorNode_Handel ch) {
+    private int GetIndexOfOther(ConnectorNode_Handel ch) {
         ConnectorNode_Handel other = ch.m_connectorHandle.m_StartNode == ch ? ch.m_connectorHandle.m_EndNode : ch.m_connectorHandle.m_StartNode;
         return other.getIndex();
     }
-    private int[] getFollowing(Transform t) {
+    private int[] GetFollowing(Transform t) {
         int d = 0;
         for (int i = 0; i < t.childCount; i++)
         {
@@ -111,7 +111,7 @@ public class Compiler : MonoBehaviour
             {
                 if (ch.m_connectorHandle)
                 {
-                    cons[j] = getIndexOfOther(ch) + m_alreadyAddedOffset;
+                    cons[j] = GetIndexOfOther(ch) + m_alreadyAddedOffset;
                     j++;
                 }
                 else
@@ -124,18 +124,18 @@ public class Compiler : MonoBehaviour
         return cons;
     }
     //adding Expression
-    private int addExpressionsFromNode(ConnectorNode_Handel node)
+    private int AddExpressionsFromNode(ConnectorNode_Handel node)
     {
         if (!node.m_connectorHandle) return -1;
         ConnectorNode_Handel other = node.m_connectorHandle.m_StartNode == node ? node.m_connectorHandle.m_EndNode : node.m_connectorHandle.m_StartNode;
         if (m_alreadyAdded.Contains(other.transform.parent)) return -1;
-        string name = getNameFromNode(other);
+        string name = GetNameFromNode(other);
         int index = m_programm.getAmount();
         if (m_programm.addExpression(name)){ m_alreadyAdded.Add(other.transform.parent); }
         ConnectorNode_Handel[] nodes = getNodes(other);
         foreach (ConnectorNode_Handel n in nodes)
         {
-            addExpressionsFromNode(n);
+            AddExpressionsFromNode(n);
         }
         return index;
     }
@@ -148,13 +148,13 @@ public class Compiler : MonoBehaviour
         }
         return nodes;
     }
-    private string getNameFromNode(ConnectorNode_Handel node)
+    private string GetNameFromNode(ConnectorNode_Handel node)
     {
         return node.transform.parent.parent.name;
     }
 
 
-    public static Programm CompileProgrammOnSave(SaveProgramm save)
+    public static Programm ConvertProgrammOnSave(SaveProgramm save)
     {
         Programm programm = new Programm();
         int[] indextable = new int[save.m_blockNames.Length];
@@ -268,7 +268,7 @@ public class Compiler : MonoBehaviour
                 {
                     if(save.m_connectorStartIndex[j] == i)
                     {
-                        programm.addFunction(save.m_blockFunctionName[i], indextable[save.m_connectorEndIndex[j]]);
+                        programm.addEvent(save.m_blockFunctionName[i], indextable[save.m_connectorEndIndex[j]]);
                     }
                 }
             }

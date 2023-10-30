@@ -53,10 +53,10 @@ public class ProgrammExecuter
             m_programm.m_isWaiting = false;
         }
        
-        if (m_programm.existsFucntion("OnStart"))
+        if (m_programm.existsEvent("OnStart"))
         {
             m_programm.ExecuteEvent("OnStart");
-            yield return new WaitUntil(() => m_programm.isFunctionFinished("OnStart"));
+            yield return new WaitUntil(() => m_programm.isEventFinished("OnStart"));
 
         }
         else
@@ -69,10 +69,10 @@ public class ProgrammExecuter
         m_state = ProgrammState.Update;
         while (!m_stopped)
         {
-            if (m_programm.existsFucntion("OnUpdate"))
+            if (m_programm.existsEvent("OnUpdate"))
             {
                 m_programm.ExecuteEvent("OnUpdate");
-                yield return new WaitUntil(() => m_programm.isFunctionFinished("OnUpdate"));
+                yield return new WaitUntil(() => m_programm.isEventFinished("OnUpdate"));
                 if (!m_programm.hasWaited())
                 {
                     int lastTick = LevelExecuter.ACTIVE_TICK;
@@ -90,7 +90,7 @@ public class ProgrammExecuter
             }
             
         }
-        if (m_programm.existsFucntion("OnStop"))
+        if (m_programm.existsEvent("OnStop"))
         {
             int lastTick = LevelExecuter.ACTIVE_TICK;
             m_programm.m_isWaiting = true;
@@ -98,7 +98,7 @@ public class ProgrammExecuter
             m_programm.m_isWaiting = false;
             m_programm.ExecuteEvent("OnStop");
             m_state = ProgrammState.Stop;
-            yield return new WaitUntil(() => m_programm.isFunctionFinished("OnStop"));
+            yield return new WaitUntil(() => m_programm.isEventFinished("OnStop"));
             m_state = ProgrammState.Off;
             m_running = false;
             m_stopped = false;

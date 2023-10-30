@@ -80,7 +80,7 @@ public class WorldManager : MonoBehaviour
         yield return new WaitForFixedUpdate();
         if (codedrobot.m_savedProgramm != "")
         {
-            SaveLoadSystem saveLoadSystem = GameObject.Find("Compiler/SaveLoadSystem").GetComponent<SaveLoadSystem>();
+            SaveLoadSystem saveLoadSystem = GameObject.Find("Converter/SaveLoadSystem").GetComponent<SaveLoadSystem>();
             saveLoadSystem.m_loadString = codedrobot.m_savedProgramm;
             saveLoadSystem.load();
         }

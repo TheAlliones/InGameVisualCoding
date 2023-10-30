@@ -4,7 +4,7 @@ namespace VisualScripting
 {
     public class vsb_Stop : Expression
     {
-        protected override IEnumerator evaluate()
+        protected override IEnumerator execute()
         {
             m_programm.m_programmExecuter.Stop();
             yield return null;

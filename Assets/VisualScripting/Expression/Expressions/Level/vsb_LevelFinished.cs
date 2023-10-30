@@ -6,7 +6,7 @@ namespace VisualScripting
     public class vsb_LevelFinished : Expression
     {
 
-        protected override IEnumerator evaluate()
+        protected override IEnumerator execute()
         {
             FailFinController.Instance.LevelFinished();
             LevelExecuter.Instance.StopLevel();

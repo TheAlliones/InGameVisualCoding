@@ -4,7 +4,7 @@ namespace VisualScripting
     public class vsb_Split : Expression
     {
 
-        protected override IEnumerator evaluate()
+        protected override IEnumerator execute()
         {
             m_evaluatedData = new Data[2];
             yield return Utils.monoBehaviour.StartCoroutine(getData(0));

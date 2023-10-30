@@ -44,36 +44,42 @@ namespace VisualScripting
             setupAddData(addData);
         }
 
-        public IEnumerator getEvaluatedData()
+        public IEnumerator getExecutedData()
         {
             if (m_evaluatedData == null)
             {
-                yield return Utils.monoBehaviour.StartCoroutine(evaluate());
+                if(m_executionticks == 0)
+                {
+                    yield return Utils.monoBehaviour.StartCoroutine(execute());
+                }
             }
             else
             {
                 if (m_newevaluate)
                 {
-                    yield return Utils.monoBehaviour.StartCoroutine(evaluate());
+                    if (m_executionticks == 0)
+                    {
+                        yield return Utils.monoBehaviour.StartCoroutine(execute());
+                    }
                 }
             }
             if (m_evaluatedData == null)
             {
-                Debug.Log("PROGRAMM FAILD TO EVALUATE");
+                Utils.console.Log(m_programm.m_programmExecuter.m_robot.m_name, "Daten konnten nicht gefunden werden!");
             }
             mc_getEvaluatedData_data = m_evaluatedData;
         }
 
-        public IEnumerator Evaluate()
+        public IEnumerator Execute()
         {
             m_finsihed = false;
             m_newevaluate = false;
-            yield return Utils.monoBehaviour.StartCoroutine(evaluate());
-            yield return Utils.monoBehaviour.StartCoroutine(EvaluateFollowing(0));
+            yield return Utils.monoBehaviour.StartCoroutine(execute());
+            yield return Utils.monoBehaviour.StartCoroutine(ExecuteFollowing(0));
             m_finsihed = true;
         }
 
-        public IEnumerator EvaluateFollowing(int index)
+        public IEnumerator ExecuteFollowing(int index)
         {
             if (m_following.Length > index)
             {
@@ -92,7 +98,7 @@ namespace VisualScripting
                     yield return new WaitUntil(() => LevelExecuter.WaitTicks(lastTick, m_executionticks));
                     m_programm.m_isWaiting = false;
                     if (m_executionticks > 0) m_programm.setWaited();
-                    yield return Utils.monoBehaviour.StartCoroutine(m_programm.getExpression(m_following[index]).Evaluate());
+                    yield return Utils.monoBehaviour.StartCoroutine(m_programm.getExpression(m_following[index]).Execute());
                 }
             }
             else
@@ -115,11 +121,14 @@ namespace VisualScripting
             else
             {
                 Expression e = m_programm.getExpression(m_inputs_exp[index]);
-                yield return Utils.monoBehaviour.StartCoroutine(e.getEvaluatedData());
-                mc_getData_data = e.mc_getEvaluatedData_data[m_inputs_ind[index]];
+                yield return Utils.monoBehaviour.StartCoroutine(e.getExecutedData());
+                if(e.mc_getEvaluatedData_data != null)
+                {
+                    mc_getData_data = e.mc_getEvaluatedData_data[m_inputs_ind[index]];
+                }
             }
         }
-        protected abstract IEnumerator evaluate();
+        protected abstract IEnumerator execute();
         protected virtual void setupAddData(Data[] addData)
         {
 

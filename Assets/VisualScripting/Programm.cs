@@ -7,7 +7,7 @@ namespace VisualScripting
     {
         private Dictionary<string, Data> m_variables = new Dictionary<string, Data>();
         private List<Expression> m_expression = new List<Expression>();
-        private Dictionary<string, int> m_functions = new Dictionary<string, int>();
+        private Dictionary<string, int> m_events = new Dictionary<string, int>();
         private Dictionary<string, bool> m_eventsWaited = new Dictionary<string, bool>();
         public ProgrammExecuter m_programmExecuter;
         private string m_event;
@@ -181,41 +181,34 @@ namespace VisualScripting
             }
             m_variables.Add(id, value);
         }
-        public void addFunction(string name, int index)
+        public void addEvent(string name, int index)
         {
-            m_functions.Add(name, index);
-        }
-        public void ExecuteFunction(string name)
-        {
-            if (m_functions.ContainsKey(name))
-            {
-                Utils.monoBehaviour.StartCoroutine(m_expression[m_functions[name]].Evaluate());
-            }
+            m_events.Add(name, index);
         }
         public void ExecuteEvent(string name)
         {
             m_event = name;
-            if (m_functions.ContainsKey(name))
+            if (m_events.ContainsKey(name))
             {
                 if (m_eventsWaited.ContainsKey(name))
                 {
                     m_eventsWaited.Remove(name);
                 }
                 m_eventsWaited.Add(name, false);
-                Utils.monoBehaviour.StartCoroutine(m_expression[m_functions[name]].Evaluate());
+                Utils.monoBehaviour.StartCoroutine(m_expression[m_events[name]].Execute());
             }
         }
-        public bool isFunctionFinished(string name)
+        public bool isEventFinished(string name)
         {
-            if (m_functions.ContainsKey(name))
+            if (m_events.ContainsKey(name))
             {
-                return m_expression[m_functions[name]].m_finsihed;
+                return m_expression[m_events[name]].m_finsihed;
             }
             return true;
         }
-        public bool existsFucntion(string name)
+        public bool existsEvent(string name)
         {
-            return m_functions.ContainsKey(name);
+            return m_events.ContainsKey(name);
         }
         public void setWaited()
         {
