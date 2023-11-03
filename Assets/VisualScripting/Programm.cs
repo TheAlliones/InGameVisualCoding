@@ -213,7 +213,7 @@ namespace VisualScripting
                     m_eventsWaited.Remove(name);
                 }
                 m_eventsWaited.Add(name, false);
-                m_expression[m_events[name]].Execute();
+                Utils.monoBehaviour.StartCoroutine(m_expression[m_events[name]].Execute());
             }
         }
         public bool isEventFinished(string name)

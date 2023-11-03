@@ -7,9 +7,13 @@ namespace VisualScripting
         public vsb_LED_SetState()
         {
         }
-        protected override void execute()
+        protected override IEnumerator execute()
         {
-            m_programm.m_programmExecuter.m_robot.m_cmanager.executeMethodInComponentS("LED", "SetState", GetData(0));
+            Data[] data = new Data[1];
+            yield return Utils.monoBehaviour.StartCoroutine(GetData(0));
+            data[0] = mc_getData_data;
+
+            m_programm.m_programmExecuter.m_robot.m_cmanager.executeMethodInComponentM("LED", "SetState", data);
         }
     }
 }

@@ -5,11 +5,13 @@ namespace VisualScripting
     public class vsb_And : Expression
     {
 
-        protected override void execute()
+        protected override IEnumerator execute()
         {
             m_evaluatedData = new Data[1];
-            bool b1 = Boolean.fromData(GetData(0)).getValue();
-            bool b2 = Boolean.fromData(GetData(1)).getValue();
+            yield return Utils.monoBehaviour.StartCoroutine(GetData(0));
+            bool b1 = Boolean.fromData(mc_getData_data).getValue();
+            yield return Utils.monoBehaviour.StartCoroutine(GetData(1));
+            bool b2 = Boolean.fromData(mc_getData_data).getValue();
             m_evaluatedData[0] = new Boolean(b2 && b1);
         }
     }

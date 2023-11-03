@@ -7,8 +7,10 @@ namespace VisualScripting
         public vsb_LED_Toggle()
         {
         }
-        protected override void execute()
+        protected override IEnumerator execute()
         {
+            yield return null;
+
             m_programm.m_programmExecuter.m_robot.m_cmanager.executeMethodInComponentM("LED", "Toggle",null);
         }
     }

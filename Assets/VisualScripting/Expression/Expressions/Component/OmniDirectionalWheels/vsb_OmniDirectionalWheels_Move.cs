@@ -8,15 +8,20 @@ namespace VisualScripting
         {
             m_executionticks = 1;
         }
-        protected override void execute()
+        protected override IEnumerator execute()
         {
             Data[] data = new Data[4];
-            data[0] = GetData(0);
-            data[1] = GetData(1);
-            data[2] = GetData(2);
-            data[3] = GetData(3);
+            yield return Utils.monoBehaviour.StartCoroutine(GetData(0));
+            data[0] = mc_getData_data;
+            yield return Utils.monoBehaviour.StartCoroutine(GetData(1));
+            data[1] = mc_getData_data;
+            yield return Utils.monoBehaviour.StartCoroutine(GetData(2));
+            data[2] = mc_getData_data;
+            yield return Utils.monoBehaviour.StartCoroutine(GetData(3));
+            data[3] = mc_getData_data;
 
             m_programm.m_programmExecuter.m_robot.m_cmanager.executeMethodInComponentM("OmniDirectionalWheels", "Move",data);
+            yield return null;
         }
     }
 }
