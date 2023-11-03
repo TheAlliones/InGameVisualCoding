@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
@@ -215,7 +216,7 @@ public class RobotInterfaceController : MonoBehaviour
         if (m_robot.m_executer.m_running)
         {
             m_loadPopUp.style.display = DisplayStyle.None;
-            Utils.console.Log("System", "Can't Load Robot is Active!");
+            Utils.console.Log("System", "Can't Load! Robot is Active!");
             return;
         }
         string filePath = Application.persistentDataPath + "/Robots/" + m_loadDropDown.value + ".dat";

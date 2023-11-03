@@ -6,7 +6,7 @@ using UnityEngine;
 
 public class ProgrammExecuter
 {
-    private static float s_secondsPerTick = 1f;
+    private static float s_secondsPerTick = 0.5f;
     private static float s_newSecondsPerTick = 1f;
     private Programm m_programm;
     private bool m_stopped;
@@ -57,6 +57,13 @@ public class ProgrammExecuter
         {
             m_programm.ExecuteEvent("OnStart");
             yield return new WaitUntil(() => m_programm.isEventFinished("OnStart"));
+            if (!m_programm.hasWaited())
+            {
+                int lastTick = LevelExecuter.ACTIVE_TICK;
+                m_programm.m_isWaiting = true;
+                yield return new WaitUntil(() => LevelExecuter.WaitTicks(lastTick, 1));
+                m_programm.m_isWaiting = false;
+            }
 
         }
         else

@@ -398,6 +398,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_levelEditorMaschine: {fileID: 314430247}
+  m_levelEditor: {fileID: 314430245}
   m_robotEditor: {fileID: 314430248}
   m_forgroundTiles:
   - m_name: BaseWallTile
@@ -462,6 +463,8 @@ MonoBehaviour:
   m_width: 0
   m_height: 0
   m_levelRobotPrefab: {fileID: 907894133746423295, guid: ac9d9c8e51ed0d84381cb1a25a7e38c3, type: 3}
+  m_startText: 
+  m_endText: 
 --- !u!4 &314430246
 Transform:
   m_ObjectHideFlags: 0

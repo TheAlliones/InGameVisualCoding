@@ -122,12 +122,12 @@ public class LevelSelectorController : MonoBehaviour
         WorldLoader loader = world.GetComponent<WorldLoader>();
         if(index < m_resourceLevels.Length)
         {
-            loader.LoadLevel(index,"", true);
+            loader.LoadLevel(index,"", true, true);
             loader.LoadRobot(index,"", true);
         }
         else
         {
-            loader.LoadLevel(index - m_resourceLevels.Length,m_userLevels[index - m_resourceLevels.Length].m_name, false);
+            loader.LoadLevel(index - m_resourceLevels.Length,m_userLevels[index - m_resourceLevels.Length].m_name, false, true);
             loader.LoadRobot(index - m_resourceLevels.Length, m_userLevels[index - m_resourceLevels.Length].m_name, false);
         }
 

@@ -140,6 +140,18 @@ namespace VisualScripting
                 case "RandomNumber":
                     m_expression.Add(new vsb_RandomNumber());
                     break;
+                case "Get":
+                    m_expression.Add(new vsb_Get());
+                    break;
+                case "Set":
+                    m_expression.Add(new vsb_Set());
+                    break;
+                case "LED_SetState":
+                    m_expression.Add(new vsb_LED_SetState());
+                    break;
+                case "LED_Toggel":
+                    m_expression.Add(new vsb_LED_Toggel());
+                    break;
                 default:
                     added = false;
                     break;

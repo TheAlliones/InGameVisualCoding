@@ -9,9 +9,11 @@
             <ui:VisualElement name="MId" style="flex-direction: row; height: 100%; width: 40%; background-color: rgb(82, 82, 82); padding-left: 7px; padding-right: 7px; padding-top: 7px; padding-bottom: 7px; border-left-width: 2px; border-right-width: 2px; border-top-width: 2px; border-bottom-width: 2px; border-top-left-radius: 0; border-bottom-left-radius: 15px; border-top-right-radius: 0; border-bottom-right-radius: 15px; border-left-color: rgb(48, 48, 48); border-right-color: rgb(48, 48, 48); border-top-color: rgb(48, 48, 48); border-bottom-color: rgb(48, 48, 48);">
                 <ui:Button text="Start" display-tooltip-when-elided="true" name="Start_Button" class="Start_Button Controll_Button" style="background-color: rgb(64, 99, 64); width: auto;" />
                 <ui:Button text="Stop" display-tooltip-when-elided="true" name="Stop_Button" class="Controll_Button Start_Button" style="background-color: rgb(120, 37, 40); width: auto;" />
-                <ui:Slider value="1" high-value="3" name="SecondsPerTickSlider" low-value="0.05" style="flex-grow: 1; align-items: stretch; justify-content: flex-start; margin-left: 4px; margin-right: 5px;" />
+                <ui:Slider value="0.5" high-value="1" name="SecondsPerTickSlider" low-value="0.05" style="flex-grow: 1; align-items: stretch; justify-content: flex-start; margin-left: 4px; margin-right: 5px;" />
             </ui:VisualElement>
-            <ui:VisualElement name="Right" picking-mode="Ignore" style="flex-direction: row; height: 100%;" />
+            <ui:VisualElement name="Right" picking-mode="Ignore" style="flex-direction: row; height: 100%;">
+                <ui:Button text="?" display-tooltip-when-elided="true" name="Info_Button" class="Controll_Button InfoButton" />
+            </ui:VisualElement>
         </ui:VisualElement>
         <ui:VisualElement name="Bottom" picking-mode="Ignore" style="height: 100%; width: 100%; flex-direction: row;">
             <ui:VisualElement name="Left" picking-mode="Ignore" style="width: 40%; flex-direction: column-reverse; justify-content: space-between; height: auto;">
@@ -90,12 +92,18 @@
             </ui:VisualElement>
         </ui:VisualElement>
     </ui:VisualElement>
-    <ui:VisualElement name="FailedFinUI" style="flex-grow: 1; flex-direction: column; display: flex; justify-content: space-around; align-items: center; position: absolute; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(70, 70, 70, 0.92);">
-        <ui:Label text="Level Finished" display-tooltip-when-elided="true" name="FinishedText" style="font-size: 101px; -unity-font-style: bold; display: none;" />
+    <ui:VisualElement name="FailedFinUI" style="flex-grow: 1; flex-direction: column; display: none; justify-content: space-around; align-items: center; position: absolute; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(70, 70, 70, 0.92);">
+        <ui:Label text="Level Finished" display-tooltip-when-elided="true" name="FinishedText" style="font-size: 101px; -unity-font-style: bold; display: flex;" />
         <ui:Label text="Level Failed" display-tooltip-when-elided="true" name="FailedText" style="font-size: 101px; -unity-font-style: bold; display: none;" />
+        <ui:Label display-tooltip-when-elided="true" name="LevelText" style="width: 50%; font-size: 30px; white-space: normal; -unity-text-align: upper-center;" />
         <ui:VisualElement name="Buttons" style="flex-direction: row; width: 60%; justify-content: space-around; align-items: stretch;">
             <ui:Button text="Back To Level" display-tooltip-when-elided="true" name="FailFinLevelButton" class="Controll_Button" style="flex-grow: 1; font-size: 40px; margin-right: 20px; width: auto;" />
             <ui:Button text="Back To Menu" display-tooltip-when-elided="true" name="FailFinMenuButton" class="Controll_Button" style="flex-grow: 1; font-size: 40px; margin-left: 20px; width: auto;" />
         </ui:VisualElement>
+    </ui:VisualElement>
+    <ui:VisualElement name="InfoScreen" style="flex-grow: 1; flex-direction: column; display: flex; justify-content: space-between; align-items: center; position: absolute; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(70, 70, 70, 0.92);">
+        <ui:Label text="Level" display-tooltip-when-elided="true" name="LevelName" style="font-size: 101px; -unity-font-style: bold; display: flex; margin-top: 50px; color: rgba(255, 255, 255, 255);" />
+        <ui:Label display-tooltip-when-elided="true" name="LevelText" style="width: 50%; font-size: 30px; white-space: normal; -unity-text-align: upper-center; display: flex; color: rgba(255, 255, 255, 255);" />
+        <ui:Button text="Go" display-tooltip-when-elided="true" name="GoButton" class="Controll_Button InfoButton" style="margin-bottom: 50px; font-size: 52px; width: auto;" />
     </ui:VisualElement>
 </ui:UXML>

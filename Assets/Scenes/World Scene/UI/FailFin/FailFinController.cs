@@ -11,6 +11,7 @@ public class FailFinController : MonoBehaviour
     private VisualElement m_screen;
     private Label m_finishedLabel;
     private Label m_failedLabel;
+    private Label m_levelText;
     private Button m_levelButton;
     private Button m_menuButton;
     private void Start()
@@ -27,6 +28,7 @@ public class FailFinController : MonoBehaviour
         m_levelButton.clicked += CloseScreen;
         m_menuButton = m_screen.Q<Button>("FailFinMenuButton");
         m_menuButton.clicked += BackToMenu;
+        m_levelText = m_screen.Q<Label>("LevelText");
     }
     
     public void LevelFailed()
@@ -34,12 +36,14 @@ public class FailFinController : MonoBehaviour
         m_screen.style.display = DisplayStyle.Flex;
         m_finishedLabel.style.display = DisplayStyle.None;
         m_failedLabel.style.display = DisplayStyle.Flex;
+        m_levelText.text = WorldLoader.Instance.m_levelEndText;
     }
     public void LevelFinished()
     {
         m_screen.style.display = DisplayStyle.Flex;
         m_finishedLabel.style.display = DisplayStyle.Flex;
         m_failedLabel.style.display = DisplayStyle.None;
+        m_levelText.text = WorldLoader.Instance.m_levelEndText;
     }
     private void CloseScreen()
     {

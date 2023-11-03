@@ -56,7 +56,7 @@ public class WorldManager : MonoBehaviour
         yield return new WaitForFixedUpdate();
         if (codedrobot.m_savedProgramm != "")
         {
-            SaveLoadSystem saveLoadSystem = GameObject.Find("Compiler/SaveLoadSystem").GetComponent<SaveLoadSystem>();
+            SaveLoadSystem saveLoadSystem = GameObject.Find("Converter/SaveLoadSystem").GetComponent<SaveLoadSystem>();
             saveLoadSystem.m_loadString = codedrobot.m_savedProgramm;
             saveLoadSystem.load();
         }
@@ -132,11 +132,15 @@ public class WorldManager : MonoBehaviour
         SceneManager.MoveGameObjectToScene(world.gameObject, SceneManager.GetActiveScene());
         LevelEditor editor = levelEditor.GetComponent<LevelEditor>();
         LevelEditorMaschine editorMaschine = levelEditor.GetComponent<LevelEditorMaschine>();
-        GameObject.Find("SaveLoadSystem").GetComponent<LevelSaveLoadSystem>().m_editor = editor;
-        GameObject.Find("SaveLoadSystem").GetComponent<LevelSaveLoadSystem>().m_robotEditor = levelEditor.GetComponent<RobotEditor>();
+        LevelSaveLoadSystem saveLoadSystem = GameObject.Find("SaveLoadSystem").GetComponent<LevelSaveLoadSystem>();
+        saveLoadSystem.m_editor = editor;
+        saveLoadSystem.m_robotEditor = levelEditor.GetComponent<RobotEditor>();
         GameObject.Find("User Interface").GetComponent<New_PopUp_Controller>().m_levelEditor = editor;
-        GameObject.Find("User Interface").GetComponent<EditorToolsInterfaceController>().m_levelEditorMaschine = editorMaschine;
-        GameObject.Find("User Interface").GetComponent<EditorToolsInterfaceController>().m_robotEditor = levelEditor.GetComponent<RobotEditor>();
+        EditorToolsInterfaceController iterface = GameObject.Find("User Interface").GetComponent<EditorToolsInterfaceController>();
+        iterface.Init();
+        iterface.m_levelEditorMaschine = editorMaschine;
+        iterface.m_robotEditor = levelEditor.GetComponent<RobotEditor>();
+        iterface.setLevelTexts(editor.m_startText, editor.m_endText);
         levelEditor.GetComponent<RobotEditor>().Start();
         editor.m_camera = Camera.main;
         m_robot.setProgramm(codedproagramm);
@@ -156,6 +160,11 @@ public class WorldManager : MonoBehaviour
         }
         m_robot.setProgramm(codedproagramm);
         m_robot.m_savedProgramm = savedProgramm;
-        GameObject.Find("World").GetComponent<WorldLoader>().LoadLevel(m_levelIndex, m_levelName,m_levelResourceLevel);
+        GameObject.Find("World").GetComponent<WorldLoader>().LoadLevel(m_levelIndex, m_levelName,m_levelResourceLevel,true);
+    }
+
+    public void ResetWorld()
+    {
+        GameObject.Find("World").GetComponent<WorldLoader>().LoadLevel(m_levelIndex, m_levelName, m_levelResourceLevel,false);
     }
 }

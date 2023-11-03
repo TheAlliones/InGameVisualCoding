@@ -19,7 +19,7 @@ public class RobotEditor : MonoBehaviour
     {
         m_editor = GetComponent<LevelEditor>();
         m_marker = GameObject.Find("RobotSelectorMarker");
-        m_marker.SetActive(false);
+        m_marker.GetComponent<SpriteRenderer>().enabled = false; 
         if(m_background == null)
         {
             m_background = GameObject.Find("Background").GetComponent<Tilemap>();
@@ -82,7 +82,7 @@ public class RobotEditor : MonoBehaviour
     public void Selected()
     {
         m_selected = true;
-        m_marker.SetActive(true);
+        m_marker.GetComponent<SpriteRenderer>().enabled = true;
         FindAllTiles();
         UpdateMarkerPosition();
         if (m_activePosition == -1) return;
@@ -98,7 +98,11 @@ public class RobotEditor : MonoBehaviour
     public void UnSelected()
     {
         m_selected = false;
-        m_marker.SetActive(false);
+        if(m_marker == null)
+        {
+            m_marker = GameObject.Find("RobotSelectorMarker");
+        }
+        m_marker.GetComponent<SpriteRenderer>().enabled = false;
     }
     public void Next()
     {
@@ -165,7 +169,7 @@ public class RobotEditor : MonoBehaviour
     {
         if(m_activePosition == -1)
         {
-            m_marker.SetActive(false);
+            m_marker.GetComponent<SpriteRenderer>().enabled = false;
             return;
         }
         Vector3Int pos = m_positions[m_activePosition];

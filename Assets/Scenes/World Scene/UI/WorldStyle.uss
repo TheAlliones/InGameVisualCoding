@@ -70,3 +70,18 @@
     -unity-font-style: normal;
     width: 100%;
 }
+
+.InfoButton {
+    font-size: 50px;
+    -unity-font-style: bold;
+    margin-top: 4px;
+    background-color: rgb(91, 91, 91);
+    border-left-width: 5px;
+    border-right-width: 5px;
+    border-top-width: 5px;
+    border-bottom-width: 5px;
+    border-top-left-radius: 12px;
+    border-bottom-left-radius: 12px;
+    border-top-right-radius: 12px;
+    border-bottom-right-radius: 12px;
+}

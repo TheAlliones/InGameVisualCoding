@@ -11,12 +11,12 @@ namespace VisualScripting
         {
             int it = 0;
             m_evaluatedData = new Data[0];
-            yield return Utils.monoBehaviour.StartCoroutine(getData(0));
+            yield return Utils.monoBehaviour.StartCoroutine(GetData(0));
             while (Boolean.fromData(mc_getData_data).getValue() && it < maxInterations)
             {
                 yield return Utils.monoBehaviour.StartCoroutine(ExecuteFollowing(1));
                 it++;
-                yield return Utils.monoBehaviour.StartCoroutine(getData(0));
+                yield return Utils.monoBehaviour.StartCoroutine(GetData(0));
             }
         }
     }

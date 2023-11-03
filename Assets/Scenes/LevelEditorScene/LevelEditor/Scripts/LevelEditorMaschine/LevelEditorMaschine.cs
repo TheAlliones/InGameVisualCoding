@@ -14,6 +14,10 @@ public class LevelEditorMaschine : MonoBehaviour
 
     public bool IsLevel()
     {
+        if(m_editor == null)
+        {
+            m_editor = GetComponent<LevelEditor>();
+        }
         return m_editor.m_name != "";
     }
     public bool SetTool(LevelEditorTool tool)
@@ -73,17 +77,10 @@ public class LevelEditorMaschine : MonoBehaviour
                 case LevelEditorTool.Eraser:
                     UpdateEraser();
                     break;
-                case LevelEditorTool.RectBrush:
-                    UpdateRectBrush();
-                    break;
             }
         }
     }
 
-    private void UpdateRectBrush()
-    {
-        
-    }
     private void UpdateEraser()
     {
         Vector3 mouse = Utils.GetMousePos();

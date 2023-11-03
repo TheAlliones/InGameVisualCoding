@@ -17,7 +17,7 @@ public class Code : MonoBehaviour
     {
         WorldManager worldManager = GameObject.Find("WorldManager").GetComponent<WorldManager>();
         Compile();
-        SaveLoadSystem saveLoadSystem = GameObject.Find("Compiler/SaveLoadSystem").GetComponent<SaveLoadSystem>();
+        SaveLoadSystem saveLoadSystem = GameObject.Find("Converter/SaveLoadSystem").GetComponent<SaveLoadSystem>();
         saveLoadSystem.save();
         worldManager.SwitchToWorldScene(m_programm,saveLoadSystem.m_saveString);
     }

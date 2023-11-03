@@ -14,7 +14,8 @@ public class LevelEditor : MonoBehaviour
     public int m_width = 0;
     public int m_height = 0;
     public GameObject m_levelRobotPrefab;
-
+    public string m_startText;
+    public string m_endText;
 
 
 

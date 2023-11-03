@@ -76,6 +76,7 @@ public class LevelExecuter : MonoBehaviour
         {
             robot.ResetRobot();
         }
+        GameObject.Find("WorldManager").GetComponent<WorldManager>().ResetWorld();
         m_levelRobot.ResetRobot();
         m_levelRobot.StartProgramm();
         yield return new WaitUntil(() => m_levelRobot.m_robot.m_executer.getState() == ProgrammState.Update);

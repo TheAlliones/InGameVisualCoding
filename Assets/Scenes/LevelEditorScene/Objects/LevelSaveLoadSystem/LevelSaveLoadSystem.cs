@@ -135,6 +135,8 @@ public class LevelSaveLoadSystem : MonoBehaviour
         int[] tagPositions;
         save.m_robotTags = m_robotEditor.GetTags(out tagPositions);
         save.m_tagPositions = tagPositions;
+        save.m_startText = m_editor.m_startText;
+        save.m_endText = m_editor.m_endText;
         return JsonUtility.ToJson(save);
     }
 
@@ -161,6 +163,9 @@ public class LevelSaveLoadSystem : MonoBehaviour
             levelRobot.m_components = new string[] { "Level" };
             levelRobot.setProgramm(Converter.ConvertProgrammOnSave(JsonUtility.FromJson<SaveProgramm>(save.m_levelRobot)));
             m_robotEditor.LoadFromArrays(save.m_robotTags, save.m_tagPositions);
+            m_editor.m_startText = save.m_startText;
+            m_editor.m_endText = save.m_endText;
+            EditorToolsInterfaceController.instance.setLevelTexts(save.m_startText, save.m_endText);
         }
     }
     private IEnumerator OutputRoutineOpen(string url)

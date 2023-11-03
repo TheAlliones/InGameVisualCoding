@@ -44,7 +44,7 @@ namespace VisualScripting
             setupAddData(addData);
         }
 
-        public IEnumerator getExecutedData()
+        public IEnumerator GetExecutedData()
         {
             if (m_evaluatedData == null)
             {
@@ -87,7 +87,9 @@ namespace VisualScripting
                 {
                     int lastTick = LevelExecuter.ACTIVE_TICK;
                     m_programm.m_isWaiting = true;
-                    yield return new WaitUntil(() => LevelExecuter.WaitTicks(lastTick, m_executionticks));
+                    if (m_executionticks > 0) {
+                        yield return new WaitUntil(() => LevelExecuter.WaitTicks(lastTick, m_executionticks));
+                    }
                     m_programm.m_isWaiting = false;
                     if (m_executionticks > 0) m_programm.setWaited();
                 }
@@ -95,7 +97,10 @@ namespace VisualScripting
                 {
                     int lastTick = LevelExecuter.ACTIVE_TICK;
                     m_programm.m_isWaiting = true;
-                    yield return new WaitUntil(() => LevelExecuter.WaitTicks(lastTick, m_executionticks));
+                    if (m_executionticks > 0)
+                    {
+                        yield return new WaitUntil(() => LevelExecuter.WaitTicks(lastTick, m_executionticks));
+                    }
                     m_programm.m_isWaiting = false;
                     if (m_executionticks > 0) m_programm.setWaited();
                     yield return Utils.monoBehaviour.StartCoroutine(m_programm.getExpression(m_following[index]).Execute());
@@ -105,13 +110,16 @@ namespace VisualScripting
             {
                 int lastTick = LevelExecuter.ACTIVE_TICK;
                 m_programm.m_isWaiting = true;
-                yield return new WaitUntil(() => LevelExecuter.WaitTicks(lastTick, m_executionticks));
+                if (m_executionticks > 0)
+                {
+                    yield return new WaitUntil(() => LevelExecuter.WaitTicks(lastTick, m_executionticks));
+                }
                 m_programm.m_isWaiting = false;
                 if (m_executionticks > 0) m_programm.setWaited();
             }
         }
 
-        protected IEnumerator getData(int index)
+        protected IEnumerator GetData(int index)
         {
             mc_getData_data = null;
             if (m_inputs_exp[index] == -1)
@@ -121,7 +129,7 @@ namespace VisualScripting
             else
             {
                 Expression e = m_programm.getExpression(m_inputs_exp[index]);
-                yield return Utils.monoBehaviour.StartCoroutine(e.getExecutedData());
+                yield return Utils.monoBehaviour.StartCoroutine(e.GetExecutedData());
                 if(e.mc_getEvaluatedData_data != null)
                 {
                     mc_getData_data = e.mc_getEvaluatedData_data[m_inputs_ind[index]];

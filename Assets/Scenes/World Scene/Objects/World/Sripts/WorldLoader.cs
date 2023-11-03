@@ -10,6 +10,9 @@ public class WorldLoader : MonoBehaviour
     public Tilemap m_forground;
     public Tilemap m_background;
     public Tile[] m_tiles;
+    public string m_levelName;
+    public string m_levelStartText;
+    public string m_levelEndText;
 
     public GameObject m_robotPrefab;
     public GameObject m_levelRobotPrefab;
@@ -29,7 +32,7 @@ public class WorldLoader : MonoBehaviour
         }
     }
 
-    public void LoadLevel(int index, string levelName, bool resourceLevel)
+    public void LoadLevel(int index, string levelName, bool resourceLevel, bool firstLoad)
     {
         WorldManager manager = GameObject.Find("WorldManager").GetComponent<WorldManager>();
         manager.m_levelIndex = index;
@@ -68,14 +71,19 @@ public class WorldLoader : MonoBehaviour
                 SetTile(x, y, m_tiles[save.m_forground[i]], m_forground);
             }
         }
-        m_width = save.m_width;
-        m_height = save.m_height;
-        Robot levelRobot = GameObject.Find("LevelRobot").GetComponent<Robot>();
-        levelRobot.m_savedProgramm = save.m_levelRobot;
-        levelRobot.m_name = save.m_name;
-        levelRobot.m_components = new string[]{ "Level" };
-        levelRobot.setProgramm(Converter.ConvertProgrammOnSave(JsonUtility.FromJson<SaveProgramm>(save.m_levelRobot)));
-        StartCoroutine("CenterCamera");
+        if (firstLoad) {
+            m_width = save.m_width;
+            m_height = save.m_height;
+            Robot levelRobot = GameObject.Find("LevelRobot").GetComponent<Robot>();
+            levelRobot.m_savedProgramm = save.m_levelRobot;
+            levelRobot.m_name = save.m_name;
+            levelRobot.m_components = new string[] { "Level" };
+            levelRobot.setProgramm(Converter.ConvertProgrammOnSave(JsonUtility.FromJson<SaveProgramm>(save.m_levelRobot)));
+            StartCoroutine("CenterCamera");
+        }
+        m_levelName = save.m_name;
+        m_levelStartText = save.m_startText;
+        m_levelEndText = save.m_endText;
     }
 
     private IEnumerator CenterCamera()

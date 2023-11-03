@@ -14,6 +14,11 @@ public class UIController : MonoBehaviour
     private Slider m_sptslider;
     private Button m_backButton;
     private LevelExecuter m_levelExecuter;
+    private Button m_infoButton;
+    private VisualElement m_infoScreen;
+    private Label m_infoScreenName;
+    private Label m_infoScreenText;
+    private Button m_infoScreenButton;
 
     void Start()
     {
@@ -29,6 +34,14 @@ public class UIController : MonoBehaviour
         m_stopButton = m_root.Q<Button>("Stop_Button");
         m_startButton.RegisterCallback<ClickEvent>(evt => StartRobots());
         m_stopButton.RegisterCallback<ClickEvent>(evt => StopRobots());
+        m_infoButton = m_root.Q<Button>("Info_Button");
+        m_infoButton.RegisterCallback<MouseUpEvent>(evt => ShowInfoScreen());
+        m_infoScreen = m_root.Q("InfoScreen");
+        m_infoScreenName = m_infoScreen.Q<Label>("LevelName");
+        m_infoScreenText = m_infoScreen.Q<Label>("LevelText");
+        m_infoScreenButton = m_infoScreen.Q<Button>("GoButton");
+        m_infoScreenButton.RegisterCallback<MouseUpEvent>(evt => m_infoScreen.style.display = DisplayStyle.None);
+        m_infoScreen.style.display = DisplayStyle.None;
     }
 
     private void StartRobots()
@@ -50,4 +63,10 @@ public class UIController : MonoBehaviour
         ProgrammExecuter.setSecPerTick(evt.newValue);
     }
 
+    public void ShowInfoScreen()
+    {
+        m_infoScreen.style.display = DisplayStyle.Flex;
+        m_infoScreenName.text = WorldLoader.Instance.m_levelName;
+        m_infoScreenText.text = WorldLoader.Instance.m_levelStartText;
+    }
 }

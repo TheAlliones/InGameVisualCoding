@@ -10,7 +10,7 @@ namespace VisualScripting
         }
         protected override IEnumerator execute()
         {
-            yield return Utils.monoBehaviour.StartCoroutine(getData(0));
+            yield return Utils.monoBehaviour.StartCoroutine(GetData(0));
             m_evaluatedData = m_programm.m_programmExecuter.m_robot.m_cmanager.executeMethodInComponentS("UltraSonicSensor", "GetDistance", mc_getData_data);
         }
     }

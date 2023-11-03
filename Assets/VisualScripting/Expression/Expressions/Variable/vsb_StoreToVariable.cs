@@ -7,9 +7,9 @@ namespace VisualScripting
         protected override IEnumerator execute()
         {
             m_evaluatedData = new Data[0];
-            yield return Utils.monoBehaviour.StartCoroutine(getData(0));
+            yield return Utils.monoBehaviour.StartCoroutine(GetData(0));
             string name = Text.fromData(mc_getData_data).getValue();
-            yield return Utils.monoBehaviour.StartCoroutine(getData(1));
+            yield return Utils.monoBehaviour.StartCoroutine(GetData(1));
             m_programm.setVariable(name, mc_getData_data);
         }
     }

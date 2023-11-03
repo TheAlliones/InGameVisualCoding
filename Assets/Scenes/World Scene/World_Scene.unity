@@ -738,13 +738,15 @@ MonoBehaviour:
   - {fileID: 6039173207854204859, guid: 6bf5a031c25128946872b059cd3a6fbe, type: 3}
   - {fileID: 8896486151374337099, guid: 1bdb01ebcde3a404998b1459df569023, type: 3}
   m_sensorComponentsNames:
-  - UltraSonicSensor
+  - UltraSonic-\nSensor
   m_sensorComponents:
   - {fileID: 738758169011557980, guid: 0e8f0b7195b25b94fae171dbaca67250, type: 3}
   m_toolComponentsNames:
   - Marker
+  - LED
   m_toolComponents:
   - {fileID: 3211821109409828083, guid: 075cd2c536cfeaf49a380806d09ec32d, type: 3}
+  - {fileID: 188696495608066019, guid: 5aba8479c6f1fc14888fd3384fafdff6, type: 3}
 --- !u!114 &1179456409
 MonoBehaviour:
   m_ObjectHideFlags: 0

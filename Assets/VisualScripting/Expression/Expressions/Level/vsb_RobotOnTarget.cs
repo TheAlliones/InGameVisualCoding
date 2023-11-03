@@ -8,7 +8,7 @@ namespace VisualScripting
         protected override IEnumerator execute()
         {
             m_evaluatedData = new Data[1];
-            yield return Utils.monoBehaviour.StartCoroutine(getData(0));
+            yield return Utils.monoBehaviour.StartCoroutine(GetData(0));
             string tag = Text.fromData(mc_getData_data).getValue();
             Robot[] rs = RobotManager.Instance.FindRobotByTag(tag);
             bool onTarget = true;

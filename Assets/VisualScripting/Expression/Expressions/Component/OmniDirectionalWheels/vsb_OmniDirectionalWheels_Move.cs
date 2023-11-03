@@ -11,13 +11,13 @@ namespace VisualScripting
         protected override IEnumerator execute()
         {
             Data[] data = new Data[4];
-            yield return Utils.monoBehaviour.StartCoroutine(getData(0));
+            yield return Utils.monoBehaviour.StartCoroutine(GetData(0));
             data[0] = mc_getData_data;
-            yield return Utils.monoBehaviour.StartCoroutine(getData(1));
+            yield return Utils.monoBehaviour.StartCoroutine(GetData(1));
             data[1] = mc_getData_data;
-            yield return Utils.monoBehaviour.StartCoroutine(getData(2));
+            yield return Utils.monoBehaviour.StartCoroutine(GetData(2));
             data[2] = mc_getData_data;
-            yield return Utils.monoBehaviour.StartCoroutine(getData(3));
+            yield return Utils.monoBehaviour.StartCoroutine(GetData(3));
             data[3] = mc_getData_data;
 
             m_programm.m_programmExecuter.m_robot.m_cmanager.executeMethodInComponentM("OmniDirectionalWheels", "Move",data);

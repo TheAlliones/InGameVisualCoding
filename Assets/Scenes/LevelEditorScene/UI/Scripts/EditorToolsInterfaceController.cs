@@ -5,7 +5,10 @@ using UnityEngine.UIElements;
 
 public class EditorToolsInterfaceController : MonoBehaviour
 {
+    public static EditorToolsInterfaceController instance;
+
     public LevelEditorMaschine m_levelEditorMaschine;
+    public LevelEditor m_levelEditor;
     public RobotEditor m_robotEditor;
     public LevelTileStruct[] m_forgroundTiles;
     public LevelTileStruct[] m_backgroundTiles;
@@ -16,9 +19,13 @@ public class EditorToolsInterfaceController : MonoBehaviour
 
     private Button m_paintBrushButton;
     private Button m_eraserButton;
-    private Button m_rectBrushButton;
     private Button m_codeButton;
     private Button m_robotButton;
+    private Button m_levelTextButton;
+
+    private VisualElement m_levelTextSelector;
+    private TextField m_startLevelTextField;
+    private TextField m_endLevelTextField;
 
     private VisualElement m_layerSelector; 
     private Button m_forgroudButton;
@@ -34,6 +41,22 @@ public class EditorToolsInterfaceController : MonoBehaviour
 
     private void Start()
     {
+        if (instance == null)
+        {
+
+            instance = this;
+        }
+        else
+        {
+            Destroy(instance);
+            instance = this;
+        }
+        Init();
+
+    }
+
+    public void Init()
+    {
         m_document = GetComponent<UIDocument>();
         m_root = m_document.rootVisualElement;
         m_paintBrushButton = m_root.Q<Button>("PaintBrush_Button");
@@ -47,8 +70,13 @@ public class EditorToolsInterfaceController : MonoBehaviour
         loadTilesInSelector(true);
         m_eraserButton = m_root.Q<Button>("Eraser_Button");
         m_eraserButton.RegisterCallback<ClickEvent>(evt => eraserClick());
-        m_rectBrushButton = m_root.Q<Button>("RectBrush_Button");
-        m_rectBrushButton.RegisterCallback<ClickEvent>(evt => rectBrushClick());
+        m_levelTextButton = m_root.Q<Button>("LevelText_Button");
+        m_levelTextButton.RegisterCallback<ClickEvent>(evt => levelTextClick());
+        m_levelTextSelector = m_root.Q("LevelTextSelector");
+        m_startLevelTextField = m_levelTextSelector.Q<TextField>("StartTextField");
+        m_endLevelTextField = m_levelTextSelector.Q<TextField>("EndTextField");
+        m_startLevelTextField.RegisterValueChangedCallback(v => m_levelEditor.m_startText = v.newValue);
+        m_endLevelTextField.RegisterValueChangedCallback(v => m_levelEditor.m_endText = v.newValue);
         m_codeButton = m_root.Q<Button>("Code_Button");
         m_codeButton.RegisterCallback<ClickEvent>(evt => codeClick());
         m_robotButton = m_root.Q<Button>("Robot_Button");
@@ -63,6 +91,11 @@ public class EditorToolsInterfaceController : MonoBehaviour
         HideAllSelector();
     }
 
+    public void setLevelTexts(string start, string end)
+    {
+        m_startLevelTextField.value = start;
+        m_endLevelTextField.value = end;
+    }
     private void robotClick()
     {
         m_levelEditorMaschine.SetTool(LevelEditorTool.None);
@@ -112,14 +145,17 @@ public class EditorToolsInterfaceController : MonoBehaviour
         HideAllSelector();
         m_levelEditorMaschine.SetTool(LevelEditorTool.Eraser);
     }
-    private void rectBrushClick()
+    private void levelTextClick()
     {
         m_robotEditor.UnSelected();
-        HideAllSelector();
-        if (m_levelEditorMaschine.SetTool(LevelEditorTool.RectBrush))
+        if (m_levelTextSelector.style.display == DisplayStyle.Flex)
         {
-            m_layerSelector.style.display = DisplayStyle.Flex;
-            m_tileSelector.style.display = DisplayStyle.Flex;
+            HideAllSelector();
+        }
+        else
+        {
+            HideAllSelector();
+            m_levelTextSelector.style.display = DisplayStyle.Flex;
         }
     }
     private void loadTilesInSelector(bool forground)
@@ -154,5 +190,6 @@ public class EditorToolsInterfaceController : MonoBehaviour
         m_tileSelector.style.display = DisplayStyle.None;
         m_robotSelector.style.display = DisplayStyle.None;
         m_robotPropertiesSelector.style.display = DisplayStyle.None;
+        m_levelTextSelector.style.display = DisplayStyle.None;
     }
 }

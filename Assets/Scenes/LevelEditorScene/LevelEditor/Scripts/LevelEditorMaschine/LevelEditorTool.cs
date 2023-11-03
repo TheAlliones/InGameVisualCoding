@@ -2,6 +2,5 @@
 {
     None,
     PaintBrush,
-    Eraser,
-    RectBrush
+    Eraser
 }

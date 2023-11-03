@@ -1,0 +1,5 @@
+-Bohrer *
+-Bombe
+-Taster *
+-Hände
+-Farbsensor*

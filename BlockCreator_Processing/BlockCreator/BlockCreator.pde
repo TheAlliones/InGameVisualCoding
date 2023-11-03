@@ -35,18 +35,16 @@ PImage Carry_Right_None;
 PGraphics block;
 
 void init() {
-  Name = "Random";
-  ComponentName = "";
-  type = BlockType.Number;
+  Name = "SetState";
+  ComponentName = "LED";
+  type = BlockType.Component;
 
-  leftCarry = false;
-  rightCarry = false;
+  leftCarry = true;
+  rightCarry = true;
 
   //inputs.add(new Connector("",ConnectorType.));
   //outputs.add(new Connector("",ConnectorType.));
-  inputs.add(new Connector("From",ConnectorType.Number));
-  inputs.add(new Connector("To",ConnectorType.Number));
-  outputs.add(new Connector("Value",ConnectorType.Number));
+  inputs.add(new Connector("ON/OFF",ConnectorType.Bool));
   connectionSize = 20;
   midDistance = 70;
   Connectionpadding = 15;
