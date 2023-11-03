@@ -1,7 +1,0 @@
-<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
-    <ui:VisualElement name="ConsolMessage" style="flex-direction: row; justify-content: flex-start; background-color: rgba(72, 72, 72, 0.67); border-top-left-radius: 16px; border-bottom-left-radius: 16px; border-top-right-radius: 16px; border-bottom-right-radius: 16px; margin-left: 2px; margin-right: 2px; margin-top: 1px; margin-bottom: 1px;">
-        <ui:Label text="[10:32]" display-tooltip-when-elided="true" name="Time" style="margin-left: 10px; -unity-font-style: bold; color: rgba(255, 255, 255, 255);" />
-        <ui:Label text="StorageCleaner:" display-tooltip-when-elided="true" name="Author" style="margin-left: 0; margin-right: 0; -unity-font-style: normal; color: rgba(255, 255, 255, 255);" />
-        <ui:Label text="Faild to Execute Task" display-tooltip-when-elided="true" name="Message" style="-unity-font-style: italic; color: rgba(255, 255, 255, 255);" />
-    </ui:VisualElement>
-</ui:UXML>
