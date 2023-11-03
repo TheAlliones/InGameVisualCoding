@@ -8,7 +8,6 @@ namespace VisualScripting
     public abstract class Expression
     {
         public bool m_finsihed;
-        private Data[] mc_getEvaluatedData_data;
 
         protected Programm m_programm;
         private int[] m_following;
@@ -16,9 +15,9 @@ namespace VisualScripting
         private int[] m_inputs_ind;
 
         protected Data[] m_evaluatedData;
-        protected bool m_newevaluate = true;
         protected int m_executionticks = 0;
-        protected Data mc_getData_data;
+        protected bool m_newEvaluating = true;
+        protected bool m_delayedExecute = false;
 
 
         public void setup(Programm programm,string[] inputs, int[] following, Data[] addData)
@@ -44,22 +43,75 @@ namespace VisualScripting
             setupAddData(addData);
         }
 
-        public IEnumerator GetExecutedData()
+        public void Execute()
+        {
+            m_finsihed = false;
+            if (m_delayedExecute)
+            {
+                Utils.monoBehaviour.StartCoroutine(executeDelayed());
+            }
+            else
+            {
+                execute();
+                ExecuteFollowing(0);
+            }
+        }
+
+        public void ExecuteFollowing(int index)
+        {
+            if(m_executionticks > 0 && index == 0)
+            {
+                Utils.monoBehaviour.StartCoroutine(ExecuteFollowingDelay(index, true));
+            }
+            else
+            {
+                ExecuteFollowingNoDelay(index);
+                m_finsihed = true;
+            }
+        }
+        public void ExecuteFollowingNoDelay(int index)
+        {
+            if (m_following.Length > index)
+            {
+                if (m_following[index] != -1)
+                {
+                    m_programm.getExpression(m_following[index]).Execute();
+                }
+            }
+        }
+        public IEnumerator ExecuteFollowingDelay(int index, bool setFinished)
+        {
+            int lastTick = LevelExecuter.ACTIVE_TICK;
+            m_programm.m_isWaiting = true;
+            yield return new WaitUntil(() => LevelExecuter.WaitTicks(lastTick, m_executionticks));
+            m_programm.m_isWaiting = false;
+            m_programm.setWaited();
+            if (m_following.Length > index && m_following[index] != -1)
+            {
+                m_programm.getExpression(m_following[index]).Execute();
+            }
+            if (setFinished)
+            {
+                m_finsihed = true;
+            }
+        }
+
+        public Data[] GetExecutedData()
         {
             if (m_evaluatedData == null)
             {
-                if(m_executionticks == 0)
+                if (m_executionticks == 0)
                 {
-                    yield return Utils.monoBehaviour.StartCoroutine(execute());
+                    execute();
                 }
             }
             else
             {
-                if (m_newevaluate)
+                if (m_newEvaluating)
                 {
                     if (m_executionticks == 0)
                     {
-                        yield return Utils.monoBehaviour.StartCoroutine(execute());
+                        execute();
                     }
                 }
             }
@@ -67,79 +119,24 @@ namespace VisualScripting
             {
                 Utils.console.Log(m_programm.m_programmExecuter.m_robot.m_name, "Daten konnten nicht gefunden werden!");
             }
-            mc_getEvaluatedData_data = m_evaluatedData;
+            return m_evaluatedData;
         }
-
-        public IEnumerator Execute()
+        protected Data GetData(int index)
         {
-            m_finsihed = false;
-            m_newevaluate = false;
-            yield return Utils.monoBehaviour.StartCoroutine(execute());
-            yield return Utils.monoBehaviour.StartCoroutine(ExecuteFollowing(0));
-            m_finsihed = true;
-        }
-
-        public IEnumerator ExecuteFollowing(int index)
-        {
-            if (m_following.Length > index)
-            {
-                if(m_following[index] == -1)
-                {
-                    int lastTick = LevelExecuter.ACTIVE_TICK;
-                    m_programm.m_isWaiting = true;
-                    if (m_executionticks > 0) {
-                        yield return new WaitUntil(() => LevelExecuter.WaitTicks(lastTick, m_executionticks));
-                    }
-                    m_programm.m_isWaiting = false;
-                    if (m_executionticks > 0) m_programm.setWaited();
-                }
-                else
-                {
-                    int lastTick = LevelExecuter.ACTIVE_TICK;
-                    m_programm.m_isWaiting = true;
-                    if (m_executionticks > 0)
-                    {
-                        yield return new WaitUntil(() => LevelExecuter.WaitTicks(lastTick, m_executionticks));
-                    }
-                    m_programm.m_isWaiting = false;
-                    if (m_executionticks > 0) m_programm.setWaited();
-                    yield return Utils.monoBehaviour.StartCoroutine(m_programm.getExpression(m_following[index]).Execute());
-                }
-            }
-            else
-            {
-                int lastTick = LevelExecuter.ACTIVE_TICK;
-                m_programm.m_isWaiting = true;
-                if (m_executionticks > 0)
-                {
-                    yield return new WaitUntil(() => LevelExecuter.WaitTicks(lastTick, m_executionticks));
-                }
-                m_programm.m_isWaiting = false;
-                if (m_executionticks > 0) m_programm.setWaited();
-            }
-        }
-
-        protected IEnumerator GetData(int index)
-        {
-            mc_getData_data = null;
-            if (m_inputs_exp[index] == -1)
-            {
-                yield return null;
-            }
-            else
+            if (m_inputs_exp.Length > index && m_inputs_exp[index] != -1)
             {
                 Expression e = m_programm.getExpression(m_inputs_exp[index]);
-                yield return Utils.monoBehaviour.StartCoroutine(e.GetExecutedData());
-                if(e.mc_getEvaluatedData_data != null)
+                Data[] executedData = e.GetExecutedData();
+                if (e.mc_getEvaluatedData_data != null)
                 {
-                    mc_getData_data = e.mc_getEvaluatedData_data[m_inputs_ind[index]];
+                    return executedData[m_inputs_ind[index]];
                 }
             }
+            return null;
         }
-        protected abstract IEnumerator execute();
-        protected virtual void setupAddData(Data[] addData)
-        {
+        protected virtual void execute() { }
+        protected virtual IEnumerator executeDelayed() { yield return null; }
+        protected virtual void setupAddData(Data[] addData) { }
 
-        }
     }
 }

@@ -8,10 +8,9 @@ namespace VisualScripting
         {
             m_executionticks = 1;
         }
-        protected override IEnumerator execute()
+        protected override void execute()
         {
             m_programm.m_programmExecuter.m_robot.m_cmanager.executeMethodInComponentS("Wheels", "Backward", null);
-            yield return null;
         }
     }
 }

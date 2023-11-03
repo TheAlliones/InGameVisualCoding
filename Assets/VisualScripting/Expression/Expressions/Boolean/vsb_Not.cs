@@ -4,11 +4,10 @@ namespace VisualScripting
 {
     public class vsb_Not : Expression
     {
-        protected override IEnumerator execute()
+        protected override void execute()
         {
             m_evaluatedData = new Data[1];
-            yield return Utils.monoBehaviour.StartCoroutine(GetData(0));
-            bool b = Boolean.fromData(mc_getData_data).getValue();
+            bool b = Boolean.fromData(GetData(0)).getValue();
             m_evaluatedData[0] = new Boolean(!b);
         }
     }

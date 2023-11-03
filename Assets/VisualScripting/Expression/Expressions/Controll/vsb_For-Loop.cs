@@ -5,20 +5,22 @@ namespace VisualScripting
 {
     public class vsb_For_Loop : Expression
     {
+        public vsb_For_Loop() 
+        {
+            m_newEvaluating = false;
+        }
 
-        protected override IEnumerator execute()
+        protected override void execute()
         {
             m_evaluatedData = new Data[1];
-            yield return Utils.monoBehaviour.StartCoroutine(GetData(0));
-            int from = (int) Number.fromData(mc_getData_data).getValue();
-            yield return Utils.monoBehaviour.StartCoroutine(GetData(1));
-            int to = (int)Number.fromData(mc_getData_data).getValue();
+            int from = (int) Number.fromData(GetData(0)).getValue();
+            int to = (int)Number.fromData(GetData(1)).getValue();
             if(to > from)
             {
                 for (int i = from; i < to; i++)
                 {
                     m_evaluatedData[0] = new Number(i);
-                    yield return Utils.monoBehaviour.StartCoroutine(ExecuteFollowing(1));
+                    ExecuteFollowing(1);
                 }
             }
             else if(from > to)
@@ -26,7 +28,7 @@ namespace VisualScripting
                 for (int i = from; i > to; i--)
                 {
                     m_evaluatedData[0] = new Number(i);
-                    yield return Utils.monoBehaviour.StartCoroutine(ExecuteFollowing(1));
+                    ExecuteFollowing(1);
                 }
             }
         }
