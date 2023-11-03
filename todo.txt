@@ -1,0 +1,8 @@
+-Bohrer *
+-Bombe
+-Taster *
+-Hände
+
+-rechtschreibung *
+- Quit Button * 
+- Back Button * 

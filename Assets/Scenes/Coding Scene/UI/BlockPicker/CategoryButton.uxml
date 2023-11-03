@@ -1,0 +1,5 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <ui:VisualElement name="root">
+        <ui:Button text="Category" display-tooltip-when-elided="true" enable-rich-text="false" name="CategroyButton" class="CategoryButton" style="flex-grow: 0; width: 100px; color: rgb(211, 211, 211); background-color: rgb(135, 0, 0); border-left-color: rgb(0, 0, 0); border-right-color: rgb(0, 0, 0); border-top-color: rgb(0, 0, 0); border-bottom-color: rgb(0, 0, 0); height: 32px;" />
+    </ui:VisualElement>
+</ui:UXML>
