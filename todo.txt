@@ -2,4 +2,7 @@
 -Bombe
 -Taster *
 -Hände
--Farbsensor*
+
+-rechtschreibung *
+- Quit Button * 
+- Back Button * 

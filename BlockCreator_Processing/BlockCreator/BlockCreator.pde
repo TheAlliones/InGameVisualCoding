@@ -35,8 +35,8 @@ PImage Carry_Right_None;
 PGraphics block;
 
 void init() {
-  Name = "SetState";
-  ComponentName = "LED";
+  Name = "IsMarked";
+  ComponentName = "ColorSensor";
   type = BlockType.Component;
 
   leftCarry = true;
@@ -44,7 +44,7 @@ void init() {
 
   //inputs.add(new Connector("",ConnectorType.));
   //outputs.add(new Connector("",ConnectorType.));
-  inputs.add(new Connector("ON/OFF",ConnectorType.Bool));
+  outputs.add(new Connector("Marked",ConnectorType.Bool));
   connectionSize = 20;
   midDistance = 70;
   Connectionpadding = 15;

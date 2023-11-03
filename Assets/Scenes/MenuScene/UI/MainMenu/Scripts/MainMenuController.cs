@@ -28,6 +28,8 @@ public class MainMenuController : MonoBehaviour
         {
             Directory.CreateDirectory(Application.persistentDataPath + "/Levels");
         }
+        Application.targetFrameRate = 60;
+
     }
 
     private void PlayClicked()

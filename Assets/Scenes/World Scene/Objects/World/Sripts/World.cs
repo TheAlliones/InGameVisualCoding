@@ -15,6 +15,11 @@ public class World : MonoBehaviour
         Utils.world = this;
     }
 
+    public TileBase GetTileInBackground(Vector3Int position)
+    {
+        return m_background.GetTile(position);
+    }
+
     public bool isFreeInForground(int x, int y)
     {
         Vector3Int tilePosition = new Vector3Int(x, y, 0);

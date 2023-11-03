@@ -30,7 +30,7 @@ public class LED : RobotComponent
     {
         switch (method)
         {
-            case "Toggel":
+            case "Toggle":
                 off = !off;
                 if (off)
                 {

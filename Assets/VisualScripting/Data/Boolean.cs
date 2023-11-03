@@ -1,4 +1,6 @@
-﻿namespace VisualScripting
+﻿using System;
+
+namespace VisualScripting
 {
     public class Boolean : Data
     {
@@ -8,7 +10,14 @@
             {
                 return defaultBoolean();
             }
-            return (Boolean)d;
+            try
+            {
+                return (Boolean)d;
+            }
+            catch (InvalidCastException)
+            {
+                return defaultBoolean();
+            }
         }
         public static Boolean defaultBoolean()
         {

@@ -149,8 +149,14 @@ namespace VisualScripting
                 case "LED_SetState":
                     m_expression.Add(new vsb_LED_SetState());
                     break;
-                case "LED_Toggel":
-                    m_expression.Add(new vsb_LED_Toggel());
+                case "LED_Toggle":
+                    m_expression.Add(new vsb_LED_Toggle());
+                    break;
+                case "ColorSensor_GetColor":
+                    m_expression.Add(new vsb_ColorSesor_GetColor());
+                    break;
+                case "ColorSensor_IsMarked":
+                    m_expression.Add(new vsb_ColorSesor_IsMarked());
                     break;
                 default:
                     added = false;
@@ -218,7 +224,7 @@ namespace VisualScripting
             }
             return true;
         }
-        public bool existsEvent(string name)
+        public bool ExistsEvent(string name)
         {
             return m_events.ContainsKey(name);
         }

@@ -50,7 +50,7 @@ public class CameraDrag : MonoBehaviour
         {
             m_isDrag = false;
         }
-        Camera.main.orthographicSize = Mathf.Min(20,Mathf.Max(2,Camera.main.orthographicSize - Input.mouseScrollDelta.y * Mathf.Min(0.1f,0.1f * Camera.main.orthographicSize/5)));
+        Camera.main.orthographicSize = Mathf.Min(20,Mathf.Max(2,Camera.main.orthographicSize - Input.mouseScrollDelta.y * Mathf.Min(0.3f,0.3f * Camera.main.orthographicSize/5)));
     }
 
     private Vector3 GetMousePosition()

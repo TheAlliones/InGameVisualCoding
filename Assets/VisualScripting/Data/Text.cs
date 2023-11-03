@@ -1,4 +1,6 @@
-﻿namespace VisualScripting
+﻿using System;
+
+namespace VisualScripting
 {
     public class Text : Data
     {
@@ -8,7 +10,14 @@
             {
                 return defaultText();
             }
-            return (Text)d;
+            try
+            {
+                return (Text)d;
+            }
+            catch (InvalidCastException)
+            {
+                return defaultText();
+            }
         }
         public static Text defaultText()
         {

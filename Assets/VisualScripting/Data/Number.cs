@@ -1,4 +1,6 @@
-﻿namespace VisualScripting
+﻿using System;
+
+namespace VisualScripting
 {
     public class Number : Data
     {
@@ -7,7 +9,15 @@
             {
                 return defaultNumber();
             }
-            return (Number)d;
+            try
+            {
+                return (Number)d;
+            }
+            catch(InvalidCastException)
+            {
+                return defaultNumber();
+            }
+
         }
         public static Number defaultNumber()
         {

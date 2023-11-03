@@ -130,7 +130,8 @@ public class LevelSelectorController : MonoBehaviour
             loader.LoadLevel(index - m_resourceLevels.Length,m_userLevels[index - m_resourceLevels.Length].m_name, false, true);
             loader.LoadRobot(index - m_resourceLevels.Length, m_userLevels[index - m_resourceLevels.Length].m_name, false);
         }
-
+        yield return new WaitForFixedUpdate();
+        GameObject.Find("UserInterface").GetComponent<UIController>().ShowInfoScreen();
         yield return SceneManager.UnloadSceneAsync("MenuScene");
     }
     private IEnumerator EditLevelRoutine(int index)
