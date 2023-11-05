@@ -46,12 +46,12 @@ public class New_PopUp_Controller : MonoBehaviour
         m_WidthField.RegisterValueChangedCallback(widthchanged);
         m_HeightField.RegisterValueChangedCallback(heightchanged);
         m_backButton = m_root.Q<Button>("Back_Button");
-        m_backButton.RegisterCallback<ClickEvent>(evt => BackToMenu());
+        m_backButton.RegisterCallback<ClickEvent>(evt => BackToMenue());
     }
-    private void BackToMenu()
+    private void BackToMenue()
     {
         Destroy(GameObject.Find("WorldManager"));
-        SceneManager.LoadScene("MenuScene");
+        SceneManager.LoadScene("MenueScene");
     }
 
     private void widthchanged(ChangeEvent<string> evt)

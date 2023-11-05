@@ -56,7 +56,7 @@ public class UIController : MonoBehaviour
     {
         LevelExecuter.Instance.StopLevel();
         Destroy(GameObject.Find("WorldManager"));
-        SceneManager.LoadScene("MenuScene");
+        SceneManager.LoadScene("MenueScene");
     }
     private void OnSliderChange(ChangeEvent<float> evt)
     {

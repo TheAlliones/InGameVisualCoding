@@ -158,6 +158,12 @@ namespace VisualScripting
                 case "ColorSensor_IsMarked":
                     m_expression.Add(new vsb_ColorSesor_IsMarked());
                     break;
+                case "ConsoleContains":
+                    m_expression.Add(new vsb_ConsoleContains());
+                    break;
+                case "ComponentActivated":
+                    m_expression.Add(new vsb_ComponentActivated());
+                    break;
                 default:
                     added = false;
                     break;
@@ -174,7 +180,14 @@ namespace VisualScripting
         }
         public void setupExpression(int index,string[] inputs, int[] following, Data[] addData)
         {
-            m_expression[index].setup(this,inputs, following, addData);
+            if(index >= m_expression.Count)
+            {
+                Utils.console.Log(m_programmExecuter.m_robot.name, "Failed load Programm!");
+            }
+            else
+            {
+                m_expression[index].setup(this, inputs, following, addData);
+            }
         }
         public Expression getExpression(int index)
         {

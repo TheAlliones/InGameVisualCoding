@@ -1,4 +1,5 @@
 color type;
+color textColor;
 String Name;
 String ComponentName;
 ArrayList<Connector> inputs;
@@ -34,17 +35,19 @@ PImage Carry_Right_None;
 
 PGraphics block;
 
+
 void init() {
-  Name = "IsMarked";
+  Name = "IsTarget";
   ComponentName = "ColorSensor";
   type = BlockType.Component;
+  textColor = TextColor.Bright;
 
   leftCarry = true;
   rightCarry = true;
 
   //inputs.add(new Connector("",ConnectorType.));
   //outputs.add(new Connector("",ConnectorType.));
-  outputs.add(new Connector("Marked",ConnectorType.Bool));
+  outputs.add(new Connector("OnTarget",ConnectorType.Bool));
   connectionSize = 20;
   midDistance = 70;
   Connectionpadding = 15;
@@ -88,7 +91,7 @@ void draw() {
   block.image(Top_Right, ofx+block_Width+Top_Right.width, ofy);
   Top_Mid.resize(block_Width, Top_Mid.height);
   block.image(Top_Mid, ofx+Top_Left.width, ofy);
-  block.fill(#D3D3D3);
+  block.fill(textColor);
   block.textSize(nameSize);
   block.textAlign(LEFT, CENTER);
   block.text(Name, ofx+Top_Left.width+Namepadding, ofy+91/2);

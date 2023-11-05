@@ -260,7 +260,10 @@ public class Converter : MonoBehaviour
                     addData[ja] = new Boolean(addBooleans[d].m_value);
                     ja++;
                 }
-                programm.setupExpression(indextable[i], inputs.ToArray(), following.ToArray(), addData);
+                if(indextable[i] > -1)
+                {
+                    programm.setupExpression(indextable[i], inputs.ToArray(), following.ToArray(), addData);
+                }
             }
             else
             {

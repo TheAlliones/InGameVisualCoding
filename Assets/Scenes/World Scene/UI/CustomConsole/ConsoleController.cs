@@ -14,6 +14,7 @@ public class ConsoleController : MonoBehaviour
     private Button m_clearButton;
 
     public VisualTreeAsset m_consoleMessage;
+    private List<string> messages = new List<string>();
 
     void Start()
     {
@@ -43,5 +44,11 @@ public class ConsoleController : MonoBehaviour
         cauthor.text = author + ":";
         cmessage.text = message;
         m_consolMessageContainer.Add(conmessage);
+        messages.Add(message);
+    }
+
+    public bool ContainsText(string text)
+    {
+        return messages.Contains(text);
     }
 }

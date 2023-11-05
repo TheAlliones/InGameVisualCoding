@@ -17,6 +17,11 @@ static class ConnectorType{
   static color Bool = #7A160B;
   static color Text = #DDF018;
 }
+
+static class TextColor{
+  static color Bright = #D3D3D3;
+  static color Dark = #000000;
+}
   
   
   

@@ -44,7 +44,7 @@
 
 .Controll_Button:active {
     color: rgb(60, 60, 60);
-    -unity-font-style: bold;
+    -unity-font-style: normal;
 }
 
 .dropdown > VisualElement > PopupTextElement {

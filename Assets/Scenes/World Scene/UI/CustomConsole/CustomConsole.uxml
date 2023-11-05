@@ -1,8 +1,9 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xsi="http://www.w3.org/2001/XMLSchema-instance" engine="UnityEngine.UIElements" editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/Scenes/World%20Scene/UI/WorldStyle.uss?fileID=7433441132597879392&amp;guid=9e53d6c47302a4643a6f857f10c43d72&amp;type=3#WorldStyle" />
     <ui:VisualElement name="Screen" picking-mode="Ignore" style="flex-direction: column; flex-grow: 1; background-color: rgba(65, 65, 65, 0.43); border-left-color: rgba(0, 0, 0, 0.68); border-right-color: rgba(0, 0, 0, 0.68); border-top-color: rgba(0, 0, 0, 0.68); border-bottom-color: rgba(0, 0, 0, 0.68); border-left-width: 6px; border-right-width: 6px; border-top-width: 6px; border-bottom-width: 6px; border-top-left-radius: 15px; border-bottom-left-radius: 0; border-top-right-radius: 15px; border-bottom-right-radius: 15px;">
         <ui:ScrollView scroll-deceleration-rate="3" elasticity="0,1" name="ConsolMessageContainer" style="flex-direction: column-reverse; flex-grow: 1; flex-basis: 89%;" />
         <ui:VisualElement style="background-color: rgb(82, 82, 82); flex-direction: row-reverse; flex-basis: 50px; flex-shrink: 1; justify-content: space-between; align-items: center;">
-            <ui:Button text="Clear" display-tooltip-when-elided="true" name="Clear_Button" style="height: 40px; margin-left: 0; margin-right: 5px; margin-top: 0; margin-bottom: 0; padding-left: 12px; padding-right: 12px; padding-top: 3px; padding-bottom: 3px;" />
+            <ui:Button text="Clear" display-tooltip-when-elided="true" name="Clear_Button" class="Controll_Button InfoButton" style="height: 40px; margin-left: 0; margin-right: 5px; margin-top: 0; margin-bottom: 0; padding-left: 12px; padding-right: 12px; padding-top: 3px; padding-bottom: 3px; font-size: 14px;" />
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

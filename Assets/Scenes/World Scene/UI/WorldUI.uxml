@@ -76,7 +76,7 @@
             <ui:TextField picking-mode="Ignore" name="SP_NameTextField" style="color: rgb(0, 0, 0); font-size: 20px; -unity-text-align: upper-left; align-items: auto; padding-top: 12px;" />
             <ui:VisualElement name="Bottom" style="flex-direction: row; justify-content: space-around;">
                 <ui:Button text="SAVE" display-tooltip-when-elided="true" name="SP_SaveButton" class="Controll_Button" style="background-color: rgb(75, 75, 75); -unity-font-style: bold; font-size: 18px; width: auto; display: flex;" />
-                <ui:Button text="Override And Save" display-tooltip-when-elided="false" name="SP_SaveOverrideButton" class="Controll_Button" style="background-color: rgb(75, 75, 75); -unity-font-style: bold; font-size: 18px; width: auto; display: flex;" />
+                <ui:Button text="Overwrite And Save" display-tooltip-when-elided="false" name="SP_SaveOverrideButton" class="Controll_Button" style="background-color: rgb(75, 75, 75); -unity-font-style: bold; font-size: 18px; width: auto; display: flex;" />
             </ui:VisualElement>
         </ui:VisualElement>
     </ui:VisualElement>
@@ -98,7 +98,7 @@
         <ui:Label display-tooltip-when-elided="true" name="LevelText" style="width: 50%; font-size: 30px; white-space: normal; -unity-text-align: upper-center; color: rgb(255, 255, 255);" />
         <ui:VisualElement name="Buttons" style="flex-direction: row; width: 60%; justify-content: space-around; align-items: stretch;">
             <ui:Button text="Back To Level" display-tooltip-when-elided="true" name="FailFinLevelButton" class="Controll_Button" style="flex-grow: 1; font-size: 40px; margin-right: 20px; width: auto; color: rgb(40, 40, 40);" />
-            <ui:Button text="Back To Menu" display-tooltip-when-elided="true" name="FailFinMenuButton" class="Controll_Button" style="flex-grow: 1; font-size: 40px; margin-left: 20px; width: auto; color: rgb(40, 40, 40);" />
+            <ui:Button text="Back To Menue" display-tooltip-when-elided="true" name="FailFinMenueButton" class="Controll_Button" style="flex-grow: 1; font-size: 40px; margin-left: 20px; width: auto; color: rgb(40, 40, 40);" />
         </ui:VisualElement>
     </ui:VisualElement>
     <ui:VisualElement name="InfoScreen" style="flex-grow: 1; flex-direction: column; display: none; justify-content: space-between; align-items: center; position: absolute; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(70, 70, 70, 0.92);">

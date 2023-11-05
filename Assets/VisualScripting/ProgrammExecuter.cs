@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Threading;
 using VisualScripting;
 using UnityEngine;
+using System.Linq;
 
 public class ProgrammExecuter
 {
@@ -14,6 +15,7 @@ public class ProgrammExecuter
     private ProgrammState m_state = ProgrammState.Off;
     public Robot m_robot;
     private IEnumerator m_mainLoop;
+    private bool m_isLevelRobot;
 
     public ProgrammExecuter(Robot r)
     {
@@ -30,6 +32,7 @@ public class ProgrammExecuter
     }
     public void Start()
     {
+        m_isLevelRobot = (m_robot.m_components.Length > 0) && (m_robot.m_components[0] == "Level");
         if (m_running)
         {
             return;
@@ -94,6 +97,10 @@ public class ProgrammExecuter
                 m_programm.m_isWaiting = true;
                 yield return new WaitUntil(() => LevelExecuter.WaitTicks(lastTick, 1));
                 m_programm.m_isWaiting = false;
+                if(!m_isLevelRobot)
+                {
+                    Stop();
+                }
             }
             
         }

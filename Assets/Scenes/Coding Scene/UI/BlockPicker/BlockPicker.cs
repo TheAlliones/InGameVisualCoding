@@ -107,6 +107,7 @@ public class BlockPicker : MonoBehaviour
         Button pB = pButton.Q<Button>("CategroyButton");
         pB.style.backgroundColor = m_categories[index].m_color;
         pB.text = m_categories[index].m_name;
+        pB.style.color = m_categories[index].m_textColor;
         pB.RegisterCallback<ClickEvent>(evt => loadSubCategory(index));
         if(m_categories[index].m_left)
         {
@@ -141,6 +142,7 @@ public class BlockPicker : MonoBehaviour
         Button pB = pButton.Q<Button>("CategroyButton");
         pB.text = m_categories[index].m_subCategories[indexSub].m_name;
         pB.style.backgroundColor = m_categories[index].m_color;
+        pB.style.color = m_categories[index].m_textColor;
         pB.RegisterCallback<ClickEvent>(evt => loadSubCategoryBlocks(index, indexSub));
         if (m_categories[index].m_left)
         {

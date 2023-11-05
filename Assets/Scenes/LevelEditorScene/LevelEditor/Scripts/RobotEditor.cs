@@ -177,7 +177,8 @@ public class RobotEditor : MonoBehaviour
     }
     private void changeTag(ChangeEvent<string> evt)
     {
-        if (m_activePosition == -1) return;
+        if(m_activePosition < 0 || m_activePosition > m_positions.Count -1) m_activePosition = 0;
+        if (m_positions.Count == 0) return;
         m_propertiesDic[m_positions[m_activePosition]] = evt.newValue;
     }
 

@@ -460,13 +460,17 @@ MonoBehaviour:
   - m_name: Set
     m_gameObject: {fileID: 5599311819244147304, guid: 731777125525415498eef593a0e4a8ce, type: 3}
   - m_name: LED_Toggle
-    m_gameObject: {fileID: 3424237587331675901, guid: 12f732e57648eb84b880e885af472dd5, type: 3}
+    m_gameObject: {fileID: 3424237587331675901, guid: cca91d0e61cc5064b96f671a444fdf94, type: 3}
   - m_name: LED_SetState
     m_gameObject: {fileID: 3952045370025285844, guid: 03a5126c1d4c37b47969a5d908b3b8f8, type: 3}
   - m_name: ColorSensor_GetColor
     m_gameObject: {fileID: 4527829702994180206, guid: d56c96e615a8ca44d96656302763cd64, type: 3}
   - m_name: ColorSensor_IsMarked
     m_gameObject: {fileID: 4839489049556958390, guid: 230621e0021cf2c42b1a0fc1e54ee0bf, type: 3}
+  - m_name: ConsoleContains
+    m_gameObject: {fileID: 7857186869264022649, guid: 38f0dca47780a114fa706930e80ddc2b, type: 3}
+  - m_name: ComponentActivated
+    m_gameObject: {fileID: 6526901838950799007, guid: b69922de4b1445646be2e39358ba4379, type: 3}
   compiler: {fileID: 1912871662}
 --- !u!114 &1152367061
 MonoBehaviour:
@@ -560,6 +564,7 @@ MonoBehaviour:
   m_categories:
   - m_name: Numbers
     m_color: {r: 0, g: 0.49803922, b: 0.27450982, a: 1}
+    m_textColor: {r: 1, g: 1, b: 1, a: 1}
     m_subCategories:
     - m_name: NumberData
       m_codeBlocks:
@@ -595,6 +600,7 @@ MonoBehaviour:
     m_left: 1
   - m_name: Logic
     m_color: {r: 0.47843137, g: 0.08627451, b: 0.043137256, a: 1}
+    m_textColor: {r: 1, g: 1, b: 1, a: 1}
     m_subCategories:
     - m_name: BooleanData
       m_codeBlocks:
@@ -631,11 +637,12 @@ MonoBehaviour:
       - m_name: OnTarget
         m_image: {fileID: 2800000, guid: 775529613606882408f295dfeea58383, type: 3}
         m_flag: 
-      m_flag: 
+      m_flag: Debug
     m_flag: 
     m_left: 1
   - m_name: Text
     m_color: {r: 0.8666667, g: 0.9411765, b: 0.09411765, a: 1}
+    m_textColor: {r: 0, g: 0, b: 0, a: 1}
     m_subCategories:
     - m_name: TextData
       m_codeBlocks:
@@ -656,6 +663,7 @@ MonoBehaviour:
     m_left: 1
   - m_name: Variable
     m_color: {r: 0.8980392, g: 0.019607844, b: 1, a: 1}
+    m_textColor: {r: 1, g: 1, b: 1, a: 1}
     m_subCategories:
     - m_name: Getter
       m_codeBlocks:
@@ -679,6 +687,7 @@ MonoBehaviour:
     m_left: 1
   - m_name: Debug
     m_color: {r: 0.5058824, g: 0.4117647, b: 0.039215688, a: 1}
+    m_textColor: {r: 1, g: 1, b: 1, a: 1}
     m_subCategories:
     - m_name: Console
       m_codeBlocks:
@@ -690,6 +699,7 @@ MonoBehaviour:
     m_left: 0
   - m_name: Controll
     m_color: {r: 0.4862745, g: 0.4862745, b: 0.4862745, a: 1}
+    m_textColor: {r: 1, g: 1, b: 1, a: 1}
     m_subCategories:
     - m_name: Conditions
       m_codeBlocks:
@@ -712,7 +722,7 @@ MonoBehaviour:
         m_image: {fileID: 2800000, guid: 89ac76178a34f854fb73764dac025194, type: 3}
         m_flag: 
       m_flag: 
-    - m_name: Sequence
+    - m_name: Timing
       m_codeBlocks:
       - m_name: Delay
         m_image: {fileID: 2800000, guid: cb6e7da93115d0744bcd356b7678878d, type: 3}
@@ -722,6 +732,7 @@ MonoBehaviour:
     m_left: 0
   - m_name: Events
     m_color: {r: 0.019607844, g: 1, b: 0.9411765, a: 1}
+    m_textColor: {r: 0, g: 0, b: 0, a: 1}
     m_subCategories:
     - m_name: BaseEvents
       m_codeBlocks:
@@ -735,7 +746,7 @@ MonoBehaviour:
         m_image: {fileID: 2800000, guid: 2082b752a96f9274d9785d7f7075cde5, type: 3}
         m_flag: 
       m_flag: 
-    - m_name: Event Calls
+    - m_name: EventCalls
       m_codeBlocks:
       - m_name: Stop
         m_image: {fileID: 2800000, guid: 9f9cf8cfe5477f040a254d38daf067a4, type: 3}
@@ -745,8 +756,9 @@ MonoBehaviour:
     m_left: 0
   - m_name: Components
     m_color: {r: 0.6509804, g: 0.050980393, b: 1, a: 1}
+    m_textColor: {r: 1, g: 1, b: 1, a: 1}
     m_subCategories:
-    - m_name: Movment
+    - m_name: Movement
       m_codeBlocks:
       - m_name: OmniDirectionalWheels_Move
         m_image: {fileID: 2800000, guid: c12a14f7884bcf94d8c590761f7d2660, type: 3}
@@ -792,14 +804,15 @@ MonoBehaviour:
     m_left: 0
   - m_name: Level
     m_color: {r: 0.010590963, g: 0.3207547, b: 0.03667263, a: 1}
+    m_textColor: {r: 1, g: 1, b: 1, a: 1}
     m_subCategories:
     - m_name: Events
       m_codeBlocks:
       - m_name: LevelFinished
-        m_image: {fileID: 2800000, guid: 02f59a6bca1b642448638972a4f63c76, type: 3}
+        m_image: {fileID: 2800000, guid: 02b009370e45a934b92729975b6463b8, type: 3}
         m_flag: 
       - m_name: LevelFailed
-        m_image: {fileID: 2800000, guid: a705f073ed337214fac97da8a0552668, type: 3}
+        m_image: {fileID: 2800000, guid: 62dbce0e77c62e64c9e670bb3212f785, type: 3}
         m_flag: 
       m_flag: 
     - m_name: Robot
@@ -810,6 +823,9 @@ MonoBehaviour:
       - m_name: RobotPosition
         m_image: {fileID: 2800000, guid: 99e38074464a4db4eb8347d862dfe406, type: 3}
         m_flag: 
+      - m_name: ComponentActivated
+        m_image: {fileID: 2800000, guid: 3c982cca4994da54d94bb3ee322a97d6, type: 3}
+        m_flag: 
       m_flag: 
     - m_name: Map
       m_codeBlocks:
@@ -818,6 +834,9 @@ MonoBehaviour:
         m_flag: 
       - m_name: SetTile
         m_image: {fileID: 2800000, guid: 17be37808fd521c4384d716d1c541833, type: 3}
+        m_flag: 
+      - m_name: ConsoleContains
+        m_image: {fileID: 2800000, guid: 8aa1edcdce38b94489d8a834de84bca1, type: 3}
         m_flag: 
       m_flag: 
     m_flag: Level

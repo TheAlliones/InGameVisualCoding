@@ -13,7 +13,7 @@ public class FailFinController : MonoBehaviour
     private Label m_failedLabel;
     private Label m_levelText;
     private Button m_levelButton;
-    private Button m_menuButton;
+    private Button m_menueButton;
     private void Start()
     {
         Instance = this;
@@ -26,8 +26,8 @@ public class FailFinController : MonoBehaviour
         m_failedLabel.style.display = DisplayStyle.None;
         m_levelButton = m_screen.Q<Button>("FailFinLevelButton");
         m_levelButton.clicked += CloseScreen;
-        m_menuButton = m_screen.Q<Button>("FailFinMenuButton");
-        m_menuButton.clicked += BackToMenu;
+        m_menueButton = m_screen.Q<Button>("FailFinMenueButton");
+        m_menueButton.clicked += BackToMenue;
         m_levelText = m_screen.Q<Label>("LevelText");
     }
     
@@ -36,23 +36,27 @@ public class FailFinController : MonoBehaviour
         m_screen.style.display = DisplayStyle.Flex;
         m_finishedLabel.style.display = DisplayStyle.None;
         m_failedLabel.style.display = DisplayStyle.Flex;
+        m_levelText.style.display = DisplayStyle.None;
         m_levelText.text = WorldLoader.Instance.m_levelEndText;
+        m_menueButton.style.display = DisplayStyle.None;
     }
     public void LevelFinished()
     {
         m_screen.style.display = DisplayStyle.Flex;
         m_finishedLabel.style.display = DisplayStyle.Flex;
         m_failedLabel.style.display = DisplayStyle.None;
+        m_levelText.style.display = DisplayStyle.Flex;
         m_levelText.text = WorldLoader.Instance.m_levelEndText;
+        m_menueButton.style.display = DisplayStyle.Flex;
     }
     private void CloseScreen()
     {
         m_screen.style.display = DisplayStyle.None;
     }
-    private void BackToMenu()
+    private void BackToMenue()
     {
         LevelExecuter.Instance.StopLevel();
         Destroy(GameObject.Find("WorldManager"));
-        SceneManager.LoadScene("MenuScene");
+        SceneManager.LoadScene("MenueScene");
     }
 }

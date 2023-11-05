@@ -33,6 +33,10 @@ public class Robot : MonoBehaviour
     public void ResetRobot()
     {
         m_executer.resetProgramm();
+        if(m_cmanager != null)
+        {
+            m_cmanager.ResetManager();
+        }
         transform.position = new Vector3(m_startPos.x, m_startPos.y, 0);
         while(m_direction != m_startPos.z) {
             Rotate(1);

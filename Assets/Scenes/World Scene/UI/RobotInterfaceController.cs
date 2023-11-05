@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -220,6 +221,10 @@ public class RobotInterfaceController : MonoBehaviour
             return;
         }
         string filePath = Application.persistentDataPath + "/Robots/" + m_loadDropDown.value + ".dat";
+        if (!File.Exists(filePath))
+        {
+            return;
+        }
         string saveString;
         using (StreamReader reader = new StreamReader(filePath))
         {
@@ -261,93 +266,96 @@ public class RobotInterfaceController : MonoBehaviour
             m_tool3DropDown.value = m_robot.m_components[5];
             UpdateComponentDropDown(5);
         }
-        List<string> l = new List<string>(); ;
-        switch (index)
+        else
         {
-            case 0:
-                if (m_robot.m_components[0] != "None")
-                {
-                    l.Add("None");
-                }
-                foreach(string s in m_movmentComponentsNames)
-                {
-                    if(m_robot.m_components[0] != s)
+            List<string> l = new List<string>(); ;
+            switch (index)
+            {
+                case 0:
+                    if (m_robot.m_components[0] != "None")
                     {
-                        l.Add(s);
+                        l.Add("None");
                     }
-                }
-                m_movmentComponentDropDown.choices = l;
-                break;
-            case 1:
-                if (m_robot.m_components[1] != "None")
-                {
-                    l.Add("None");
-                }
-                foreach (string s in m_sensorComponentsNames)
-                {
-                    if (m_robot.m_components[1] != s && m_robot.m_components[2] != s)
+                    foreach (string s in m_movmentComponentsNames)
                     {
-                        l.Add(s);
+                        if (m_robot.m_components[0] != s)
+                        {
+                            l.Add(s);
+                        }
                     }
-                }
-                m_sensor1DropDown.choices = l;
-                break;
-            case 2:
-                if (m_robot.m_components[2] != "None")
-                {
-                    l.Add("None");
-                }
-                foreach (string s in m_sensorComponentsNames)
-                {
-                    if (m_robot.m_components[1] != s && m_robot.m_components[2] != s)
+                    m_movmentComponentDropDown.choices = l;
+                    break;
+                case 1:
+                    if (m_robot.m_components[1] != "None")
                     {
-                        l.Add(s);
+                        l.Add("None");
                     }
-                }
-                m_sensor2DropDown.choices = l;
-                break;
-            case 3:
-                if (m_robot.m_components[3] != "None")
-                {
-                    l.Add("None");
-                }
-                foreach (string s in m_toolComponentsNames)
-                {
-                    if (m_robot.m_components[3] != s && m_robot.m_components[4] != s && m_robot.m_components[5] != s)
+                    foreach (string s in m_sensorComponentsNames)
                     {
-                        l.Add(s);
+                        if (m_robot.m_components[1] != s && m_robot.m_components[2] != s)
+                        {
+                            l.Add(s);
+                        }
                     }
-                }
-                m_tool1DropDown.choices = l;
-                break;
-            case 4:
-                if (m_robot.m_components[4] != "None")
-                {
-                    l.Add("None");
-                }
-                foreach (string s in m_toolComponentsNames)
-                {
-                    if (m_robot.m_components[3] != s && m_robot.m_components[4] != s && m_robot.m_components[5] != s)
+                    m_sensor1DropDown.choices = l;
+                    break;
+                case 2:
+                    if (m_robot.m_components[2] != "None")
                     {
-                        l.Add(s);
+                        l.Add("None");
                     }
-                }
-                m_tool2DropDown.choices = l;
-                break;
-            case 5:
-                if (m_robot.m_components[5] != "None")
-                {
-                    l.Add("None");
-                }
-                foreach (string s in m_toolComponentsNames)
-                {
-                    if (m_robot.m_components[3] != s && m_robot.m_components[4] != s && m_robot.m_components[5] != s)
+                    foreach (string s in m_sensorComponentsNames)
                     {
-                        l.Add(s);
+                        if (m_robot.m_components[1] != s && m_robot.m_components[2] != s)
+                        {
+                            l.Add(s);
+                        }
                     }
-                }
-                m_tool3DropDown.choices = l;
-                break;
+                    m_sensor2DropDown.choices = l;
+                    break;
+                case 3:
+                    if (m_robot.m_components[3] != "None")
+                    {
+                        l.Add("None");
+                    }
+                    foreach (string s in m_toolComponentsNames)
+                    {
+                        if (m_robot.m_components[3] != s && m_robot.m_components[4] != s && m_robot.m_components[5] != s)
+                        {
+                            l.Add(s);
+                        }
+                    }
+                    m_tool1DropDown.choices = l;
+                    break;
+                case 4:
+                    if (m_robot.m_components[4] != "None")
+                    {
+                        l.Add("None");
+                    }
+                    foreach (string s in m_toolComponentsNames)
+                    {
+                        if (m_robot.m_components[3] != s && m_robot.m_components[4] != s && m_robot.m_components[5] != s)
+                        {
+                            l.Add(s);
+                        }
+                    }
+                    m_tool2DropDown.choices = l;
+                    break;
+                case 5:
+                    if (m_robot.m_components[5] != "None")
+                    {
+                        l.Add("None");
+                    }
+                    foreach (string s in m_toolComponentsNames)
+                    {
+                        if (m_robot.m_components[3] != s && m_robot.m_components[4] != s && m_robot.m_components[5] != s)
+                        {
+                            l.Add(s);
+                        }
+                    }
+                    m_tool3DropDown.choices = l;
+                    break;
+            }
         }
     }
     private void UpdateRobotComponents(int index, string newvalue)
@@ -367,5 +375,6 @@ public class RobotInterfaceController : MonoBehaviour
                 Instantiate(c, robotComponentTransform);
             }
         }
+        UpdateComponentDropDown(-1);
     }
 }
