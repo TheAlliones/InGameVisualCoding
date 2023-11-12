@@ -6,18 +6,18 @@ namespace VisualScripting
     public class vsb_Branch : Expression
     {
 
-        protected override IEnumerator execute()
+        protected override void execute()
         {
             m_evaluatedData = new Data[0];
-            yield return Utils.monoBehaviour.StartCoroutine(GetData(0));
+            GetData(0);
             bool b = Boolean.fromData(mc_getData_data).getValue();
             if (b)
             {
-                yield return Utils.monoBehaviour.StartCoroutine(ExecuteFollowing(1));
+                ExecuteFollowing(1);
             }
             else
             {
-                yield return Utils.monoBehaviour.StartCoroutine(ExecuteFollowing(2));
+                ExecuteFollowing(2);
             }
         }
     }

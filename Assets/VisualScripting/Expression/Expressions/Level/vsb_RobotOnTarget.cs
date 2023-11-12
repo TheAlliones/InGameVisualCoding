@@ -5,10 +5,10 @@ namespace VisualScripting
 {
     public class vsb_RobotOnTarget : Expression
     {
-        protected override IEnumerator execute()
+        protected override void execute()
         {
             m_evaluatedData = new Data[1];
-            yield return Utils.monoBehaviour.StartCoroutine(GetData(0));
+            GetData(0);
             string tag = Text.fromData(mc_getData_data).getValue();
             Robot[] rs = RobotManager.Instance.FindRobotByTag(tag);
             bool onTarget = true;

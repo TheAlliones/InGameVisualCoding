@@ -12,11 +12,11 @@ namespace VisualScripting
         }
 
 
-        protected override IEnumerator execute()
+        protected override void execute()
         {
             m_evaluatedData = new Data[1];
             m_evaluatedData[0] = m_text;
-            yield return null;
+            
         }
     }
 }

@@ -5,11 +5,11 @@ namespace VisualScripting
 {
     public class vsb_LevelFailed : Expression
     {
-        protected override IEnumerator execute()
+        protected override void execute()
         {
             FailFinController.Instance.LevelFailed();
             LevelExecuter.Instance.StopLevel();
-            yield return null;
+            
         }
     }
 }

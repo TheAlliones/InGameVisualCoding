@@ -4,6 +4,7 @@ using System.Threading;
 using VisualScripting;
 using UnityEngine;
 using System.Linq;
+using System.Security.Permissions;
 
 public class ProgrammExecuter
 {
@@ -14,7 +15,7 @@ public class ProgrammExecuter
     public bool m_running;
     private ProgrammState m_state = ProgrammState.Off;
     public Robot m_robot;
-    private IEnumerator m_mainLoop;
+    private Thread m_mainLoop;
     private bool m_isLevelRobot;
 
     public ProgrammExecuter(Robot r)
@@ -43,28 +44,28 @@ public class ProgrammExecuter
             return;
         }
         m_running = true;
-        m_mainLoop = MainLoop();
-        Utils.monoBehaviour.StartCoroutine(m_mainLoop);
+        m_mainLoop = new Thread(MainLoop);
+        m_mainLoop.Start();
     }
-    IEnumerator MainLoop()
+    private void MainLoop()
     {
         m_state = ProgrammState.Start;
         {
             int lastTick = LevelExecuter.ACTIVE_TICK;
             m_programm.m_isWaiting = true;
-            yield return new WaitUntil(() => LevelExecuter.WaitTicks(lastTick, 1));
+            while(!LevelExecuter.WaitTicks(lastTick, 1));
             m_programm.m_isWaiting = false;
         }
        
         if (m_programm.ExistsEvent("OnStart"))
         {
             m_programm.ExecuteEvent("OnStart");
-            yield return new WaitUntil(() => m_programm.isEventFinished("OnStart"));
+            while (!m_programm.isEventFinished("OnStart"));
             if (!m_programm.hasWaited())
             {
                 int lastTick = LevelExecuter.ACTIVE_TICK;
                 m_programm.m_isWaiting = true;
-                yield return new WaitUntil(() => LevelExecuter.WaitTicks(lastTick, 1));
+                while (!LevelExecuter.WaitTicks(lastTick, 1));
                 m_programm.m_isWaiting = false;
             }
 
@@ -73,7 +74,7 @@ public class ProgrammExecuter
         {
             int lastTick = LevelExecuter.ACTIVE_TICK;
             m_programm.m_isWaiting = true;
-            yield return new WaitUntil(() => LevelExecuter.WaitTicks(lastTick, 1));
+            while (!LevelExecuter.WaitTicks(lastTick, 1));
             m_programm.m_isWaiting = false;
         }
         m_state = ProgrammState.Update;
@@ -82,12 +83,12 @@ public class ProgrammExecuter
             if (m_programm.ExistsEvent("OnUpdate"))
             {
                 m_programm.ExecuteEvent("OnUpdate");
-                yield return new WaitUntil(() => m_programm.isEventFinished("OnUpdate"));
+                while (!m_programm.isEventFinished("OnUpdate"));
                 if (!m_programm.hasWaited())
                 {
                     int lastTick = LevelExecuter.ACTIVE_TICK;
                     m_programm.m_isWaiting = true;
-                    yield return new WaitUntil(() => LevelExecuter.WaitTicks(lastTick, 1));
+                    while (!LevelExecuter.WaitTicks(lastTick, 1));
                     m_programm.m_isWaiting = false;
                 }
             }
@@ -95,7 +96,7 @@ public class ProgrammExecuter
             {
                 int lastTick = LevelExecuter.ACTIVE_TICK;
                 m_programm.m_isWaiting = true;
-                yield return new WaitUntil(() => LevelExecuter.WaitTicks(lastTick, 1));
+                while (!LevelExecuter.WaitTicks(lastTick, 1)) ;
                 m_programm.m_isWaiting = false;
                 if(!m_isLevelRobot)
                 {
@@ -108,11 +109,11 @@ public class ProgrammExecuter
         {
             int lastTick = LevelExecuter.ACTIVE_TICK;
             m_programm.m_isWaiting = true;
-            yield return new WaitUntil(() => LevelExecuter.WaitTicks(lastTick, 1));
+            while (!LevelExecuter.WaitTicks(lastTick, 1)) ;
             m_programm.m_isWaiting = false;
             m_programm.ExecuteEvent("OnStop");
             m_state = ProgrammState.Stop;
-            yield return new WaitUntil(() => m_programm.isEventFinished("OnStop"));
+            while (!m_programm.isEventFinished("OnStop"));
             m_state = ProgrammState.Off;
             m_running = false;
             m_stopped = false;
@@ -125,11 +126,12 @@ public class ProgrammExecuter
         }
         
     }
+    [SecurityPermissionAttribute(SecurityAction.Demand, ControlThread = true)]
     public void InstantStopProgramm()
     {
         if(m_mainLoop != null)
         {
-            Utils.monoBehaviour.StopCoroutine(m_mainLoop);
+            m_mainLoop.Abort();
         }
         Utils.monoBehaviour.StopAllCoroutines();
         m_state = ProgrammState.Off;

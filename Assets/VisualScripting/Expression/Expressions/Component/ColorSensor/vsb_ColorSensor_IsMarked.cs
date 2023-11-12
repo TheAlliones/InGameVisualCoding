@@ -9,9 +9,9 @@ namespace VisualScripting
         {
             m_executionticks = 1;
         }
-        protected override IEnumerator execute()
+        protected override void execute()
         {
-            yield return null;
+            
             m_evaluatedData = m_programm.m_programmExecuter.m_robot.m_cmanager.executeMethodInComponentS("ColorSensor", "IsMarked", null);
         }
     }

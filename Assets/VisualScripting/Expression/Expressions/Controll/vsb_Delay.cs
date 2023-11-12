@@ -5,9 +5,9 @@ namespace VisualScripting
 {
     public class vsb_Delay : Expression
     {
-        protected override IEnumerator execute()
+        protected override void execute()
         {
-            yield return Utils.monoBehaviour.StartCoroutine(GetData(0));
+            GetData(0);
             m_executionticks = (int) Number.fromData(mc_getData_data).getValue();
             m_evaluatedData = new Data[0];
         }

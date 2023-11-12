@@ -6,10 +6,10 @@ namespace VisualScripting
     public class vsb_RobotPosition : Expression
     {
 
-        protected override IEnumerator execute()
+        protected override void execute()
         {
             m_evaluatedData = new Data[2];
-            yield return Utils.monoBehaviour.StartCoroutine(GetData(0));
+            GetData(0);
             string tag = Text.fromData(mc_getData_data).getValue();
             Robot[] r = RobotManager.Instance.FindRobotByTag(tag);
             if(r.Length > 0)

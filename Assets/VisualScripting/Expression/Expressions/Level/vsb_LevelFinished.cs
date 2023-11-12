@@ -6,11 +6,10 @@ namespace VisualScripting
     public class vsb_LevelFinished : Expression
     {
 
-        protected override IEnumerator execute()
+        protected override void execute()
         {
             FailFinController.Instance.LevelFinished();
-            LevelExecuter.Instance.StopLevel();
-            yield return null;
+            LevelExecuter.Instance.m_stopNextUpdate = true;
         }
     }
 }

@@ -14,6 +14,8 @@ public class FailFinController : MonoBehaviour
     private Label m_levelText;
     private Button m_levelButton;
     private Button m_menueButton;
+
+    private int m_levelFailedFinished = 0;
     private void Start()
     {
         Instance = this;
@@ -30,24 +32,43 @@ public class FailFinController : MonoBehaviour
         m_menueButton.clicked += BackToMenue;
         m_levelText = m_screen.Q<Label>("LevelText");
     }
-    
+
+    private void Update()
+    {
+        if(m_levelFailedFinished > 0)
+        {
+            if(m_levelFailedFinished == 1)
+            {
+                m_screen.style.display = DisplayStyle.Flex;
+                m_finishedLabel.style.display = DisplayStyle.None;
+                m_failedLabel.style.display = DisplayStyle.Flex;
+                m_levelText.style.display = DisplayStyle.None;
+                m_levelText.text = WorldLoader.Instance.m_levelEndText;
+                m_menueButton.style.display = DisplayStyle.None;
+                m_levelFailedFinished = 0;
+            }
+            else
+            {
+                m_screen.style.display = DisplayStyle.Flex;
+                m_finishedLabel.style.display = DisplayStyle.Flex;
+                m_failedLabel.style.display = DisplayStyle.None;
+                m_levelText.style.display = DisplayStyle.Flex;
+                m_levelText.text = WorldLoader.Instance.m_levelEndText;
+                m_menueButton.style.display = DisplayStyle.Flex;
+                m_levelFailedFinished = 0;
+            }
+        }
+    }
+
+
+
     public void LevelFailed()
     {
-        m_screen.style.display = DisplayStyle.Flex;
-        m_finishedLabel.style.display = DisplayStyle.None;
-        m_failedLabel.style.display = DisplayStyle.Flex;
-        m_levelText.style.display = DisplayStyle.None;
-        m_levelText.text = WorldLoader.Instance.m_levelEndText;
-        m_menueButton.style.display = DisplayStyle.None;
+        m_levelFailedFinished = 1;
     }
     public void LevelFinished()
     {
-        m_screen.style.display = DisplayStyle.Flex;
-        m_finishedLabel.style.display = DisplayStyle.Flex;
-        m_failedLabel.style.display = DisplayStyle.None;
-        m_levelText.style.display = DisplayStyle.Flex;
-        m_levelText.text = WorldLoader.Instance.m_levelEndText;
-        m_menueButton.style.display = DisplayStyle.Flex;
+        m_levelFailedFinished = 2;
     }
     private void CloseScreen()
     {

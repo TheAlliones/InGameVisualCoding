@@ -7,16 +7,16 @@ namespace VisualScripting
     {
         public static int maxInterations = 1000;
 
-        protected override IEnumerator execute()
+        protected override void execute()
         {
             int it = 0;
             m_evaluatedData = new Data[0];
-            yield return Utils.monoBehaviour.StartCoroutine(GetData(0));
+            GetData(0);
             while (Boolean.fromData(mc_getData_data).getValue() && it < maxInterations)
             {
-                yield return Utils.monoBehaviour.StartCoroutine(ExecuteFollowing(1));
+                ExecuteFollowing(1);
                 it++;
-                yield return Utils.monoBehaviour.StartCoroutine(GetData(0));
+                GetData(0);
             }
         }
     }

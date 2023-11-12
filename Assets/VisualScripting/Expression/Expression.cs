@@ -43,14 +43,13 @@ namespace VisualScripting
             m_following = following;
             setupAddData(addData);
         }
-
-        public IEnumerator GetExecutedData()
+        public void GetExecutedData()
         {
             if (m_evaluatedData == null)
             {
                 if(m_executionticks == 0)
                 {
-                    yield return Utils.monoBehaviour.StartCoroutine(execute());
+                    execute();
                 }
             }
             else
@@ -59,7 +58,7 @@ namespace VisualScripting
                 {
                     if (m_executionticks == 0)
                     {
-                        yield return Utils.monoBehaviour.StartCoroutine(execute());
+                        execute();
                     }
                 }
             }
@@ -69,17 +68,15 @@ namespace VisualScripting
             }
             mc_getEvaluatedData_data = m_evaluatedData;
         }
-
-        public IEnumerator Execute()
+        public void Execute()
         {
             m_finsihed = false;
             m_newevaluate = false;
-            yield return Utils.monoBehaviour.StartCoroutine(execute());
-            yield return Utils.monoBehaviour.StartCoroutine(ExecuteFollowing(0));
+            execute();
+            ExecuteFollowing(0);
             m_finsihed = true;
         }
-
-        public IEnumerator ExecuteFollowing(int index)
+        public void ExecuteFollowing(int index)
         {
             if (m_following.Length > index)
             {
@@ -88,7 +85,7 @@ namespace VisualScripting
                     int lastTick = LevelExecuter.ACTIVE_TICK;
                     m_programm.m_isWaiting = true;
                     if (m_executionticks > 0) {
-                        yield return new WaitUntil(() => LevelExecuter.WaitTicks(lastTick, m_executionticks));
+                        while (!LevelExecuter.WaitTicks(lastTick, m_executionticks));
                     }
                     m_programm.m_isWaiting = false;
                     if (m_executionticks > 0) m_programm.setWaited();
@@ -99,11 +96,11 @@ namespace VisualScripting
                     m_programm.m_isWaiting = true;
                     if (m_executionticks > 0)
                     {
-                        yield return new WaitUntil(() => LevelExecuter.WaitTicks(lastTick, m_executionticks));
+                        while (!LevelExecuter.WaitTicks(lastTick, m_executionticks));
                     }
                     m_programm.m_isWaiting = false;
                     if (m_executionticks > 0) m_programm.setWaited();
-                    yield return Utils.monoBehaviour.StartCoroutine(m_programm.getExpression(m_following[index]).Execute());
+                    m_programm.getExpression(m_following[index]).Execute();
                 }
             }
             else
@@ -112,31 +109,26 @@ namespace VisualScripting
                 m_programm.m_isWaiting = true;
                 if (m_executionticks > 0)
                 {
-                    yield return new WaitUntil(() => LevelExecuter.WaitTicks(lastTick, m_executionticks));
+                    while (!LevelExecuter.WaitTicks(lastTick, m_executionticks));
                 }
                 m_programm.m_isWaiting = false;
                 if (m_executionticks > 0) m_programm.setWaited();
             }
         }
-
-        protected IEnumerator GetData(int index)
+        protected void GetData(int index)
         {
             mc_getData_data = null;
-            if (m_inputs_exp[index] == -1)
-            {
-                yield return null;
-            }
-            else
+            if (m_inputs_exp[index] != -1)
             {
                 Expression e = m_programm.getExpression(m_inputs_exp[index]);
-                yield return Utils.monoBehaviour.StartCoroutine(e.GetExecutedData());
-                if(e.mc_getEvaluatedData_data != null)
+                e.GetExecutedData();
+                if (e.mc_getEvaluatedData_data != null)
                 {
                     mc_getData_data = e.mc_getEvaluatedData_data[m_inputs_ind[index]];
                 }
             }
         }
-        protected abstract IEnumerator execute();
+        protected abstract void execute();
         protected virtual void setupAddData(Data[] addData)
         {
 

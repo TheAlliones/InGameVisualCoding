@@ -4,12 +4,12 @@ namespace VisualScripting
     public class vsb_Modulo : Expression
     {
 
-        protected override IEnumerator execute()
+        protected override void execute()
         {
             m_evaluatedData = new Data[1];
-            yield return Utils.monoBehaviour.StartCoroutine(GetData(0));
+            GetData(0);
             double n1 = Number.fromData(mc_getData_data).getValue();
-            yield return Utils.monoBehaviour.StartCoroutine(GetData(1));
+            GetData(1);
             double n2 = Number.fromData(mc_getData_data).getValue();
             m_evaluatedData[0] = new Number(n1 % n2);
         }

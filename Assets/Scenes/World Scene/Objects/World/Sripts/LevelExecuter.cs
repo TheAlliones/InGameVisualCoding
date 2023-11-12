@@ -12,7 +12,8 @@ public class LevelExecuter : MonoBehaviour
     private IEnumerator m_levelExecution;
     private IEnumerator m_ticker;
     public static bool m_running;
-    public bool NextTick = false;
+    public bool m_nextTick = false;
+    public bool m_stopNextUpdate = false;
     public static bool WaitTicks(int startTick, int ticksToWait)
     {
         return (ACTIVE_TICK >= startTick + ticksToWait);
@@ -34,9 +35,9 @@ public class LevelExecuter : MonoBehaviour
     }
     private void Update()
     {
-        if (NextTick)
+        if (m_nextTick)
         {
-            NextTick = false;
+            m_nextTick = false;
             ACTIVE_TICK++;
         }
         if(Time.realtimeSinceStartup - lastTick >= ProgrammExecuter.MsFromTicks(1))
@@ -48,6 +49,11 @@ public class LevelExecuter : MonoBehaviour
             }
         }
         ActiveTick = ACTIVE_TICK;
+        if (m_stopNextUpdate)
+        {
+            StopLevel();
+            m_stopNextUpdate = false;
+        }
     }
     public void StartLevel()
     {
