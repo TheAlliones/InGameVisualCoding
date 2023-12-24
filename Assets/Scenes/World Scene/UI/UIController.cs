@@ -29,18 +29,23 @@ public class UIController : MonoBehaviour
         m_sptslider.RegisterCallback<ChangeEvent<float>>(OnSliderChange);
         m_sptslider.value = ProgrammExecuter.getSecPerTick();
         m_backButton = m_root.Q<Button>("Back_Button");
-        m_backButton.RegisterCallback<ClickEvent>(evt => BackToMenu());
+        m_backButton.clicked += BackToMenu;
         m_startButton = m_root.Q<Button>("Start_Button");
         m_stopButton = m_root.Q<Button>("Stop_Button");
-        m_startButton.RegisterCallback<ClickEvent>(evt => StartRobots());
-        m_stopButton.RegisterCallback<ClickEvent>(evt => StopRobots());
+        m_startButton.clicked += StartRobots;
+        m_stopButton.clicked += StopRobots;
         m_infoButton = m_root.Q<Button>("Info_Button");
-        m_infoButton.RegisterCallback<MouseUpEvent>(evt => ShowInfoScreen());
+        m_infoButton.clicked += ShowInfoScreen;
         m_infoScreen = m_root.Q("InfoScreen");
         m_infoScreenName = m_infoScreen.Q<Label>("LevelName");
         m_infoScreenText = m_infoScreen.Q<Label>("LevelText");
         m_infoScreenButton = m_infoScreen.Q<Button>("GoButton");
-        m_infoScreenButton.RegisterCallback<MouseUpEvent>(evt => m_infoScreen.style.display = DisplayStyle.None);
+        m_infoScreenButton.clicked += HideInfoScreen;
+        m_infoScreen.style.display = DisplayStyle.None;
+    }
+
+    private void HideInfoScreen()
+    {
         m_infoScreen.style.display = DisplayStyle.None;
     }
 
